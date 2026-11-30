@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & build outputs
+*.log
+npm-debug.log*
+dist/
+coverage/
+
+# CYORG local ephemeral runtime caches
+.cyorg/cache/
+.cyorg/tmp/
