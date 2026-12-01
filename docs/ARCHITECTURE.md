@@ -1,6 +1,6 @@
 # CYORG v0.1 — System Architecture Specification
 
-> **Status:** Locked Blueprint (Ready for Phase 1 Implementation)
+> **Status:** Early Phase 0 Draft — Pending Reconciliation with [Strategy Doctrine](./STRATEGY_DOCTRINE.md) & [Landscape Research](./LANDSCAPE_RESEARCH.md)
 > **Target Runtime:** Antigravity Plugin (v0.1) over a Harness-Agnostic Core (`core/`)
 > **Script Runtime:** Zero-Dependency Node.js ESM (`.mjs`, Node 20+)
 > **Related Docs:** [Design Notes](./DESIGN_NOTES.md) | [Execution Roadmap](./ROADMAP.md) | [Repository README](../README.md)

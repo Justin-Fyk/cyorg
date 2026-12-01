@@ -1,6 +1,6 @@
 # CYORG — Phased Execution Roadmap
 
-> **Current Phase:** Phase 0 Complete -> Ready for Phase 1 (`v0.1 Universal Kernel & Antigravity Plugin`)
+> **Current Phase:** Strategy Phase Active — Early Phase 0 Draft On Hold Pending Reconciliation with [Strategy Doctrine](./STRATEGY_DOCTRINE.md)
 > **Related Docs:** [Design Notes](./DESIGN_NOTES.md) | [Architecture Specification](./ARCHITECTURE.md) | [Repository README](../README.md)
 
 ---

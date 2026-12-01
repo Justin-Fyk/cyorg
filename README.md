@@ -1,6 +1,6 @@
 # CYORG — Cybernetic Organization OS
 
-> **Status:** Phase 0 Complete — Design & Architecture Locked (`v0.1` Implementation Next)
+> **Status:** Strategy Phase Active — Core Doctrine Locked in [Strategy Doctrine](./docs/STRATEGY_DOCTRINE.md) (Pre-Implementation)
 
 **CYORG** is a founder-calibrated, budget-aware executive operating layer for AI agents. Instead of throwing generic "act like a world-class expert" prompts or bloated 15x-token multi-agent swarms at every task, CYORG brings real organizational discipline — **Founder calibration, Chief of Staff triage, operationalized HR role compilation, COO capability governance, and context-isolated blind auditing** — directly into modern agent harnesses.
 
@@ -30,6 +30,7 @@ Existing agent skill packs and orchestrators leave four critical gaps:
 
 | Document | Purpose |
 |---|---|
+| **[Strategy Doctrine](./docs/STRATEGY_DOCTRINE.md)** | Canonical vision ("Structured Cognitive Capital"), 3 interaction gears, 7-Phase Spine, Cognitive Forcing Functions, Tri-Modal Verification, Decoupled Hierarchy, and Chief of Staff coalition rules. |
 | **[Design Notes](./docs/DESIGN_NOTES.md)** | Founding thesis, empirical research constraints, kept/deferred scope, locked Q1–Q9 decisions, and operationalized MASK doctrine. |
 | **[Landscape Research](./docs/LANDSCAPE_RESEARCH.md)** | Primary-source 2026 competitive audit (13 open-source repos, commercial AI-employee tools, security CVEs) and actionable Keep/Borrow/Kill matrix. |
 | **[Architecture Specification](./docs/ARCHITECTURE.md)** | Full v0.1 system topology, three-layer state separation, `L0`–`L3` triage engine, 6 skill contracts, Node.js lifecycle hooks, and canonical JSON/Markdown schemas. |

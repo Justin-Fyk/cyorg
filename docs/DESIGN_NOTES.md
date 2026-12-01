@@ -1,6 +1,6 @@
 # CYORG — Design Notes & Founding Decisions
 
-> **Status:** Locked (Phase 0 — Discovery & Alignment Complete)
+> **Status:** Early Phase 0 Record — Evolved & Superseded by [Strategy Doctrine](./STRATEGY_DOCTRINE.md)
 > **Scope:** Cybernetic Organization (`CYORG`) v0.1 Founding Thesis, Empirical Constraints, Decision Register, and Operationalized Role Doctrine
 > **Related Docs:** [Architecture Specification](./ARCHITECTURE.md) | [Execution Roadmap](./ROADMAP.md) | [Repository README](../README.md)
 
