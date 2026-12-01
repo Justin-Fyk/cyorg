@@ -31,6 +31,7 @@ Existing agent skill packs and orchestrators leave four critical gaps:
 | Document | Purpose |
 |---|---|
 | **[Design Notes](./docs/DESIGN_NOTES.md)** | Founding thesis, empirical research constraints, kept/deferred scope, locked Q1–Q9 decisions, and operationalized MASK doctrine. |
+| **[Landscape Research](./docs/LANDSCAPE_RESEARCH.md)** | Primary-source 2026 competitive audit (13 open-source repos, commercial AI-employee tools, security CVEs) and actionable Keep/Borrow/Kill matrix. |
 | **[Architecture Specification](./docs/ARCHITECTURE.md)** | Full v0.1 system topology, three-layer state separation, `L0`–`L3` triage engine, 6 skill contracts, Node.js lifecycle hooks, and canonical JSON/Markdown schemas. |
 | **[Execution Roadmap](./docs/ROADMAP.md)** | Phased implementation plan from Phase 1 (v0.1 Antigravity plugin + tests) through Phase 2 live validation on **WXDJ** and **Xeam Core**. |
 | **[License](./LICENSE)** | Repository license. |
