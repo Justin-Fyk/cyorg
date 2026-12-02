@@ -31,6 +31,7 @@ Existing agent skill packs and orchestrators leave four critical gaps:
 | Document | Purpose |
 |---|---|
 | **[Strategy Doctrine](./docs/STRATEGY_DOCTRINE.md)** | Canonical vision ("Structured Cognitive Capital"), 3 interaction gears, 7-Phase Spine, Cognitive Forcing Functions, Tri-Modal Verification, Decoupled Hierarchy, and Chief of Staff coalition rules. |
+| **[Interactive Pitch Deck & System Reference](./docs/cyorg-deck.html)** | Self-contained, offline 9-slide interactive startup pitch deck and system flow explorer (Problem-Solution, 3 Gears, 5-Band Org Map, 7-Phase Spine, Scenario Walkthroughs, Memory Demo, Landscape & Roadmap). |
 | **[Design Notes](./docs/DESIGN_NOTES.md)** | Founding thesis, empirical research constraints, kept/deferred scope, locked Q1–Q9 decisions, and operationalized MASK doctrine. |
 | **[Landscape Research](./docs/LANDSCAPE_RESEARCH.md)** | Primary-source 2026 competitive audit (13 open-source repos, commercial AI-employee tools, security CVEs) and actionable Keep/Borrow/Kill matrix. |
 | **[Architecture Specification](./docs/ARCHITECTURE.md)** | Full v0.1 system topology, three-layer state separation, `L0`–`L3` triage engine, 6 skill contracts, Node.js lifecycle hooks, and canonical JSON/Markdown schemas. |

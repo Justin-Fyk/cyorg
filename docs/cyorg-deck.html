@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYORG — Cybernetic Organization OS · Interactive Pitch Deck &amp; System Reference</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111a2e;
+      --content: #0e1628;
+      --border: #22304d;
+      --card-border: #1d2a44;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --c1: #60a5fa;
+      --c2: #34d399;
+      --c3: #fbbf24;
+      --c4: #a78bfa;
+      --err: #f87171;
+      --warn: #fbbf24;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --c1: #2563eb;
+      --c2: #059669;
+      --c3: #d97706;
+      --c4: #7c3aed;
+      --err: #dc2626;
+      --warn: #d97706;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .muted { color: var(--muted); }
+    .hidden { display: none !important; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 16px 40px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .panel { background: var(--content); border: 1px solid var(--card-border); border-radius: 10px; padding: 14px; }
+    .header-card { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-strip { display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    @media (max-width: 960px) {
+      .span-7, .span-5 { grid-column: span 12; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+      .card { padding: 16px; }
+    }
+
+    h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+    h3 { margin: 0; font-size: 16px; font-weight: 600; }
+    p { margin: 0; }
+
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .badge { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--content); display: inline-block; }
+    .tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--card-border); background: var(--card); display: inline-block; }
+
+    button { font-family: inherit; color: inherit; cursor: pointer; }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .org-node {
+      width: 100%;
+      text-align: left;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .org-node:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .node-selected {
+      border-color: var(--primary) !important;
+      background: color-mix(in srgb, var(--primary) 13%, var(--card)) !important;
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .node-connected {
+      border-color: var(--c2) !important;
+      background: color-mix(in srgb, var(--c2) 9%, var(--card)) !important;
+    }
+    .node-dimmed { opacity: 0.56; }
+
+    .band-arrow { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack-md { display: flex; flex-direction: column; gap: 14px; }
+    .stack-lg { display: flex; flex-direction: column; gap: 20px; }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border); }
+    td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    .table-wrap { overflow-x: auto; }
+
+    pre.note-pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; color: #0f172a; }
+      .cy-slide { display: block !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Navigation & Mode Controls -->
+    <header class="card header-card no-print">
+      <div class="row-between">
+        <div class="row-wrap">
+          <span class="eyebrow badge" style="border-color: var(--c1); background: color-mix(in srgb, var(--c1) 14%, var(--card)); color: var(--fg);">
+            CYORG · Cybernetic Organization OS
+          </span>
+          <span id="slide-counter" class="mono tag">01 / 09</span>
+          <span class="muted" style="font-size: 12px;">Startup Pitch Deck &amp; Central System Reference</span>
+        </div>
+
+        <div class="row-wrap">
+          <button type="button" id="theme-toggle" class="btn">Theme: Light</button>
+          <button type="button" id="mode-toggle" class="btn">View: All Slides / Print</button>
+          <button type="button" id="deck-prev" class="btn">&larr; Prev</button>
+          <button type="button" id="deck-next" class="btn btn-active">Next &rarr;</button>
+        </div>
+      </div>
+
+      <nav aria-label="Slide Navigation" id="slide-strip" class="nav-strip"></nav>
+    </header>
+
+    <!-- SLIDE 01: COVER & CORE THESIS -->
+    <section data-slide="0" class="cy-slide card stack-lg">
+      <div class="row-between">
+        <span class="eyebrow" style="color: var(--c1);">01 · Cover &amp; Core Thesis</span>
+        <span class="badge">Structured Cognitive Capital</span>
+      </div>
+
+      <div class="stack-sm" style="max-width: 820px;">
+        <h1>Turn Any Visionary Into a One-Person Enterprise Backed by a World-Class Council of Experts.</h1>
+        <p class="muted" style="font-size: 15px; line-height: 1.6;">
+          Frontier AI models can already solve PhD math and spot decades-old software bugs — yet most agent workflows fail or produce amateurish slop. CYORG operationalizes Dario Amodei's <strong style="color: var(--fg);">"country of geniuses"</strong> through <strong style="color: var(--fg);">Structured Cognitive Capital</strong>: encoding proven executive thinking models, domain rigor, and real organizational collaboration into AI teams instead of burning brute-force compute.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel stack-sm" style="border-color: color-mix(in srgb, var(--c1) 45%, var(--card-border));">
+          <span class="eyebrow" style="color: var(--c1);">Pillar 1 · Founder-Calibrated</span>
+          <h3>Built Around Human Asymmetry</h3>
+          <p class="muted" style="font-size: 12px;">Adapts dynamically to your exact strengths and blind spots — shifting between Peer Challenger, Mentor, and Autonomous Executive per domain.</p>
+        </div>
+        <div class="panel stack-sm" style="border-color: color-mix(in srgb, var(--c2) 45%, var(--card-border));">
+          <span class="eyebrow" style="color: var(--c2);">Pillar 2 · World-Class Process</span>
+          <h3>Cognitive Forcing Functions</h3>
+          <p class="muted" style="font-size: 12px;">Replaces hollow job-title roleplay with First-Principles ledgers, live primary-source research, 12-month Pre-Mortems, and atomic planning.</p>
+        </div>
+        <div class="panel stack-sm" style="border-color: color-mix(in srgb, var(--c3) 45%, var(--card-border));">
+          <span class="eyebrow" style="color: var(--c3);">Pillar 3 · Verified Reality</span>
+          <h3>Clean-Room Blind Auditing</h3>
+          <p class="muted" style="font-size: 12px;">No builder grades its own homework. Context-isolated auditors verify deliverables with deterministic checks and tangible Proof-of-Reality Packs.</p>
+        </div>
+      </div>
+
+      <div class="panel row-between" style="font-size: 12px;">
+        <span><strong>Built for:</strong> High-agency visionaries, founders, domain scientists, climate/social innovators &amp; strategists demanding elite rigor.</span>
+        <span class="muted">Not built for 1-click sloppy shortcuts.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: THE PROBLEM -->
+    <section data-slide="1" class="cy-slide card stack-lg hidden">
+      <div class="row-between">
+        <span class="eyebrow" style="color: var(--err);">02 · The Problem</span>
+        <span class="muted" style="font-size: 12px;">Why Billions of Tokens Never See the Light of Day</span>
+      </div>
+
+      <div class="stack-sm" style="max-width: 820px;">
+        <h2>The Intelligence-to-Execution Chasm</h2>
+        <p class="muted" style="font-size: 14px;">
+          Brilliant thinkers have breakthrough hypotheses and venture visions — yet no single human masters all ten disciplines required to validate, design, build, fund, and ship them. Existing AI workflows collapse across three structural failure modes.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel stack-sm">
+          <span class="eyebrow muted">1 · Human Skill Asymmetry</span>
+          <h3>Ideas Die in Adjacent Blind Spots</h3>
+          <p class="muted" style="font-size: 12px;">Engineers stall on brand &amp; GTM; designers can't architect secure backends; young founders skip unit economics and grid/legal checks. Unchecked AI helps them sprint in the wrong direction.</p>
+        </div>
+        <div class="panel stack-sm">
+          <span class="eyebrow muted">2 · Sycophantic Shortcuts</span>
+          <h3>Speed Over Epistemic Rigor</h3>
+          <p class="muted" style="font-size: 12px;">Models flatter weak premises, skip primary research, rely on stale pre-trained habits, hallucinate confidence under conflicting data, and bury silent bugs under polished prose.</p>
+        </div>
+        <div class="panel stack-sm">
+          <span class="eyebrow muted">3 · Naive Swarms &amp; Rigid Packs</span>
+          <h3>Corporate Theater Collapses at Scale</h3>
+          <p class="muted" style="font-size: 12px;">Dev skill packs lock out non-coders and burn tokens uniformly; consumer "AI employees" stay shallow; naive multi-agent chat chains create telephone-game drift.</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="panel" style="border-color: var(--err); background: color-mix(in srgb, var(--err) 9%, var(--card));">
+          <div class="mono" style="font-size: 20px; font-weight: 700;">-39% to -70%</div>
+          <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">Sequential Multi-Agent Drop</div>
+          <div class="muted" style="font-size: 12px; margin-top: 2px;">MIT / Google (arXiv:2512.08296)</div>
+        </div>
+        <div class="panel" style="border-color: var(--warn); background: color-mix(in srgb, var(--warn) 9%, var(--card));">
+          <div class="mono" style="font-size: 20px; font-weight: 700;">41% – 86.7%</div>
+          <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">Open MAS Failure Rate</div>
+          <div class="muted" style="font-size: 12px; margin-top: 2px;">UC Berkeley MAST (arXiv:2503.13657)</div>
+        </div>
+        <div class="panel" style="border-color: var(--c3); background: color-mix(in srgb, var(--c3) 9%, var(--card));">
+          <div class="mono" style="font-size: 20px; font-weight: 700;">~15x Tokens</div>
+          <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">Orchestrator Cost Tax</div>
+          <div class="muted" style="font-size: 12px; margin-top: 2px;">Anthropic Multi-Agent Research</div>
+        </div>
+        <div class="panel" style="border-color: var(--c4); background: color-mix(in srgb, var(--c4) 9%, var(--card));">
+          <div class="mono" style="font-size: 20px; font-weight: 700;">0% Gain</div>
+          <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">From Prestige Personas Alone</div>
+          <div class="muted" style="font-size: 12px; margin-top: 2px;">Wharton (arXiv:2512.05858)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: THE SOLUTION & 3 GEARS -->
+    <section data-slide="2" class="cy-slide card stack-md hidden">
+      <div class="row-between">
+        <span class="eyebrow" style="color: var(--c2);">03 · The Solution</span>
+        <span class="muted" style="font-size: 12px;">CEO Seat + Adaptive Council of World-Class Experts</span>
+      </div>
+
+      <div class="stack-sm" style="max-width: 820px;">
+        <h2>An Adaptive Organization Calibrated to the Human CEO</h2>
+        <p class="muted" style="font-size: 14px;">
+          CYORG pairs the founder with an opinionated Co-Founder, a Chief of Staff who sequences Kill-Risk-First chunks (&le; 5 justified roles), and domain experts who refresh against live reality first — adapting communication across three distinct Gears.
+        </p>
+      </div>
+
+      <div class="panel stack-md">
+        <div class="row-between" style="border-bottom: 1px solid var(--card-border); padding-bottom: 10px;">
+          <div>
+            <h3>Interactive Demo: Watch CYORG Recalibrate to Different Founders</h3>
+            <p class="muted" style="font-size: 12px;">Select a founder profile to inspect how Gears shift automatically per domain.</p>
+          </div>
+          <div class="row-wrap">
+            <button type="button" data-arch="strategist" class="btn arch-btn">Strategy Director (Non-Coder)</button>
+            <button type="button" data-arch="engineer" class="btn arch-btn">Solo Senior Engineer</button>
+            <button type="button" data-arch="visionary" class="btn arch-btn">First-Time Visionary</button>
+          </div>
+        </div>
+        <div id="arch-summary" style="font-size: 13px; font-weight: 600;"></div>
+        <div id="arch-matrix" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: SYSTEM ARCHITECTURE (INTERACTIVE 5-BAND ORG MAP) -->
+    <section data-slide="3" class="cy-slide card stack-md hidden">
+      <div class="row-between">
+        <span class="eyebrow" style="color: var(--c1);">04 · System Architecture</span>
+        <span class="muted" style="font-size: 12px;">Click Any Role or Memory Layer to Inspect Contracts &amp; Handoffs</span>
+      </div>
+
+      <div class="grid-12">
+        <div class="span-7 stack-sm">
+          <div class="panel stack-sm">
+            <div class="row-between" style="font-size: 12px;">
+              <span class="eyebrow muted">Band 1 · Sovereign Authority &amp; Calibration</span>
+              <span class="muted">Immutable System 5</span>
+            </div>
+            <div class="grid-2">
+              <button type="button" data-node="ceo" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">CEO (Visionary)</strong><span class="tag">Sovereign</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Vision, taste, kill-risk tolerance &amp; final strategic calls.</p>
+              </button>
+              <button type="button" data-node="founder" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">FOUNDER.md</strong><span class="tag">5 Signals</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Mastery vs. Blind Spots &rarr; 3 Interaction Gears.</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="band-arrow">&darr; Unified Executive Interface (No Multi-Bot Chat Noise) &darr;</div>
+
+          <div class="panel stack-sm" style="border-color: color-mix(in srgb, var(--c1) 45%, var(--card-border));">
+            <div class="row-between" style="font-size: 12px;">
+              <span class="eyebrow" style="color: var(--c1);">Band 2 · Unified Executive Desk</span>
+              <span class="muted">Direct CEO Partner Layer</span>
+            </div>
+            <div class="grid-2">
+              <button type="button" data-node="cofounder" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">Co-Founder</strong><span class="tag">Partner &amp; Filter</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Blind-spot owner, challenger &amp; Proof-of-Reality presenter.</p>
+              </button>
+              <button type="button" data-node="cos" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">Chief of Staff</strong><span class="tag">Orchestrator</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Intake, Kill-Risk chunking, &le; 5 roles, 7-Phase Spine.</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="band-arrow">&darr; Lifecycle Governance (Compile-Time &amp; Deterministic Hooks) &darr;</div>
+
+          <div class="panel stack-sm">
+            <div class="row-between" style="font-size: 12px;">
+              <span class="eyebrow muted">Band 3 · Lifecycle Governance</span>
+              <span class="muted">Zero Sequential Middle-Manager Bloat</span>
+            </div>
+            <div class="grid-2">
+              <button type="button" data-node="hr" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">Head of HR</strong><span class="tag">MASK + JIT</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Culture steward, MASK compiler &amp; live Standard Cards.</p>
+              </button>
+              <button type="button" data-node="coo" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">COO</strong><span class="tag">Ops &amp; Safety</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Skills/MCP registry, tool gap finder &amp; anti-drift hooks.</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="band-arrow">&darr; Horizontal Parallel Fan-Out (&le; 5 Roles/Chunk) &amp; Clean-Room Audit &darr;</div>
+
+          <div class="panel stack-sm" style="border-color: color-mix(in srgb, var(--c3) 45%, var(--card-border));">
+            <div class="row-between" style="font-size: 12px;">
+              <span class="eyebrow" style="color: var(--c3);">Band 4 · Dynamic Coalition &amp; System 3* Audit</span>
+              <span class="muted">Max 2–3 Hops Deep</span>
+            </div>
+            <div class="grid-3">
+              <button type="button" data-node="clevel" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">Domain C-Level</strong><span class="tag">Lead</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Coherence &amp; atomic slicing.</p>
+              </button>
+              <button type="button" data-node="specialists" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">Specialists</strong><span class="tag">Fresh</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Clean-context craft units.</p>
+              </button>
+              <button type="button" data-node="auditor" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">Blind Auditor</strong><span class="tag">Isolated</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Deliverable + contract ONLY.</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="band-arrow">&updownarrow; Direct Pointer Access (Zero Telephone Game) &amp; Verified Promotion &updownarrow;</div>
+
+          <div class="panel stack-sm" style="border-color: color-mix(in srgb, var(--c2) 45%, var(--card-border));">
+            <div class="row-between" style="font-size: 12px;">
+              <span class="eyebrow" style="color: var(--c2);">Band 5 · Two-Tier Single Source of Truth</span>
+              <span class="muted">Versioned Authority</span>
+            </div>
+            <div class="grid-2">
+              <button type="button" data-node="hotmem" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">Tier 1: Hot Executive Index</strong><span class="tag">&lt; 2k Tok</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Vision/Market, Reality/State &amp; Decisions Index.</p>
+              </button>
+              <button type="button" data-node="coldmem" class="org-node">
+                <div class="row-between"><strong style="font-size: 13px;">Tier 2: Cold Canonical Vault</strong><span class="tag">Versioned</span></div>
+                <p class="muted" style="font-size: 12px; margin-top: 4px;">Timestamped ADRs, dossiers &amp; chunk archives.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside id="role-inspector" class="span-5 panel stack-sm"></aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: 7-PHASE SPINE & COMPRESSION -->
+    <section data-slide="4" class="cy-slide card stack-md hidden">
+      <div class="row-between">
+        <div>
+          <span class="eyebrow" style="color: var(--c3);">05 · The Cognitive Engine</span>
+          <h2 style="margin-top: 4px;">Universal 7-Phase Spine &amp; Dynamic Compression</h2>
+          <p class="muted" style="font-size: 12px; margin-top: 2px;">
+            Governing Friction Law: <strong style="color: var(--fg);">Friction scales with irreversibility &amp; ambiguity — never with craft quality.</strong>
+          </p>
+        </div>
+        <div class="row-wrap">
+          <button type="button" data-comp="major" class="btn comp-btn">Major Venture (Full 7)</button>
+          <button type="button" data-comp="focused" class="btn comp-btn">Focused Deliverable (3 Merged)</button>
+          <button type="button" data-comp="craft" class="btn comp-btn">Single Craft (Silent Fast)</button>
+        </div>
+      </div>
+
+      <div class="grid-12">
+        <div id="spine-list" class="span-7 stack-sm"></div>
+        <div class="span-5 stack-md">
+          <div id="spine-inspector" class="panel stack-sm"></div>
+          <div class="panel stack-sm" style="font-size: 12px;">
+            <span class="eyebrow muted">4 World-Class DNA Behaviors (Every Role)</span>
+            <div><strong>1. Elevate the Ask:</strong> Diagnose real intent; challenge weak premises.</div>
+            <div><strong>2. Refresh Against Reality:</strong> Targeted Delta Research on 2026 tools &amp; market.</div>
+            <div><strong>3. Contrastive Rubric:</strong> Define "Amateur Slop vs. Top-1%" before producing.</div>
+            <div><strong>4. Right-Sized Mobilization:</strong> Match ceremony to risk, never skimp on craft.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: MECHANICS IN FLOW -->
+    <section data-slide="5" class="cy-slide card stack-md hidden">
+      <div class="row-between">
+        <div>
+          <span class="eyebrow" style="color: var(--c1);">06 · Proposed Mechanics in Flow</span>
+          <h2 style="margin-top: 4px;">End-to-End Walkthrough Across Three Archetypal Asks</h2>
+        </div>
+        <div class="row-wrap">
+          <button type="button" data-scenario="ikea" class="btn scen-btn">A: "IKEA of Green Energy"</button>
+          <button type="button" data-scenario="saas" class="btn scen-btn">B: "Full-Stack SaaS Feature"</button>
+          <button type="button" data-scenario="dog" class="btn scen-btn">C: "Dog Holding a Balloon"</button>
+        </div>
+      </div>
+
+      <div id="scen-meta" class="panel row-between" style="font-size: 12px;"></div>
+
+      <div class="row-between">
+        <div id="scen-steps-strip" class="nav-strip"></div>
+        <div class="row-wrap">
+          <button type="button" id="scen-prev" class="btn">&larr; Step Prev</button>
+          <button type="button" id="scen-next" class="btn btn-active">Step Next &rarr;</button>
+        </div>
+      </div>
+
+      <div id="scen-stage" class="grid-2"></div>
+
+      <div class="panel stack-sm">
+        <div class="row-between">
+          <span class="eyebrow muted">3 Typed Feedback Loops (Self-Correction Without Chaos)</span>
+          <div class="row-wrap">
+            <button type="button" data-loop="loop1" class="btn loop-btn">Loop 1: Craft (&le; 2 Tries)</button>
+            <button type="button" data-loop="loop2" class="btn loop-btn">Loop 2: Premise Escalation</button>
+            <button type="button" data-loop="loop3" class="btn loop-btn">Loop 3: Reality Diff</button>
+          </div>
+        </div>
+        <div id="loop-detail" style="font-size: 13px;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: WHY IT SCALES (VERIFICATION & MEMORY) -->
+    <section data-slide="6" class="cy-slide card stack-md hidden">
+      <div class="row-between">
+        <span class="eyebrow" style="color: var(--c2);">07 · Why It Scales Without Collapsing</span>
+        <span class="muted" style="font-size: 12px;">Decoupled Hierarchy + Tri-Modal Verification + Two-Tier Memory</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel stack-sm">
+          <strong style="color: var(--c2); font-size: 13px;">Type 1 · Executable Truth</strong>
+          <p class="muted" style="font-size: 12px;">Code, math, financial models &amp; UI flows &rarr; automated tests, compilers, scripts, live browser screenshots &amp; security scans.</p>
+        </div>
+        <div class="panel stack-sm">
+          <strong style="color: var(--c1); font-size: 13px;">Type 2 · Empirical Source Audit</strong>
+          <p class="muted" style="font-size: 12px;">Market, regulatory &amp; scientific research &rarr; adversarial primary-source check auditing freshness &amp; omitted disconfirming data.</p>
+        </div>
+        <div class="panel stack-sm">
+          <strong style="color: var(--c4); font-size: 13px;">Type 3 · Blind Peer Review</strong>
+          <p class="muted" style="font-size: 12px;">Strategy, brand &amp; taste &rarr; clean-room critic (zero author rationale) + cross-model diversity + hostile Red-Team Pre-Mortem.</p>
+        </div>
+      </div>
+
+      <div class="panel stack-md">
+        <div class="row-between">
+          <div>
+            <h3>Interactive Demo: Two-Tier Single Source of Truth (Hot Index + Cold Vault)</h3>
+            <p class="muted" style="font-size: 12px;">Outperforms naive vector RAG via explicit ACTIVE vs. SUPERSEDED authority and pre-chunk reality sync.</p>
+          </div>
+          <div class="row-wrap">
+            <button type="button" data-mem="steady" class="btn mem-btn">Steady State</button>
+            <button type="button" data-mem="antidrift" class="btn mem-btn">Pre-Chunk Anti-Drift</button>
+            <button type="button" data-mem="promote" class="btn mem-btn">Promotion Gate</button>
+          </div>
+        </div>
+        <div id="mem-banner" style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px;"></div>
+        <div id="mem-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: COMPETITIVE LANDSCAPE & MOAT -->
+    <section data-slide="7" class="cy-slide card stack-lg hidden">
+      <div class="row-between">
+        <span class="eyebrow" style="color: var(--c4);">08 · Competitive Landscape &amp; Unfair Advantage</span>
+        <span class="muted" style="font-size: 12px;">Primary-Source Audit Across 1.78M+ GitHub Stars &amp; SaaS</span>
+      </div>
+
+      <div class="stack-sm" style="max-width: 820px;">
+        <h2>CYORG Doesn't Compete With Skill Packs or Daemons — It Conducts Them.</h2>
+        <p class="muted" style="font-size: 14px;">
+          The ecosystem converged on <span class="mono" style="color: var(--fg);">agentskills.io</span> as an open skill format, yet every existing category leaves the founder-calibrated executive meta-layer wide open.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category &amp; Leaders</th>
+              <th>What They Nail</th>
+              <th>Where They Break</th>
+              <th>CYORG Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Coding Workflow Packs</strong><br/><span class="muted" style="font-size: 12px;">Superpowers (331k ★), gstack (143k ★), Spec Kit (153k ★)</span></td>
+              <td>TDD discipline, browser QA, spec-driven diffs.</td>
+              <td>Built purely for software coders; maker often grades own homework; interrogation fatigue.</td>
+              <td>Wraps atomic skills cleanly for non-coders &amp; enforces clean-room blind audits.</td>
+            </tr>
+            <tr>
+              <td><strong>Heavy Agile Suites &amp; Personas</strong><br/><span class="muted" style="font-size: 12px;">BMAD (56k ★), GSD (64k ★), agency-agents (172k ★)</span></td>
+              <td>Context-rot isolation via disk state; broad prompt inspiration.</td>
+              <td>4:1 planning token bleed, stale spec drift, empty "memory" placeholders.</td>
+              <td>Kill-Risk-First compression, Two-Tier active memory &amp; real operationalized MASK.</td>
+            </tr>
+            <tr>
+              <td><strong>Self-Hosted Agent Daemons</strong><br/><span class="muted" style="font-size: 12px;">OpenClaw (395k ★), Paperclip (118k ★)</span></td>
+              <td>Always-on org charts, budgets &amp; heartbeats.</td>
+              <td>Exposed critical CVSS 10.0 RCE &amp; relay flaws; lacks domain methodology.</td>
+              <td>Zero-daemon sandboxed posture + approval-gated tooling.</td>
+            </tr>
+            <tr>
+              <td><strong>Consumer "AI Employees"</strong><br/><span class="muted" style="font-size: 12px;">Sintra, Lindy, Relevance AI, Devin</span></td>
+              <td>Low-friction onboarding for light tasks or narrow tickets.</td>
+              <td>Shallow output ceiling, sycophancy, credit walls &amp; unreviewed tech debt.</td>
+              <td>Elite C-suite rigor across strategy, science, marketing &amp; engineering under one brain.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: TWO-HORIZON ROADMAP -->
+    <section data-slide="8" class="cy-slide card stack-lg hidden">
+      <div class="row-between">
+        <span class="eyebrow" style="color: var(--c1);">09 · Strategic Roadmap</span>
+        <span class="badge">Prove the Brain Before Building the Body</span>
+      </div>
+
+      <div class="stack-sm" style="max-width: 820px;">
+        <h2>Disciplined Path from Cognitive Kernel to Global Platform</h2>
+        <p class="muted" style="font-size: 14px;">
+          Failed AI-employee startups built slick UIs wrapped around shallow prompts. CYORG proves its cognitive and organizational engine on real deliverables first — keeping it cleanly decoupled so it can power an accessible product body next.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel stack-sm" style="border-color: var(--c1); background: color-mix(in srgb, var(--c1) 9%, var(--card));">
+          <span class="eyebrow" style="color: var(--c1);">Horizon 1 · Now (Strategy &amp; Kernel)</span>
+          <h3>Prove "The Brain" on Real Missions</h3>
+          <div class="muted" style="font-size: 12px;">&bull; Lock Two-Tier Memory &amp; 5-Signal Founder Calibration.</div>
+          <div class="muted" style="font-size: 12px;">&bull; Ship lean zero-dependency kernel &amp; blind-audit hooks.</div>
+          <div class="muted" style="font-size: 12px;">&bull; Benchmark rigor, defect catch rate &amp; token cost across Mastery vs. Blind-Spot missions.</div>
+        </div>
+        <div class="panel stack-sm">
+          <span class="eyebrow" style="color: var(--c2);">Horizon 2 · Portable Protocol</span>
+          <h3>Cross-Harness Executive Standard</h3>
+          <div class="muted" style="font-size: 12px;">&bull; Portable across Antigravity, Claude Code, Cursor &amp; Codex via <span class="mono">agentskills.io</span>.</div>
+          <div class="muted" style="font-size: 12px;">&bull; Cross-model blind judging across distinct model families.</div>
+          <div class="muted" style="font-size: 12px;">&bull; Behavioral eval suite preventing skill drift &amp; sycophancy.</div>
+        </div>
+        <div class="panel stack-sm">
+          <span class="eyebrow" style="color: var(--c3);">Horizon 3 · "The Body"</span>
+          <h3>Accessible Executive Workspace</h3>
+          <div class="muted" style="font-size: 12px;">&bull; Clean non-technical interface for visionaries, scientists &amp; strategists outside developer IDEs.</div>
+          <div class="muted" style="font-size: 12px;">&bull; Interactive chunk boards, Proof-of-Reality viewers &amp; live budget controls.</div>
+          <div class="muted" style="font-size: 12px;">&bull; Curated <span class="mono">skills.sh</span> specialist ecosystem integration.</div>
+        </div>
+      </div>
+
+      <div class="panel row-between" style="font-size: 13px;">
+        <span><strong>Immediate Next Focus:</strong> Lock Two-Tier Memory &amp; Founder Minimum Signal before blueprint reconciliation.</span>
+        <span class="mono muted" style="font-size: 12px;">Use &larr; / &rarr; keys to review slides</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      const SLIDE_TITLES = [
+        "01 Cover",
+        "02 Problem",
+        "03 Solution & Gears",
+        "04 Org Architecture",
+        "05 7-Phase Spine",
+        "06 Mechanics in Flow",
+        "07 Scale & Memory",
+        "08 Landscape & Moat",
+        "09 Roadmap"
+      ];
+
+      const ARCHETYPES = {
+        strategist: {
+          summary: "Strategy Director (16+ yrs Marketing/Tech Strategy, Non-Coder) · Concise Executive Briefs · Blunt Pushback · Balanced Compute",
+          domains: [
+            { domain: "Strategy & Business Models", gear: "Gear 2 · Peer / Challenger", color: "var(--c1)", rule: "Zero basics. Contrarian steelmanning, unit-economics stress tests, second-order effects." },
+            { domain: "Marketing & GTM", gear: "Gear 2 · Peer / Challenger", color: "var(--c1)", rule: "Peer ideation + Delta Research on 2026 channel shifts; atomic copy/CRO delegation." },
+            { domain: "UX & Product Principles", gear: "Gear 2 / 3 Hybrid", color: "var(--c2)", rule: "Interactive journey/prototype alignment upfront; autonomous asset production." },
+            { domain: "Full-Stack Engineering", gear: "Gear 3 · Autonomous Exec", color: "var(--c3)", rule: "Zero code jargon. Mandatory visual prototype sign-off + Blind Audit + Proof-of-Reality Pack." },
+            { domain: "Security & QA", gear: "Gear 3 · Autonomous Exec", color: "var(--c3)", rule: "Never self-certified; automated scanners + live browser walkthroughs reported plainly." },
+            { domain: "Legal / Regulatory", gear: "Gear 1 · Guide + Human Flag", color: "var(--c4)", rule: "Surfaces statutory cliffs clearly + mandatory human counsel flag on high-liability calls." }
+          ]
+        },
+        engineer: {
+          summary: "Solo Senior Engineer (Deep Systems Mastery, Weak on Brand/GTM) · Direct Technical Specs · Blunt Pushback",
+          domains: [
+            { domain: "Software Architecture", gear: "Gear 2 · Peer / Challenger", color: "var(--c1)", rule: "Speaks invariants, benchmarks & exact trade-offs; zero hand-holding." },
+            { domain: "Security & Infra", gear: "Gear 2 · Peer / Challenger", color: "var(--c1)", rule: "Concise PR telemetry and threat-model edge cases." },
+            { domain: "Marketing & Positioning", gear: "Gear 3 · Autonomous Exec", color: "var(--c3)", rule: "Owns ICP research, positioning, CRO copy & channel execution cleanly." },
+            { domain: "Market Viability & Pricing", gear: "Gear 1 · Mentor / Guide", color: "var(--c4)", rule: "Teaches willingness-to-pay & GTM kill-risks before over-building features." },
+            { domain: "UX & Visual Craft", gear: "Gear 3 · Autonomous Exec", color: "var(--c3)", rule: "Handles layout polish & accessibility end-to-end with visual before/after proof." },
+            { domain: "Fundraising & Pitch", gear: "Gear 1 · Mentor / Guide", color: "var(--c4)", rule: "Coaches narrative arc & investor objections alongside hard proof metrics." }
+          ]
+        },
+        visionary: {
+          summary: "First-Time Domain Visionary (Breakthrough Idea, New to Venture Execution) · Guided Frameworks · Constructive Honesty",
+          domains: [
+            { domain: "Venture Validation", gear: "Gear 1 · Mentor / Guide", color: "var(--c4)", rule: "Explains why Kill-Risk tests precede branding/building while executing deep primary research." },
+            { domain: "Unit Economics & Finance", gear: "Gear 1 · Mentor / Guide", color: "var(--c4)", rule: "Breaks down margins, payback & cash burn clearly beside verified models." },
+            { domain: "Founder Domain Spark", gear: "Gear 2 · Peer / Challenger", color: "var(--c1)", rule: "Treats founder's core thesis as peer-level while testing it against disconfirming evidence." },
+            { domain: "Technical Build", gear: "Gear 3 · Autonomous Exec", color: "var(--c3)", rule: "Owns architecture & automated QA completely; delivers clickable visual previews." },
+            { domain: "Marketing & Launch", gear: "Gear 1 / 3 Guided Exec", color: "var(--c2)", rule: "Explains positioning strategy simply while executing assets behind Blind Audit." },
+            { domain: "Permits & Compliance", gear: "Gear 1 · Guide + Human Flag", color: "var(--c4)", rule: "Flags regulatory cliffs early and prepares exact questions for domain experts." }
+          ]
+        }
+      };
+
+      const ORG_NODES = {
+        ceo: {
+          title: "CEO (You — Visionary & Sovereign)",
+          tier: "Band 1 · Sovereign Authority",
+          cadence: "v1 HITL Default on Thinking & Decisions",
+          mandate: "Hold ultimate ownership of vision, taste, kill-risk tolerance, ethical red lines, and capital commitments.",
+          reads: "Compressed Decision Briefs, Proof-of-Reality Packs, option trade-offs.",
+          writes: "Intent, domain judgment, strategic direction & explicit Phase 1–4 sign-offs.",
+          rules: [
+            "Never forced to read raw code diffs or technical jargon in Blind-Spot domains.",
+            "Stays in the loop on framing, research direction, strategy forks & coalition approval.",
+            "Protected from sycophancy — every executive role is required to push back with evidence."
+          ],
+          connected: ["founder", "cofounder", "cos"]
+        },
+        founder: {
+          title: "FOUNDER.md (5-Signal Executive Calibration)",
+          tier: "Band 1 · Identity & Physics",
+          cadence: "Captured once (~3 mins or Bio-Drop); confirmed updates only",
+          mandate: "Map founder Mastery vs. Blind Spots so every summoned role automatically selects the right Gear and jargon level.",
+          reads: "Initial 5 signals or pasted bio; confirmed capability shifts.",
+          writes: "Per-domain Gear defaults (Mentor / Peer / Autonomous), verbosity, budget posture & red lines.",
+          rules: [
+            "Never mutated silently — capability changes require founder sign-off.",
+            "Supports fluid per-chunk overrides whenever you want deeper or faster autonomy.",
+            "Enforces zero-jargon reporting & mandatory Proof-of-Reality in Gear 3 domains."
+          ],
+          connected: ["ceo", "cofounder", "cos", "hr"]
+        },
+        cofounder: {
+          title: "Co-Founder (Partner, Challenger & Filter)",
+          tier: "Band 2 · Unified Executive Desk",
+          cadence: "Active at Strategy Forks, Escalations & Final Delivery",
+          mandate: "Fill CEO blind spots, challenge flawed assumptions bluntly, and verify outcomes before reporting up.",
+          reads: "Hot Executive Index, Blind Auditor reports, Proof-of-Reality evidence, Loop 2 escalations.",
+          writes: "Strategic counter-arguments, compressed Decision Briefs & plain-language proof packs.",
+          rules: [
+            "Zero sycophancy — disagrees directly on evidence rather than validating weak ideas.",
+            "Forbidden to self-certify Blind-Spot deliverables without Blind Audit + objective checks.",
+            "Shares one clean executive chat surface with Chief of Staff."
+          ],
+          connected: ["ceo", "founder", "cos", "auditor", "hotmem"]
+        },
+        cos: {
+          title: "Chief of Staff (Master Orchestrator & Triage)",
+          tier: "Band 2 · Unified Executive Desk",
+          cadence: "Every Turn & Chunk Boundary",
+          mandate: "Diagnose ask scope, drive the 7-Phase Spine, sequence Kill-Risk-First chunks & assemble <= 5 justified roles.",
+          reads: "CEO ask, FOUNDER.md, Hot Index, COO CAPABILITIES registry, Anti-Drift reality check.",
+          writes: "Compressed chunk roadmaps, <= 5 justified coalition proposals & end-of-chunk promotions.",
+          rules: [
+            "Context-adaptive intake: 1 sharp turn on sparse asks; straight to brief + coalition on rich asks.",
+            "Hard cap <= 5 concurrent roles per chunk; > 1 role requires orthogonal seat justification.",
+            "Kill-Risk-First sequencing: validates fatal assumptions before building or branding."
+          ],
+          connected: ["ceo", "founder", "cofounder", "hr", "coo", "clevel", "hotmem"]
+        },
+        hr: {
+          title: "Head of HR (Culture, MASK Compiler & Standards)",
+          tier: "Band 3 · Lifecycle Governance",
+          cadence: "Compile-Time Role Instantiation (Zero Middle-Manager Chat)",
+          mandate: "Operationalize 'world-class' into MASK charters (Mindset, Attitude, Skills, Knowledge) + fresh Domain Standard Cards.",
+          reads: "ORG_PRINCIPLES.md, FOUNDER.md, Hot Index, Cold standards cache, primary authorities.",
+          writes: "Compiled MASK charters, Contrastive 'Amateur vs. World-Class' rubrics, JIT Standard Cards.",
+          rules: [
+            "No hollow prestige adjectives — enforces concrete Cognitive Forcing Functions instead.",
+            "Mandatory Delta Research: verifies latest 2026 tools, benchmarks & standards before execution.",
+            "Binds founder's active Gear directly into specialist instructions."
+          ],
+          connected: ["founder", "cos", "clevel", "specialists", "coldmem"]
+        },
+        coo: {
+          title: "COO (Capabilities, Tooling & Safety Rails)",
+          tier: "Band 3 · Lifecycle Governance",
+          cadence: "Setup, Capability Gaps & Continuous Deterministic Hooks",
+          mandate: "Equip roles with vetted atomic skills/MCPs/CLIs, surface missing tools safely, and run deterministic safety guards.",
+          reads: "Installed skills.sh packs, local MCP servers, OS CLIs, git/file timestamps, traces.",
+          writes: "CAPABILITIES.md, approval-gated tool recommendations & deterministic lifecycle hooks.",
+          rules: [
+            "Conductor over atomic skills — rejects stacking rival meta-orchestrators.",
+            "Never silently auto-installs third-party code or MCP servers without explicit CEO click.",
+            "Enforces runaway-stopper, pre-chunk anti-drift sync & Stop-gate audit verification."
+          ],
+          connected: ["cos", "clevel", "specialists", "auditor", "hotmem"]
+        },
+        clevel: {
+          title: "Domain C-Level Lead (CTO, CMO, Domain Lead...)",
+          tier: "Band 4 · Dynamic Chunk Coalition",
+          cadence: "Spawned per Chunk Only When Depth Requires",
+          mandate: "Own domain coherence, quality bar, atomic work decomposition & Loop 2 cross-domain conflict resolution.",
+          reads: "Hot Index, compiled MASK charter, Standard Card & targeted Cold Vault pointers.",
+          writes: "Domain strategy, Systems Dependency Map & Goldfish-tested atomic contracts.",
+          rules: [
+            "Executes orchestration & integration, not low-level grunt work.",
+            "Operates strictly within the <= 5 total chunk role budget.",
+            "Reconciles cross-domain contradictions before escalating locked goal changes."
+          ],
+          connected: ["cos", "hr", "coo", "specialists", "auditor", "hotmem", "coldmem"]
+        },
+        specialists: {
+          title: "Atomic Specialists (Fresh-Context Craft Units)",
+          tier: "Band 4 · Dynamic Chunk Coalition",
+          cadence: "Ephemeral per Atomic Unit (2–3 Hops Max Depth)",
+          mandate: "Execute one orthogonal unit of work in a clean context window against a locked contract and contrastive rubric.",
+          reads: "MASK + Standard Card + Hot Index + exact artifact pointers (no bloated chat history).",
+          writes: "Actual deliverables (code, models, dossiers, creative assets) in isolated scratch/branches.",
+          rules: [
+            "Zero telephone-game summaries — reads canonical state directly by pointer.",
+            "Cannot weaken checks, fabricate citations, or self-certify completion.",
+            "Hard cap of 2 fix attempts in Loop 1 before premise escalation."
+          ],
+          connected: ["hr", "coo", "clevel", "auditor", "hotmem", "coldmem"]
+        },
+        auditor: {
+          title: "Clean-Room Blind Auditor (System 3*)",
+          tier: "Band 4 · Independent Verification Gate",
+          cadence: "Mandatory at Phase Exit Gates & Blind-Spot Executions",
+          mandate: "Stress-test and verify deliverables cleanly isolated from builder rationale or persuasive chat history.",
+          reads: "ONLY locked Goals/Contract + Standard Card + raw deliverable + deterministic test/browser logs.",
+          writes: "AUDIT.md (evidence-backed defect list + Verdict: PASS / FAIL / ESCALATE_DEADLOCK).",
+          rules: [
+            "Solves 'the maker grading its own homework' trap.",
+            "Applies Type 1 (Executable), Type 2 (Source Audit), or Type 3 (Cross-Model Red-Team) verification.",
+            "Holds hard Stop-gate power over Tier 1 promotion."
+          ],
+          connected: ["cofounder", "coo", "clevel", "specialists", "hotmem", "coldmem"]
+        },
+        hotmem: {
+          title: "Tier 1: Hot Executive Index (< 2,000 Tokens)",
+          tier: "Band 5 · Living Institutional Memory",
+          cadence: "Loaded Every Chunk; Compacted Only After Verification",
+          mandate: "Provide every agent a fresh, ultra-lean snapshot of current venture truth without context rot.",
+          reads: "Verified Promotion Gate deltas + COO Anti-Drift reality syncs.",
+          writes: "VISION_AND_MARKET.md, REALITY_AND_STATE.md, DECISIONS_INDEX.md.",
+          rules: [
+            "Hard cap < 2,000 tokens total — superseded facts rotate out cleanly.",
+            "Speculative unverified drafts are strictly quarantined.",
+            "Market schema stays compatible with external skills.sh marketing packs."
+          ],
+          connected: ["cofounder", "cos", "coo", "clevel", "specialists", "auditor", "coldmem"]
+        },
+        coldmem: {
+          title: "Tier 2: Cold Canonical Vault (Timestamped & Versioned)",
+          tier: "Band 5 · Deep Institutional Archive",
+          cadence: "Written per Milestone/ADR; Pulled On-Demand by Pointer",
+          mandate: "Preserve full research dossiers, versioned ADRs & chunk history with explicit ACTIVE vs. SUPERSEDED status.",
+          reads: "Completed chunks, verified dossiers & ADR records.",
+          writes: "decisions/ADR-XXX.md, research/YYYY-MM-*, chunks/01-*/, standards-cache/.",
+          rules: [
+            "Outperforms naive vector RAG via explicit version authority & timestamps.",
+            "Loaded strictly on-demand via Tier 1 pointers so context stays clean.",
+            "Preserves 100% audit trail across multi-month initiatives."
+          ],
+          connected: ["hr", "clevel", "specialists", "auditor", "hotmem"]
+        }
+      };
+
+      const SPINE_PHASES = [
+        {
+          id: 1, name: "1. Requirements & Framing",
+          purpose: "Clarify real intent, context, scope & constraints.",
+          forcing: "Intent Separation: split the literal request from the underlying business or human outcome.",
+          gate: "Shared problem brief aligned with CEO.",
+          truth: "HITL Alignment (Executive Desk + CEO)",
+          modes: {
+            major: { badge: "Explicit + HITL Intake", note: "1-turn diagnostic framing for sparse ideas, or distilled brief for rich inputs." },
+            focused: { badge: "Merged Into Brief", note: "Combined with Phase 2 into a tight 10-line Contract header." },
+            craft: { badge: "Silent Internal Read", note: "Inferred instantaneously unless genuinely ambiguous." }
+          }
+        },
+        {
+          id: 2, name: "2. Goals & Objectives",
+          purpose: "Define falsifiable victory criteria and hard boundaries.",
+          forcing: "Falsifiable Outcomes + Non-Goals: explicit measurable bar & what is deliberately out of scope.",
+          gate: "Locked target outcomes & <= 5 role coalition approved by CEO.",
+          truth: "HITL Sign-Off + Kill-Risk Priority",
+          modes: {
+            major: { badge: "Explicit + HITL Sign-Off", note: "Locks Kill-Risk Chunk 1 goals & justified coalition seats." },
+            focused: { badge: "Merged Into Brief", note: "Crisp 3-bullet acceptance criteria inside Contract." },
+            craft: { badge: "Silent Bar Selection", note: "Applies internal Contrastive Craft Bar automatically." }
+          }
+        },
+        {
+          id: 3, name: "3. Research & Discovery",
+          purpose: "Ground every premise in current reality & latest tools.",
+          forcing: "Live Delta Research + Disconfirming Evidence: actively seek facts that break the thesis + verify SOTA tools.",
+          gate: "Type 2 Adversarial Source Audit (zero uncited load-bearing claims).",
+          truth: "Type 2: Empirical Primary-Source Audit",
+          modes: {
+            major: { badge: "Deep Parallel Research", note: "Orthogonal specialists gather primary sources in isolated contexts." },
+            focused: { badge: "Targeted Delta Research", note: "Scoped strictly to fresh benchmarks/docs for this deliverable." },
+            craft: { badge: "5-Sec Tool & Craft Check", note: "Quietly checks current best model/prompt technique via COO." }
+          }
+        },
+        {
+          id: 4, name: "4. Strategy Development",
+          purpose: "Decide how to win and surface hidden traps early.",
+          forcing: "Assumptions Ledger + >= 2 Options + 12-Month Pre-Mortem ('Assuming this fails, what killed it?').",
+          gate: "Type 3 Blind Peer Red-Team + CEO strategic sign-off.",
+          truth: "Type 3: Cross-Model Blind Peer Review",
+          modes: {
+            major: { badge: "Explicit + Red-Team + HITL", note: "Presents competing strategic paths & unit trade-offs to CEO." },
+            focused: { badge: "Merged Into Contract", note: "Lightweight execution approach + top 2 risk callouts." },
+            craft: { badge: "Silent Creative Direction", note: "Selects strongest aesthetic composition automatically." }
+          }
+        },
+        {
+          id: 5, name: "5. Planning & Decomposition",
+          purpose: "Break strategy into collision-free parallel units.",
+          forcing: "Systems Dependency Map + Atomic Units (1 owner, 1 input contract, 1 verifiable output, 1 binary check).",
+          gate: "Goldfish Test (can a zero-context specialist execute each unit without guessing?).",
+          truth: "Goldfish Clarity Audit",
+          modes: {
+            major: { badge: "Explicit Atomic Slicing", note: "C-Level decomposes into horizontal parallel specialist units." },
+            focused: { badge: "Inline Step Plan", note: "3–5 clean checklist bullets inside Contract." },
+            craft: { badge: "Skipped (1 Unit)", note: "Single craft specialist holds entire unit natively." }
+          }
+        },
+        {
+          id: 6, name: "6. Execution",
+          purpose: "Produce world-class artifacts with zero slop.",
+          forcing: "Contrastive 'Amateur Slop vs. World-Class' Rubric enforced inside clean, fresh context windows.",
+          gate: "Self-critique + automated local check run.",
+          truth: "Type 1 / Type 2 / Type 3 Prep",
+          modes: {
+            major: { badge: "Parallel Clean-Context Build", note: "Specialists read pointers directly; isolated scratch branches." },
+            focused: { badge: "Single Clean-Context Build", note: "Executed against Contrastive Rubric using atomic skills." },
+            craft: { badge: "Immediate High-Craft Output", note: "Uses best available tool/MCP + prompt elevation." }
+          }
+        },
+        {
+          id: 7, name: "7. Verification & Optimization",
+          purpose: "Prove reality and compound institutional truth.",
+          forcing: "Independent Verification + Predicted-vs-Actual Reality Diff (max 2 Loop-1 fixes before escalation).",
+          gate: "Passing Clean-Room Blind Audit + Proof-of-Reality Pack + Tier 1 Promotion.",
+          truth: "Tri-Modal Blind Audit + Outer Loop 3",
+          modes: {
+            major: { badge: "Full Blind Audit + Reality Pack", note: "Type 1/2/3 audit + CEO Proof Pack + Hot Index promotion." },
+            focused: { badge: "Clean-Room Blind Audit", note: "Independent check against Contract + lasting deltas promoted." },
+            craft: { badge: "Self-Critique vs. Craft Bar", note: "Quick visual/quality check before clean delivery." }
+          }
+        }
+      ];
+
+      const SCENARIOS = {
+        ikea: {
+          meta: "Major Ambiguous Venture · Full 7-Phase Spine in Sequential Chunks · Kill-Risk-First Sequencing",
+          steps: [
+            {
+              organ: "Chief of Staff",
+              phase: "Phase 1 · Context-Adaptive Intake",
+              behind: "Detects sparse, high-ambiguity venture prompt. Refuses to spin up 8 C-levels or generate waterfall bloat. Compresses intake into 1 crisp diagnostic turn with concrete paths.",
+              chat: "Ambitious concept with real whitespace — and 2 obvious kill-risks (grid permits + hardware unit economics). Clarify 3 points so I can scope Chunk 1: (1) Beachhead region? (2) Plug-in consumer solar/storage vs. full home microgrids? (3) Market viability validation first or investor deck? I recommend a Market & Kill-Risk Viability Sprint first."
+            },
+            {
+              organ: "CoS + Co-Founder",
+              phase: "Phase 2 · Kill-Risk Chunk & <= 5 Coalition",
+              behind: "CEO picks plug-in consumer viability. CoS enforces <= 5 cap + Orthogonal Seat Justification.",
+              chat: "Chunk 1 Goal locked: prove whether modular flat-pack clean energy beats incumbent payback by >= 30% legally in 1 beachhead market. Proposed 3-Role Coalition: [1] Hardware & BOM Economist, [2] Grid & Permit Policy Specialist, [3] Consumer Adoption Strategist. Approve to mobilize?"
+            },
+            {
+              organ: "Head of HR + COO",
+              phase: "Phase 3 Setup · MASK + Delta Research",
+              behind: "HR compiles MASK charters injecting Assumptions Ledger + Disconfirming Evidence forcing functions. COO verifies live search & financial calc tools.",
+              chat: "(Silent background mobilization — zero chat noise while all 3 specialists ground themselves in current regulatory filings, cell pricing & competitor post-mortems in parallel clean contexts.)"
+            },
+            {
+              organ: "Specialists -> Blind Auditor",
+              phase: "Phases 3–4 · Source Audit & Pre-Mortem",
+              behind: "Specialists deliver grounded dossiers + 12-Month Pre-Mortem. Clean-Room Blind Auditor (Type 2 + Type 3 cross-model) catches outdated battery pricing and an 800W inverter ceiling; Loop 1 fixes it in 1 pass.",
+              chat: "(Internal Audit Gate: Caught & corrected 2 stale cost/regulatory assumptions before reaching your desk.)"
+            },
+            {
+              organ: "Co-Founder",
+              phase: "Phase 4/7 · Decision Brief & Promotion",
+              behind: "Promotes verified 6-line verdict to Tier 1 Hot Index; archives full dossiers & Pre-Mortem into Tier 2 Cold Vault.",
+              chat: "Chunk 1 Verdict: Viable ONLY via modular plug-in balcony/storage kits in target EU/US zones; full-home DIY stalls on electrician laws. Top 2 strategic paths + payback math ready below. Lock direction for Chunk 2 (Business Model & Brand)?"
+            }
+          ]
+        },
+        saas: {
+          meta: "Blind-Spot Full-Stack Build · Visual Alignment -> Autonomous Execution -> Proof-of-Reality Pack",
+          steps: [
+            {
+              organ: "COO + Chief of Staff",
+              phase: "Anti-Drift Sync + Phases 1–2 Framing",
+              behind: "COO syncs REALITY_AND_STATE.md against latest repo commits so manual founder edits aren't overwritten. CoS reads FOUNDER.md: Software = Blind Spot (Gear 3 Autonomous Execution, plain language only).",
+              chat: "Synced with your latest repo state. Before we touch code, let's lock the exact customer journeys in plain English — zero tech jargon. Here are the 3 core user flows and explicit non-goals."
+            },
+            {
+              organ: "Co-Founder + Domain C-Level",
+              phase: "Phases 2/4 · Visual Alignment Before Build",
+              behind: "CTO Lead + UX Specialist align architecture with repo patterns and produce an interactive flow/UI preview so intent mismatch dies before production code.",
+              chat: "Experience Preview Ready: Click through these 3 screen states to confirm this matches the exact feel you want. Once signed off, my team handles specs, coding, and QA autonomously and returns with live proof."
+            },
+            {
+              organ: "CTO + Atomic Specialists",
+              phase: "Phases 5–6 · Goldfish Slicing & Build",
+              behind: "CTO runs Goldfish clarity check, binds atomic skills (/tdd, web guidance) via COO, and spawns isolated parallel units (API + UI + Automated Tests).",
+              chat: "(Executing autonomously in isolated branches with deterministic test/lint rails — zero jargon interruptions.)"
+            },
+            {
+              organ: "Clean-Room Blind Auditor",
+              phase: "Phase 7 · Type 1 Tests + Browser QA Audit",
+              behind: "Blind Auditor sees ONLY diff + contract + test/Playwright outputs. Catches missing auth guard on 1 edge route; triggers Loop 1 fix -> re-runs suite + live screenshots -> PASS.",
+              chat: "(Internal Gate: Blind Audit blocked initial pass on an unprotected edge route; patched and re-verified with 0 failures.)"
+            },
+            {
+              organ: "Co-Founder",
+              phase: "Phase 7 · Proof-of-Reality Pack",
+              behind: "Updates Tier 1 Reality & Tier 2 ADR. Translates technical verification into tangible founder proof.",
+              chat: "Feature complete & verified. Proof-of-Reality Pack: [1] 4 live browser walkthrough screenshots of every user state, [2] 28/28 automated checks passing, 0 exposed secrets, [3] 1 edge-case auth defect caught & fixed before delivery. Approve to ship?"
+            }
+          ]
+        },
+        dog: {
+          meta: "Single Craft Ask · Silent 7-Phase Compression · Zero Boardroom Friction",
+          steps: [
+            {
+              organ: "Chief of Staff",
+              phase: "Compression Check -> Fast Craft Path",
+              behind: "Recognizes clear, reversible single-deliverable ask. Friction Law applies: ZERO interrogation questions, ZERO coalition committee, ZERO archive clutter.",
+              chat: "(Zero ceremony — routed straight to 1 Visual Craft specialist silently.)"
+            },
+            {
+              organ: "HR + Visual Craft Specialist",
+              phase: "Silent Delta Research + Craft Bar",
+              behind: "Checks best available image tool/MCP via COO and current prompt-craft conventions (natural lighting, lens, texture, avoiding synthetic plastic artifacts), elevates prompt, and self-critiques output.",
+              chat: "Here is your image — crafted with warm late-afternoon studio lighting, natural fur texture, and realistic balloon translucency (plus 1 playful storybook alternate). Want any tweaks to breed, colors, or framing?"
+            }
+          ]
+        }
+      };
+
+      const LOOPS = {
+        loop1: {
+          title: "Loop 1: Inner Craft Loop (Specialist <-> Clean-Room Blind Auditor)",
+          body: "Rejections include an exact evidence-backed defect list sent directly to the specialist — capped at MAX 2 attempts. Failing the same premise twice triggers Loop 2 instead of wasting tokens."
+        },
+        loop2: {
+          title: "Loop 2: Structural Escalation Loop (Specialist -> Domain C-Level -> CoS -> Co-Founder)",
+          body: "Fires when an assumption breaks or domains collide (e.g., Engineering discovers a cost ceiling that invalidates CMO's promise). C-Levels reconcile peers; only locked Goal/Budget changes escalate as a Decision Brief to CEO."
+        },
+        loop3: {
+          title: "Loop 3: Outer Reality & Optimization Loop (Real World -> Tier 1 Hot Index)",
+          body: "When work hits live users, markets, or telemetry, CoS + Domain Lead run a Predicted vs. Actual Reality Diff. Proven deltas update Tier 1 Hot Index and feed Chunk N+1."
+        }
+      };
+
+      const MEMORY_MODES = {
+        steady: {
+          tone: "var(--c2)",
+          banner: "Steady State: Specialists read ONLY Tier 1 (< 2,000 tokens) and fetch deep dossiers from Tier 2 on demand via explicit ACTIVE pointers.",
+          hot: [
+            { file: "VISION_AND_MARKET.md", tag: "~640 tok · ACTIVE", body: "ICP: Urban apartment renters seeking plug-in energy savings.\nLocked Hook: '30-minute balcony solar setup, zero electrician fees.'\n[Verified: 2026-11-28 | Chunk 1 Audit]" },
+            { file: "REALITY_AND_STATE.md", tag: "~510 tok · ACTIVE", body: "Core checkout & telemetry live on staging (commit 9f41c02).\nCurrent Top Kill-Risk: 4G mobile onboarding latency > 6s.\nNext Chunk: Edge upload optimization." },
+            { file: "DECISIONS_INDEX.md", tag: "~390 tok · ACTIVE", body: "ADR-011: Local WASM client preview over server transcoding.\nRejected: Enterprise-only pricing at launch (blocks PLG — Chunk 2)." }
+          ],
+          cold: [
+            { file: "decisions/ADR-004-pricing.md", status: "SUPERSEDED_BY: ADR-011", note: "Old enterprise-first pricing hypothesis — marked inactive." },
+            { file: "decisions/ADR-011-wasm-preview.md", status: "ACTIVE", note: "Full benchmark latency tables & unit-cost math." },
+            { file: "research/2026-11-grid-permits.md", status: "ACTIVE · TTL 30d", note: "Primary-source permit & tariff audit across target regions." },
+            { file: "chunks/02-gtm-validation/", status: "ARCHIVED", note: "Raw drafts, audit reports & trace logs stored out of hot context." }
+          ]
+        },
+        antidrift: {
+          tone: "var(--c3)",
+          banner: "Pre-Chunk Anti-Drift Check (COO Hook): Before Chunk N+1 starts, COO checks git commits & timestamps. Reality ALWAYS beats stale markdown.",
+          hot: [
+            { file: "VISION_AND_MARKET.md", tag: "UNCHANGED", body: "No manual market edits detected since 2026-11-28." },
+            { file: "REALITY_AND_STATE.md", tag: "AUTO-SYNCED FROM GIT", body: "DETECTED: Founder merged commit 9f41c02 ('switch upload bucket to R2') outside CYORG!\nSynced REALITY_AND_STATE.md BEFORE planning so agents don't revert R2 back to S3." },
+            { file: "DECISIONS_INDEX.md", tag: "FLAGGED FOR CEO", body: "Note added: Confirm if R2 switch supersedes ADR-009 storage cost model." }
+          ],
+          cold: [
+            { file: "decisions/ADR-009-s3-storage.md", status: "NEEDS_REVIEW (Drift)", note: "Flagged by COO anti-drift check after commit 9f41c02." },
+            { file: "decisions/ADR-011-wasm-preview.md", status: "ACTIVE", note: "Verified compatible with main branch." },
+            { file: "research/2026-11-grid-permits.md", status: "ACTIVE · TTL 30d", note: "Still fresh; zero redundant research tokens burned." },
+            { file: "chunks/02-gtm-validation/", status: "ARCHIVED", note: "Untouched." }
+          ]
+        },
+        promote: {
+          tone: "var(--c1)",
+          banner: "End-of-Chunk Promotion Gate: Unverified drafts stay quarantined until Blind Audit PASS. Only the 5-line verified delta promotes to Tier 1; full detail archives to Tier 2.",
+          hot: [
+            { file: "VISION_AND_MARKET.md", tag: "COMPACTED · ~630 tok", body: "Added 1 verified metric: 'Mobile speed gain lifted beta completion 34%.'\nRotated old launch-week promo note out of Tier 1." },
+            { file: "REALITY_AND_STATE.md", tag: "PROMOTED DELTA", body: "R2 chunked uploads verified (0.9s median, Playwright + Load Audit PASS).\nOld kill-risk cleared -> New Kill-Risk: Trial-to-paid conversion < 4%." },
+            { file: "DECISIONS_INDEX.md", tag: "APPENDED ADR-012", body: "ADR-012: 2MB adaptive chunking + R2 presigned URLs.\nRejected: WebRTC peer relay (mobile Safari instability)." }
+          ],
+          cold: [
+            { file: "decisions/ADR-012-r2-chunking.md", status: "NEW · ACTIVE", note: "Promoted from Chunk 3 after passing Blind Audit." },
+            { file: "decisions/ADR-009-s3-storage.md", status: "SUPERSEDED_BY: ADR-012", note: "Cleanly superseded so RAG/search never revives S3 plan." },
+            { file: "chunks/03-upload-latency/", status: "NEW · ARCHIVED", note: "Load-test logs, Playwright screenshots & AUDIT.md archived." },
+            { file: "standards-cache/web-uploads.md", status: "REFRESHED · TTL 30d", note: "Reusable upload standard cached for future ventures." }
+          ]
+        }
+      };
+
+      const state = {
+        theme: "dark",
+        slide: 0,
+        allMode: false,
+        arch: "strategist",
+        node: "cos",
+        comp: "major",
+        phaseId: 4,
+        scenario: "ikea",
+        stepIdx: 0,
+        loop: "loop1",
+        memMode: "steady"
+      };
+
+      function renderDeck() {
+        const total = SLIDE_TITLES.length;
+        const idxStr = (state.slide + 1 < 10 ? "0" : "") + (state.slide + 1);
+        document.getElementById("slide-counter").textContent = idxStr + " / 0" + total;
+
+        const modeBtn = document.getElementById("mode-toggle");
+        modeBtn.textContent = state.allMode ? "View: Single Slide" : "View: All Slides / Print";
+        modeBtn.classList.toggle("btn-active", state.allMode);
+
+        document.querySelectorAll(".cy-slide").forEach(function (sec) {
+          const sIdx = Number(sec.getAttribute("data-slide"));
+          sec.classList.toggle("hidden", !state.allMode && sIdx !== state.slide);
+        });
+
+        document.getElementById("slide-strip").innerHTML = SLIDE_TITLES.map(function (t, i) {
+          const active = !state.allMode && i === state.slide;
+          return '<button type="button" data-goto="' + i + '" class="btn goto-btn ' + (active ? "btn-active" : "") + '">' + esc(t) + "</button>";
+        }).join("");
+
+        document.querySelectorAll(".goto-btn").forEach(function (gb) {
+          gb.addEventListener("click", function () {
+            state.slide = Number(gb.getAttribute("data-goto"));
+            state.allMode = false;
+            renderDeck();
+          });
+        });
+      }
+
+      function renderArchetypes() {
+        document.querySelectorAll(".arch-btn").forEach(function (b) {
+          b.classList.toggle("btn-active", b.getAttribute("data-arch") === state.arch);
+        });
+        const ar = ARCHETYPES[state.arch];
+        document.getElementById("arch-summary").textContent = ar.summary;
+        document.getElementById("arch-matrix").innerHTML = ar.domains.map(function (d) {
+          return '<div class="tag stack-sm" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; border-radius: 10px;">' +
+            '<div style="font-size: 13px; font-weight: 600;">' + esc(d.domain) + "</div>" +
+            '<div><span class="tag" style="border-color: ' + d.color + "; background: color-mix(in srgb, " + d.color + ' 14%, var(--card)); font-weight: 600;">' + esc(d.gear) + "</span></div>" +
+            '<div class="muted" style="font-size: 12px;">' + esc(d.rule) + "</div>" +
+          "</div>";
+        }).join("");
+      }
+
+      function renderOrg() {
+        const cur = ORG_NODES[state.node];
+        document.querySelectorAll(".org-node").forEach(function (btn) {
+          const id = btn.getAttribute("data-node");
+          btn.classList.remove("node-selected", "node-connected", "node-dimmed");
+          if (id === state.node) btn.classList.add("node-selected");
+          else if (cur.connected.indexOf(id) !== -1) btn.classList.add("node-connected");
+          else btn.classList.add("node-dimmed");
+        });
+
+        const connChips = cur.connected.map(function (cid) {
+          return '<button type="button" data-jump="' + esc(cid) + '" class="btn jump-node" style="padding: 4px 8px;">' + esc(ORG_NODES[cid].title.split(" (")[0]) + "</button>";
+        }).join("");
+
+        const rulesHtml = cur.rules.map(function (r) {
+          return '<div style="display: flex; gap: 6px; font-size: 12px;"><span style="color: var(--c1);">&#9656;</span><span>' + esc(r) + "</span></div>";
+        }).join("");
+
+        document.getElementById("role-inspector").innerHTML =
+          '<div class="stack-sm" style="border-bottom: 1px solid var(--card-border); padding-bottom: 10px;">' +
+            '<div class="row-between">' +
+              '<span class="eyebrow" style="color: var(--c1);">' + esc(cur.tier) + "</span>" +
+              '<span class="tag">' + esc(cur.cadence) + "</span>" +
+            "</div>" +
+            "<h3>" + esc(cur.title) + "</h3>" +
+            '<p style="font-size: 13px;">' + esc(cur.mandate) + "</p>" +
+          "</div>" +
+          '<div class="grid-2" style="font-size: 12px;">' +
+            '<div class="tag" style="padding: 10px; border-radius: 8px;">' +
+              '<div class="eyebrow muted" style="margin-bottom: 4px;">Reads</div>' +
+              "<div>" + esc(cur.reads) + "</div>" +
+            "</div>" +
+            '<div class="tag" style="padding: 10px; border-radius: 8px;">' +
+              '<div class="eyebrow muted" style="margin-bottom: 4px;">Writes / Outputs</div>' +
+              "<div>" + esc(cur.writes) + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="stack-sm">' +
+            '<div class="eyebrow muted">Hard Operating Rules</div>' + rulesHtml +
+          "</div>" +
+          '<div class="stack-sm" style="padding-top: 4px;">' +
+            '<div class="eyebrow muted">Direct Connections (Click to Jump)</div>' +
+            '<div class="row-wrap">' + connChips + "</div>" +
+          "</div>";
+
+        document.querySelectorAll(".jump-node").forEach(function (jb) {
+          jb.addEventListener("click", function () {
+            state.node = jb.getAttribute("data-jump");
+            renderOrg();
+          });
+        });
+      }
+
+      function renderSpine() {
+        document.querySelectorAll(".comp-btn").forEach(function (b) {
+          b.classList.toggle("btn-active", b.getAttribute("data-comp") === state.comp);
+        });
+
+        document.getElementById("spine-list").innerHTML = SPINE_PHASES.map(function (p) {
+          const active = p.id === state.phaseId;
+          const m = p.modes[state.comp];
+          return '<button type="button" data-phase="' + p.id + '" class="org-node phase-card ' + (active ? "node-selected" : "") + '">' +
+            '<div class="row-between">' +
+              '<strong style="font-size: 13px;">' + esc(p.name) + "</strong>" +
+              '<span class="tag">' + esc(m.badge) + "</span>" +
+            "</div>" +
+            '<p class="muted" style="font-size: 12px; margin-top: 4px;">' + esc(m.note) + "</p>" +
+          "</button>";
+        }).join("");
+
+        document.querySelectorAll(".phase-card").forEach(function (pc) {
+          pc.addEventListener("click", function () {
+            state.phaseId = Number(pc.getAttribute("data-phase"));
+            renderSpine();
+          });
+        });
+
+        const cur = SPINE_PHASES.find(function (x) { return x.id === state.phaseId; }) || SPINE_PHASES[0];
+        document.getElementById("spine-inspector").innerHTML =
+          '<div class="stack-sm" style="border-bottom: 1px solid var(--card-border); padding-bottom: 8px;">' +
+            '<span class="eyebrow" style="color: var(--c3);">Phase Detail</span>' +
+            "<h3>" + esc(cur.name) + "</h3>" +
+            '<p class="muted" style="font-size: 12px;">' + esc(cur.purpose) + "</p>" +
+          "</div>" +
+          '<div class="tag" style="padding: 10px; border-radius: 8px; font-size: 12px;">' +
+            '<div class="eyebrow muted" style="margin-bottom: 4px;">Cognitive Forcing Function</div>' +
+            "<div>" + esc(cur.forcing) + "</div>" +
+          "</div>" +
+          '<div class="tag" style="padding: 10px; border-radius: 8px; font-size: 12px;">' +
+            '<div class="eyebrow muted" style="margin-bottom: 4px;">Phase Exit Gate</div>' +
+            "<div>" + esc(cur.gate) + "</div>" +
+          "</div>" +
+          '<div class="tag" style="padding: 10px; border-radius: 8px; font-size: 12px; border-color: var(--c2); background: color-mix(in srgb, var(--c2) 10%, var(--card));">' +
+            '<div class="eyebrow" style="margin-bottom: 4px;">Verification Class</div>' +
+            "<div>" + esc(cur.truth) + "</div>" +
+          "</div>";
+      }
+
+      function renderScenarios() {
+        const sc = SCENARIOS[state.scenario];
+        if (state.stepIdx >= sc.steps.length) state.stepIdx = 0;
+
+        document.querySelectorAll(".scen-btn").forEach(function (b) {
+          b.classList.toggle("btn-active", b.getAttribute("data-scenario") === state.scenario);
+        });
+
+        document.getElementById("scen-meta").innerHTML =
+          "<strong>" + esc(sc.meta) + "</strong>" +
+          '<span class="muted">Step ' + (state.stepIdx + 1) + " of " + sc.steps.length + "</span>";
+
+        document.getElementById("scen-steps-strip").innerHTML = sc.steps.map(function (st, idx) {
+          const active = idx === state.stepIdx;
+          return '<button type="button" data-step="' + idx + '" class="btn step-pill ' + (active ? "btn-active" : "") + '">' +
+            (idx + 1) + ". " + esc(st.organ) + "</button>";
+        }).join("");
+
+        document.querySelectorAll(".step-pill").forEach(function (sp) {
+          sp.addEventListener("click", function () {
+            state.stepIdx = Number(sp.getAttribute("data-step"));
+            renderScenarios();
+          });
+        });
+
+        const cur = sc.steps[state.stepIdx];
+        document.getElementById("scen-stage").innerHTML =
+          '<div class="panel stack-sm">' +
+            '<div class="row-between">' +
+              '<span class="eyebrow" style="color: var(--c3);">Behind the Scenes (System Mechanics)</span>' +
+              '<span class="tag">' + esc(cur.phase) + "</span>" +
+            "</div>" +
+            "<h3>Active Organ: " + esc(cur.organ) + "</h3>" +
+            '<p class="muted" style="font-size: 13px;">' + esc(cur.behind) + "</p>" +
+          "</div>" +
+          '<div class="panel stack-sm" style="border-color: var(--c1); background: color-mix(in srgb, var(--c1) 9%, var(--card));">' +
+            '<div class="row-between">' +
+              '<span class="eyebrow" style="color: var(--c1);">What You See in Chat (CEO Experience)</span>' +
+              '<span class="muted" style="font-size: 12px;">Executive Desk</span>' +
+            "</div>" +
+            '<p style="font-size: 13px;">' + esc(cur.chat) + "</p>" +
+          "</div>";
+
+        document.querySelectorAll(".loop-btn").forEach(function (lb) {
+          lb.classList.toggle("btn-active", lb.getAttribute("data-loop") === state.loop);
+        });
+        const lp = LOOPS[state.loop];
+        document.getElementById("loop-detail").innerHTML =
+          "<strong>" + esc(lp.title) + "</strong>" +
+          '<div class="muted" style="margin-top: 4px;">' + esc(lp.body) + "</div>";
+      }
+
+      function renderMemory() {
+        document.querySelectorAll(".mem-btn").forEach(function (b) {
+          b.classList.toggle("btn-active", b.getAttribute("data-mem") === state.memMode);
+        });
+        const mem = MEMORY_MODES[state.memMode];
+        const banner = document.getElementById("mem-banner");
+        banner.style.borderColor = mem.tone;
+        banner.style.background = "color-mix(in srgb, " + mem.tone + " 12%, var(--card))";
+        banner.textContent = mem.banner;
+
+        const hotCards = mem.hot.map(function (h) {
+          return '<div class="tag stack-sm" style="padding: 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 6px;">' +
+            '<div class="row-between"><strong class="mono">' + esc(h.file) + '</strong><span class="badge">' + esc(h.tag) + "</span></div>" +
+            '<pre class="note-pre">' + esc(h.body) + "</pre>" +
+          "</div>";
+        }).join("");
+
+        const coldCards = mem.cold.map(function (c) {
+          return '<div class="tag stack-sm" style="padding: 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 4px;">' +
+            '<div class="row-between"><strong class="mono">' + esc(c.file) + '</strong><span class="badge">' + esc(c.status) + "</span></div>" +
+            '<div class="muted" style="font-size: 12px;">' + esc(c.note) + "</div>" +
+          "</div>";
+        }).join("");
+
+        document.getElementById("mem-grid").innerHTML =
+          '<div class="stack-sm">' +
+            '<div class="row-between"><span class="eyebrow" style="color: var(--c2);">Tier 1 · Hot Executive Index</span><span class="muted" style="font-size: 12px;">&lt; 2k Tokens Total</span></div>' +
+            hotCards +
+          "</div>" +
+          '<div class="stack-sm">' +
+            '<div class="row-between"><span class="eyebrow muted">Tier 2 · Cold Canonical Vault</span><span class="muted" style="font-size: 12px;">Pointer-Retrieved</span></div>' +
+            coldCards +
+          "</div>";
+      }
+
+      /* ---------------- WIRE EVENTS ---------------- */
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.getElementById("theme-toggle").textContent = state.theme === "dark" ? "Theme: Light" : "Theme: Dark";
+      });
+      document.getElementById("mode-toggle").addEventListener("click", function () {
+        state.allMode = !state.allMode;
+        renderDeck();
+      });
+      document.getElementById("deck-prev").addEventListener("click", function () {
+        state.allMode = false;
+        state.slide = (state.slide - 1 + SLIDE_TITLES.length) % SLIDE_TITLES.length;
+        renderDeck();
+      });
+      document.getElementById("deck-next").addEventListener("click", function () {
+        state.allMode = false;
+        state.slide = (state.slide + 1) % SLIDE_TITLES.length;
+        renderDeck();
+      });
+      document.addEventListener("keydown", function (e) {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "ArrowRight") {
+          state.allMode = false;
+          state.slide = (state.slide + 1) % SLIDE_TITLES.length;
+          renderDeck();
+        } else if (e.key === "ArrowLeft") {
+          state.allMode = false;
+          state.slide = (state.slide - 1 + SLIDE_TITLES.length) % SLIDE_TITLES.length;
+          renderDeck();
+        }
+      });
+
+      document.querySelectorAll(".arch-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.arch = btn.getAttribute("data-arch"); renderArchetypes(); });
+      });
+      document.querySelectorAll(".org-node").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.node = btn.getAttribute("data-node"); renderOrg(); });
+      });
+      document.querySelectorAll(".comp-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.comp = btn.getAttribute("data-comp"); renderSpine(); });
+      });
+      document.querySelectorAll(".scen-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.scenario = btn.getAttribute("data-scenario"); state.stepIdx = 0; renderScenarios(); });
+      });
+      document.getElementById("scen-prev").addEventListener("click", function () {
+        const len = SCENARIOS[state.scenario].steps.length;
+        state.stepIdx = (state.stepIdx - 1 + len) % len;
+        renderScenarios();
+      });
+      document.getElementById("scen-next").addEventListener("click", function () {
+        const len = SCENARIOS[state.scenario].steps.length;
+        state.stepIdx = (state.stepIdx + 1) % len;
+        renderScenarios();
+      });
+      document.querySelectorAll(".loop-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.loop = btn.getAttribute("data-loop"); renderScenarios(); });
+      });
+      document.querySelectorAll(".mem-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.memMode = btn.getAttribute("data-mem"); renderMemory(); });
+      });
+
+      renderDeck();
+      renderArchetypes();
+      renderOrg();
+      renderSpine();
+      renderScenarios();
+      renderMemory();
+    })();
+  </script>
+</body>
+</html>
