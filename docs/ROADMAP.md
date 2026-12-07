@@ -1,83 +1,75 @@
-# CYORG — Phased Execution Roadmap
+# CYORG v1.0 — Phased Execution Roadmap
 
-> **Current Phase:** Strategy Phase Active — Early Phase 0 Draft On Hold Pending Reconciliation with [Strategy Doctrine](./STRATEGY_DOCTRINE.md)
-> **Related Docs:** [Design Notes](./DESIGN_NOTES.md) | [Architecture Specification](./ARCHITECTURE.md) | [Repository README](../README.md)
-
----
-
-## Phase 0: Discovery, Alignment & Canonical Spec (Complete)
-
-- [x] Stress-tested initial conceptual brief against 2025–2026 empirical multi-agent research (scaling degradation, MAST failure taxonomy, persona myth, JudgeBiasBench, calibrated abstention, Mercor APEX).
-- [x] Resolved all 9 founding design questions across two grilling rounds (harness scope, composable orchestration, executive UX, 3 budget modes, lifecycle HR/COO architecture, 6-stage autonomy matrix, baseline culture, and live validation missions).
-- [x] Bootstrapped `Justin-Fyk/cyorg` repository and locked `DESIGN_NOTES.md`, `ARCHITECTURE.md`, `ROADMAP.md`, and `README.md`.
+> **Status:** Locked v1.0 Execution Blueprint (Reconciled — Ready for Phase 1 Kernel Build)
+> **Updated:** December 7, 2026
+> **Related Docs:** [Strategy Doctrine](./STRATEGY_DOCTRINE.md) | [Domain Glossary](./GLOSSARY.md) | [Architecture Specification](./ARCHITECTURE.md) | [Landscape Research](./LANDSCAPE_RESEARCH.md) | [Eval & Monitoring Research](./EVAL_AND_MONITORING_RESEARCH.md) | [Repository README](../README.md)
 
 ---
 
-## Phase 1: v0.1 Universal Kernel & Antigravity Plugin (Next)
+## Phase 0: Strategy, Primary Research & Reconciled Blueprint (Complete)
 
-**Goal:** Build the minimal, hook-enforced CYORG operating system so any Antigravity workspace can onboard a founder and execute structured `L0`–`L3` tasks end-to-end.
-
-### Deliverables
-1. **Harness-Agnostic Kernel (`core/`):**
-   - `core/ORG_PRINCIPLES.md` (default epistemic invariants, zero sycophancy, failure intolerance, blind-spot plain-language rule).
-   - `core/schemas/`: JSON validators (`config.schema.json`, `state.schema.json`) and shared ESM validation helpers (`core/lib/validate.mjs`).
-   - `core/templates/`: Operationalized MASK Role Charter, Domain Standard Card (`02-standard-card.md`), Blind Audit (`05-blind-audit.md`), and CEO Decision Brief (`06-ceo-brief.md`).
-2. **Antigravity Plugin Surface:**
-   - `plugin.json`, `hooks.json`, and `rules/AGENTS.md` (strictly **< 1,500 tokens / ~5 KB**).
-   - Six progressive-disclosure skills: `cyorg-init`, `cyorg-settings`, `cyorg-run`, `cyorg-hr`, `cyorg-ops`, `cyorg-audit`.
-3. **Zero-Dependency Node.js Lifecycle Hooks (`hooks/*.mjs`):**
-   - `session-start.mjs` (profile & active initiative digest injection).
-   - `pre-tool-gate.mjs` (permission & third-party install gate honoring `config.json`).
-   - `post-tool-trace.mjs` (append-only JSONL telemetry).
-   - `stop-verify.mjs` (`continuationActive`-safe blackboard & blind-audit completion gate).
-4. **Automated Verification Harness (`tests/`):**
-   - Unit and integration tests using `node --test` (Node 20+) validating hook stdin/stdout contracts, infinite-loop protection (`continuationActive`), permission gating, schema validation, and artifact completion rules.
-
-### Exit Criteria
-- All `node --test` suites pass cleanly on Windows with zero external runtime dependencies.
-- `rules/AGENTS.md` stays strictly under 1,500 tokens (~5 KB).
-- Running `/cyorg-init` generates valid `~/.cyorg/FOUNDER.md`, `COFOUNDER.md`, `config.json`, and `CAPABILITIES.md` in a live test workspace.
+- [x] **Strategy Doctrine Locked:** Structured Cognitive Capital, "Brain before Body", 3 Interaction Gears, Universal 7-Phase Spine & Depth Compression, Cognitive Forcing Functions, Tri-Modal Verification, Decoupled Accountability Tree (`<= 5` justified roles), Two-Tier Memory, 5-Signal Calibration, 4-Layer Control Stack, and 3-Level Eval Stack ([Strategy Doctrine](./STRATEGY_DOCTRINE.md)).
+- [x] **Primary-Source Competitive & Eval Audits:** Audited 13 flagship repositories (`1.78M+` combined stars), CVE advisories, and 2026 clinical-grade eval harnesses ([Landscape Research](./LANDSCAPE_RESEARCH.md), [Eval & Monitoring Research](./EVAL_AND_MONITORING_RESEARCH.md)).
+- [x] **Shareable Visual System Reference:** Shipped interactive 10-slide pitch deck & system explorer ([Pitch Deck](./cyorg-deck.html)).
+- [x] **Canonical Vocabulary & v1.0 Engineering Blueprint:** Locked [Domain Glossary](./GLOSSARY.md) and reconciled [Architecture Specification](./ARCHITECTURE.md).
 
 ---
 
-## Phase 2: Live Validation Shakedown (`WXDJ` & `Xeam Core`)
+## Phase 1: v0.1 Universal Kernel, Deep Modules & Harness Adapters (Next)
 
-**Goal:** Prove CYORG beats a single raw frontier prompt on real-world rigor, blind-spot safety, and token efficiency across two opposite repositories.
+**Goal:** Build the minimal, zero-dependency CYORG Brain packaged under `agentskills.io` over clean deep modules (`core/lib/*.mjs`), lifecycle hooks, 5 core skills, and deterministic CI/eval gates.
 
-### Benchmark Missions
-1. **Mission A — WXDJ Marketing / GTM (`Mastery` Zone, Subjective Truth):**
-   - Run an end-to-end marketing/strategy deliverable under `cyorg-run` (`L2`), using `CO_CREATE` strategy alignment, JIT Domain Standard Card, and context-isolated `cyorg-audit`.
-2. **Mission B — Xeam Core Software Build (`Blind Spot` Zone, Objective Truth):**
-   - Run an end-to-end product feature or build task using `CO_CREATE` discovery -> `APPROVE` strategy -> `AUTONOMOUS` spec/execution/QA + mandatory `cyorg-audit` + automated tests/checks -> plain-language `06-ceo-brief.md`.
+### Atomic Build Slices
+1. **Slice 1A — Control Stack & Multi-Harness Packaging:**
+   - Author `core/ORG_PRINCIPLES.md` (`~500` tok), all 6 Typed Output Contracts (`core/contracts/*.md`), MASK/Standard Card/ADR templates (`core/templates/`), JSON schemas (`core/schemas/`), and `rules/AGENTS.md` (`< 1,500` tok).
+   - Wire thin manifests (`plugin.json`, `hooks.json`, `.antigravity-plugin/`, `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/`).
+2. **Slice 1B — Deep Modules & Thin Hook Adapters:**
+   - Implement `core/lib/gates.mjs`, `core/lib/memory.mjs`, and `core/lib/telemetry.mjs` with injectable adapters.
+   - Implement the 4 thin lifecycle adapters (`hooks/session-start.mjs`, `hooks/pre-tool-gate.mjs`, `hooks/post-tool-trace.mjs`, `hooks/stop-verify.mjs`).
+   - Ship `tests/` (`hooks.test.mjs`, `contracts.test.mjs`, `memory-budget.test.mjs`, `prose-bill.test.mjs`) under `node --test`.
+3. **Slice 1C — 5 Core `agentskills.io` Skills:**
+   - Author `cyorg-init`, `cyorg-run`, `cyorg-hr`, `cyorg-ops`, and `cyorg-audit` strictly adhering to progressive disclosure and Contrastive Rubrics.
+4. **Slice 1D — Clinical Eval & Scorecard CLI Scaffold:**
+   - Build zero-dependency `scripts/cyorg-metrics.mjs` (renders OTel JSONL spans, per-organ token + prompt-cache hit rates, and planning-overhead ratio).
+   - Populate initial `evals/triggers/` (incl. near-miss negatives and unread held-out prompts), `evals/traps/`, and `evals/benchmark/` blind leak-scan CLI.
 
-### Validation Scorecard (CYORG v0.1 vs. Raw Baseline)
+### Phase 1 Exit Criteria
+- `node --test` passes 100% on Windows Node 20+ with zero third-party npm dependencies.
+- `prose-bill.test.mjs` confirms `rules/AGENTS.md < 1,500` tokens, `core/ORG_PRINCIPLES.md <= 600` tokens, and Tier 1 Hot Index `< 2,000` tokens.
+- Running `/cyorg-init` generates valid `~/.cyorg/FOUNDER.md`, `COFOUNDER.md`, `config.json`, and `CAPABILITIES.md` in an isolated test workspace.
 
-| Metric | Measurement Method | Target Signal |
+---
+
+## Phase 2: Live Validation & Clinical A/B Shakedown (`WXDJ` & `Xeam Core`)
+
+**Goal:** Prove CYORG beats raw frontier prompting on rigor, blind-spot safety, and token discipline across contrasting real repositories and craft tasks.
+
+### Validation Missions
+1. **Mission A — `WXDJ` Marketing / GTM (Gear 2 Peer Mastery, Subjective Truth):** Run an end-to-end positioning/campaign chunk using `VISION_AND_MARKET.md` + `marketingskills` atomic composition + Type 2/3 Blind Audit.
+2. **Mission B — `Xeam Core` Software Build (Gear 3 Autonomous Blind Spot, Objective Truth):** Run an end-to-end feature build with Pre-Chunk Anti-Drift sync -> visual prototype alignment -> autonomous Goldfish slicing & build -> Type 1 tests/browser QA -> plain-language **Proof-of-Reality Pack**.
+3. **Mission C — Single Craft Compression Check:** Verify focused single-deliverable creative asks execute silently via Fast Path with zero interrogation or boardroom ceremony (`pass^3`).
+
+### Clinical A/B Scorecard (CYORG vs. Raw Frontier Baseline)
+
+| Metric | Evaluation Protocol | Target Bar |
 |---|---|---|
-| **Deliverable Rigor** | Blind pairwise rubric check against Domain Standard Card | Noticeably higher primary-source grounding and fewer skipped steps |
-| **Blind-Audit Catch Rate** | Real defects caught in `05-blind-audit.md` before CEO sees output | Catches >0 genuine critical/major flaws missed by builder |
-| **CEO Cognitive Load** | Count of founder interruptions + plain-language clarity in `06-ceo-brief.md` | Zero code jargon in Blind-Spot summaries; interrupts only at `CO_CREATE`/`APPROVE` gates |
-| **Token & Tier Discipline** | `trace.jsonl` model-tier distribution and L0–L3 routing adherence | Routine sub-tasks stay on `fast`/`workhorse`; zero runaway loops |
-
-### Exit Criteria
-- Both `WXDJ` and `Xeam Core` missions complete cleanly end-to-end; all discovered workflow friction, hook edge cases, or prompt gaps are patched in v0.1.1.
+| **Blind Pairwise Win Rate** | Arm X / Y blinded packets, residual leak scan, verbosity-bias check & Intention-to-Treat (ITT) scoring before Per-Protocol | `>= 75%` win rate on complex multi-step missions |
+| **Empirical Grounding** | Type 2 source verification across research deliverables | `>= 95%` verified primary citations, zero fabricated sources |
+| **Workflow Consistency** | Repeated runs on routing, Anti-Drift sync & planted-defect traps | `pass^3` across all core regression traps |
+| **Token Overhead Discipline** | `cyorg-metrics.mjs` per-organ & cache attribution from `trace.jsonl` | `< 25%` planning-to-execution overhead ratio |
+| **Judge Calibration** | Audit `cyorg-audit` binary verdicts against 15–20 founder-labeled gold traces | Verified high **TPR** (defects caught) & high **TNR** (low false alarms) |
 
 ---
 
-## Phase 3: v0.2 Portability & Multi-Archetype Validation
+## Phase 3: v0.2 Cross-Harness Polish & Optional Controls
 
-**Goal:** Generalize CYORG beyond Antigravity and beyond a single founder profile.
-
-1. **Multi-Harness Adapters:** Ship thin wrappers over shared `core/` for **Claude Code** (`.claude-plugin/plugin.json` + `.claude/settings.json` hooks) and **KiloCode / OpenRouter** CLI flows.
-2. **Synthetic Second Archetype Shakedown:** Test a contrasting founder profile (e.g., Senior Software Engineer weak on Marketing/GTM) to confirm the Autonomy Matrix flips cleanly without touching kernel code.
-3. **Human-Curated Retrospective Loop (`/cyorg-retro`):** Structured post-mortem skill that reads `.cyorg/` traces and CEO corrections to propose explicit, human-approved diffs to `~/.cyorg/standards-cache/` and `ORG_PRINCIPLES.md`.
+1. **Multi-Harness Validation:** Exercise the shared kernel live inside Claude Code, Cursor, and Codex alongside Antigravity (`evals/triggers/ --crowded` collision tests).
+2. **Synthetic Multi-Archetype Shakedown:** Validate contrasting `FOUNDER.md` profiles (Solo Senior Engineer weak on GTM; First-Time Visionary needing Gear 1 Mentor guidance).
+3. **Optional v2 Extensions:** Add `/cyorg-settings` granular per-stage autonomy overrides for power users and human-gated `/cyorg-retro` retrospective diffs (updating cached standards only on founder approval).
 
 ---
 
-## Phase 4: v0.3+ Selective Extensions (Gated by Phase 2–3 Telemetry)
+## Phase 4: Horizon 3 — "The Body" (Accessible Executive Workspace)
 
-Only build after Phase 2 and Phase 3 confirm real leverage and clean cost baselines:
-
-1. **Automated Cross-Model Blind Judging:** Route `cyorg-audit` cleanly across distinct model families (e.g., Gemini builder <-> Claude/OpenRouter auditor) to neutralize self-preference judge bias.
-2. **Bounded L3 Tournament Runner:** Native orchestration of 2–3 parallel isolated solution branches with blind rubric scoring and Top-2 synthesis.
-3. **Optional Control-Plane UI / Paperclip Bridge:** Expose `.cyorg/` blackboard state and `trace.jsonl` telemetry into a lightweight visual dashboard or `paperclipai/paperclip` adapter.
+Only after Phase 2–3 confirm durable quality-per-token gains:
+- Wrap the proven, repo-decoupled CYORG Brain in an accessible web/desktop executive workspace designed for non-technical visionaries, scientists, and strategists — featuring visual chunk roadmaps, interactive Proof-of-Reality viewers, live OTel/Langfuse cost dashboards, and curated `skills.sh` specialist discovery.

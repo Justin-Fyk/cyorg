@@ -1,6 +1,6 @@
 # CYORG — Cybernetic Organization OS
 
-> **Status:** Strategy Phase Complete — Core Doctrine, Control Stack & Eval Framework Locked in [Strategy Doctrine](./docs/STRATEGY_DOCTRINE.md)
+> **Status:** Blueprint Reconciled (v1.0) — Ready for Phase 1 Kernel Build
 
 **CYORG** is a founder-calibrated, budget-aware executive operating layer for AI agents. Instead of throwing generic "act like a world-class expert" prompts or bloated 15x-token multi-agent swarms at every task, CYORG brings real organizational discipline — **Founder calibration, Chief of Staff triage, operationalized HR role compilation, COO capability governance, and context-isolated blind auditing** — directly into modern agent harnesses.
 
@@ -16,13 +16,13 @@ Existing agent skill packs and orchestrators leave four critical gaps:
 
 ---
 
-## Core Architecture (5 Load-Bearing Mechanics)
+## Core Architecture (5 Locked Pillars)
 
-1. **Founder Profile & Co-Founder Complement (`FOUNDER.md` + `COFOUNDER.md`):** Maps your strengths (`Mastery`) vs. `Blind Spots` via a short interview (`/cyorg-init`) and auto-configures a **6-Stage Autonomy Matrix** (`Discovery -> Strategy -> Spec -> Execution -> QA -> Ship`) plus plain-language executive reporting where you are non-technical.
-2. **Chief of Staff 4-Tier Triage (`cyorg-run`):** Classifies every task from **L0 (Direct)** to **L3 (Bet-the-Company)** across 3 Budget Modes (`Lean` / `Balanced` / `Max Rigor`), routing routine work to fast/cheap models and gating expensive parallel explorations behind explicit CEO approval.
-3. **Operationalized HR & Just-in-Time Domain Competence (`cyorg-hr`):** Replaces vague job-title prompts with deterministic **MASK Role Charters** (*Mindset, Attitude, Skills, Knowledge*) and live, TTL-cached **Domain Standard Cards** researched from primary sources before execution begins.
-4. **COO Capability Governance (`cyorg-ops`):** Discovers installed skills, MCPs, and deterministic CLI tools; flags missing capabilities with vetted recommendations for explicit CEO approval (never silently auto-installing third-party code).
-5. **Context-Isolated Blind Audit (`cyorg-audit`) & Lifecycle Hooks:** Enforces clean-room verification on complex and autonomous blind-spot work using deterministic Node.js lifecycle hooks (`SessionStart`, `PreToolUse`, `PostToolUse`, `Stop`) so checks cannot be skipped silently.
+1. **5-Signal Calibration & 3 Adaptive Gears (`FOUNDER.md`):** Maps your strengths vs. blind spots via a 3-minute intake or Bio-Drop Shortcut (`/cyorg-init`) and shifts summoned experts seamlessly between **Gear 1 (Mentor)**, **Gear 2 (Peer / Challenger)**, and **Gear 3 (Autonomous Executive + Proof-of-Reality)**.
+2. **Universal 7-Phase Spine & `<= 5` Coalition (`cyorg-run`):** Compresses one proven consulting spine (`Requirements -> Goals -> Research -> Strategy -> Planning -> Execution -> Verification`) dynamically across **Major Ventures**, **Focused Deliverables**, and **Single Craft** asks — sequencing Kill-Risk-First chunks capped at 5 justified orthogonal roles under a v1 HITL default.
+3. **4-Layer Constitutional Control Stack (`cyorg-hr` + `core/contracts/`):** Pairs a ~500-token Constitution (`ORG_PRINCIPLES.md`), Founder Calibration, progressive Contrastive Craft Standards + JIT Domain Standard Cards, and mechanically gated Typed Output Contracts.
+4. **Two-Tier Living Memory (`cyorg-ops` + `.cyorg/`):** Separates a `< 2,000`-token **Hot Executive Index** from a versioned, timestamped **Cold Canonical Vault** (`ACTIVE` / `SUPERSEDED_BY`), protected by Pre-Chunk Anti-Drift checks and End-of-Chunk Promotion Gates.
+5. **Clean-Room Tri-Modal Audit & Clinical-Grade Evals (`cyorg-audit` + `evals/`):** Isolates verification from builder reasoning across Type 1 (Executable), Type 2 (Empirical Source Audit), and Type 3 (Cross-Model Blind Peer Review), tracked via OTel-aligned JSONL spans, `pass^3` consistency traps, binary Judge TPR/TNR, and clinical A/B benchmarks.
 
 ---
 
@@ -35,6 +35,7 @@ Existing agent skill packs and orchestrators leave four critical gaps:
 | **[Design Notes](./docs/DESIGN_NOTES.md)** | Founding thesis, empirical research constraints, kept/deferred scope, locked Q1–Q9 decisions, and operationalized MASK doctrine. |
 | **[Landscape Research](./docs/LANDSCAPE_RESEARCH.md)** | Primary-source 2026 competitive audit (13 open-source repos, commercial AI-employee tools, security CVEs) and actionable Keep/Borrow/Kill matrix. |
 | **[Eval & Monitoring Research](./docs/EVAL_AND_MONITORING_RESEARCH.md)** | Primary-source inspection of Anthropic, gstack, marketingskills, superpowers, Husain/Shankar, and OTel/Langfuse evaluation and telemetry standards. |
-| **[Architecture Specification](./docs/ARCHITECTURE.md)** | Full v0.1 system topology, three-layer state separation, `L0`–`L3` triage engine, 6 skill contracts, Node.js lifecycle hooks, and canonical JSON/Markdown schemas. |
-| **[Execution Roadmap](./docs/ROADMAP.md)** | Phased implementation plan from Phase 1 (v0.1 Antigravity plugin + tests) through Phase 2 live validation on **WXDJ** and **Xeam Core**. |
+| **[Domain Glossary](./docs/GLOSSARY.md)** | Canonical v1.0 shared terminology across doctrine, skills, deep modules, contracts, and evals. |
+| **[Architecture Specification](./docs/ARCHITECTURE.md)** | Reconciled v1.0 blueprint: multi-harness `agentskills.io` layout, Two-Tier Memory, 3 Node deep modules (`core/lib/*.mjs`), 4 hook adapters, 5 core skills, contracts, and `tests/` + `evals/` layout. |
+| **[Execution Roadmap](./docs/ROADMAP.md)** | Reconciled v1.0 build plan from Phase 1 (Slices 1A–1D) through Phase 2 clinical validation on **WXDJ** and **Xeam Core**. |
 | **[License](./LICENSE)** | Repository license. |

@@ -1,350 +1,239 @@
-# CYORG v0.1 — System Architecture Specification
+# CYORG v1.0 — System Architecture Specification
 
-> **Status:** Early Phase 0 Draft — Pending Reconciliation with [Strategy Doctrine](./STRATEGY_DOCTRINE.md) & [Landscape Research](./LANDSCAPE_RESEARCH.md)
-> **Target Runtime:** Antigravity Plugin (v0.1) over a Harness-Agnostic Core (`core/`)
-> **Script Runtime:** Zero-Dependency Node.js ESM (`.mjs`, Node 20+)
-> **Related Docs:** [Design Notes](./DESIGN_NOTES.md) | [Execution Roadmap](./ROADMAP.md) | [Repository README](../README.md)
+> **Status:** Locked v1.0 Engineering Blueprint (Reconciled with Strategy Doctrine, Landscape Audit & Eval Research — Ready for Phase 1 Build)
+> **Updated:** December 7, 2026
+> **Runtime:** Zero-Dependency Node.js ESM (`.mjs`, Node 20+) over Multi-Harness `agentskills.io` Packaging
+> **Related Docs:** [Strategy Doctrine](./STRATEGY_DOCTRINE.md) | [Domain Glossary](./GLOSSARY.md) | [Landscape Research](./LANDSCAPE_RESEARCH.md) | [Eval & Monitoring Research](./EVAL_AND_MONITORING_RESEARCH.md) | [Execution Roadmap](./ROADMAP.md) | [Repository README](../README.md)
 
 ---
 
-## 1. System Topology & Three-Layer State Separation
+## 1. Multi-Harness Repository & Three-Layer State Topology
 
-CYORG separates **reusable org mechanics**, **global founder identity**, and **per-venture execution state** so one founder can run many independent projects without cross-contamination or duplicate setup.
+CYORG ships **one shared cognitive kernel** wrapped in thin multi-harness manifests (`agentskills.io` + `obra/superpowers` packaging pattern) and enforces clean three-layer state separation so one founder can run many ventures without context bloat or daemon security risk.
 
 ```text
-1) Plugin & Kernel Repository (Justin-Fyk/cyorg)
-   ├── plugin.json                     # Antigravity plugin manifest
-   ├── hooks.json                      # Lifecycle enforcement wiring
-   ├── rules/AGENTS.md                 # Always-on kernel (< 1,500 tokens / ~5 KB)
-   ├── hooks/                          # Zero-dependency Node.js ESM hook handlers
+1) Shared Plugin & Kernel Repository (Justin-Fyk/cyorg)
+   ├── plugin.json                     # Antigravity root manifest
+   ├── hooks.json                      # Antigravity lifecycle hook wiring
+   ├── .antigravity-plugin/plugin.json # Multi-harness manifest (Antigravity)
+   ├── .claude-plugin/plugin.json      # Multi-harness manifest (Claude Code)
+   ├── .cursor-plugin/plugin.json      # Multi-harness manifest (Cursor)
+   ├── .codex-plugin/plugin.json       # Multi-harness manifest (Codex)
+   ├── rules/AGENTS.md                 # Always-on kernel (< 1,500 tokens / ~5 KB max)
+   ├── core/
+   │   ├── ORG_PRINCIPLES.md           # Layer 1 Constitution (~500 tokens, cache-friendly prefix)
+   │   ├── contracts/                  # Layer 4 Typed Output Contracts (6 phase/handoff schemas)
+   │   │   ├── brief.md
+   │   │   ├── research.md
+   │   │   ├── strategy.md
+   │   │   ├── plan.md
+   │   │   ├── audit.md
+   │   │   └── executive-brief.md
+   │   ├── templates/                  # MASK Charter, Domain Standard Card, ADR templates
+   │   ├── schemas/                    # JSON schemas for config, chunk state & OTel traces
+   │   └── lib/                        # Deep Modules (pure, dependency-injected Node 20+ ESM)
+   │       ├── gates.mjs
+   │       ├── memory.mjs
+   │       └── telemetry.mjs
+   ├── hooks/                          # Thin (~15-30 line) lifecycle hook Adapters
    │   ├── session-start.mjs
    │   ├── pre-tool-gate.mjs
    │   ├── post-tool-trace.mjs
    │   └── stop-verify.mjs
-   ├── skills/                         # Progressive-disclosure v0.1 skill suite
+   ├── skills/                         # 5 Core agentskills.io Skills (progressive disclosure)
    │   ├── cyorg-init/SKILL.md
-   │   ├── cyorg-settings/SKILL.md
    │   ├── cyorg-run/SKILL.md
    │   ├── cyorg-hr/SKILL.md
    │   ├── cyorg-ops/SKILL.md
    │   └── cyorg-audit/SKILL.md
-   ├── core/                           # Harness-agnostic kernel (portable to v0.2+)
-   │   ├── ORG_PRINCIPLES.md           # Baseline epistemic & quality culture
-   │   ├── schemas/                    # JSON schemas & validation helpers
-   │   └── templates/                  # MASK, Standard Card, Audit & Brief templates
-   └── tests/                          # Node built-in test runner suite (node --test)
+   ├── scripts/
+   │   └── cyorg-metrics.mjs           # Zero-dep CLI rendering Level 1 OTel JSONL scorecards
+   ├── tests/                          # Built-in Node test suite (node --test)
+   └── evals/                          # Clinical-grade triggers, traps, TPR/TNR & A/B suite
 
-2) Global Founder State (~/.cyorg/)
-   ├── FOUNDER.md                      # Narrative mastery, blind spots, comm style
-   ├── COFOUNDER.md                    # Complementary executive mandate & pushback rules
-   ├── config.json                     # 4 control knobs + Domain x 6-Stage Autonomy Matrix
-   ├── ORG_PRINCIPLES.md               # Optional founder-specific cultural extensions
-   ├── CAPABILITIES.md                 # COO registry of available skills, MCPs & CLIs
-   └── standards-cache/                # TTL-stamped Domain Standard Cards (<domain>-<task>.md)
+2) Global Founder Layer (~/.cyorg/)
+   ├── FOUNDER.md                      # 5-Signal Calibration (~400 tokens)
+   ├── COFOUNDER.md                    # Complementary mandate & blind-spot translation rules
+   ├── config.json                     # Gears, budget posture, permissions & model routing
+   ├── ORG_PRINCIPLES.md               # Optional System 5 personal red lines
+   ├── CAPABILITIES.md                 # COO registry of installed skills.sh packs, MCPs & CLIs
+   └── standards-cache/                # TTL-stamped Domain Standard Cards
 
-3) Venture / Project Blackboard (<project-root>/.cyorg/)
-   ├── VENTURE.md                      # Project vision, invariants, domain & stack summary
-   ├── decisions/                      # Immutable Architecture & Strategy Decision Records
-   └── initiatives/<slug>/             # Isolated blackboard per task/initiative
-       ├── state.json                  # Triage tier, active stage, required artifacts, status
-       ├── 01-brief.md                 # Scoped problem, acceptance criteria, constraints
-       ├── 02-standard-card.md         # Task-grounded JIT Domain Standard Card
-       ├── 03-plan.md                  # Spec / work breakdown & specialist assignments
-       ├── 04-deliverable-manifest.md  # Paths/outputs produced + automated check logs
-       ├── 05-blind-audit.md           # Context-isolated System 3* audit & verdict
-       ├── 06-ceo-brief.md             # Plain-language Co-Founder summary / Decision Brief
-       └── trace.jsonl                 # Append-only tool & hook execution telemetry
+3) Venture Two-Tier Memory Layer (<project-root>/.cyorg/)
+   ├── hot/                            # Tier 1: Hot Executive Index (< 2,000 tokens total)
+   │   ├── VISION_AND_MARKET.md        # Drop-in compatible with marketingskills context
+   │   ├── REALITY_AND_STATE.md        # Current working state, constraints & top kill-risks
+   │   └── DECISIONS_INDEX.md          # Active decisions + explicitly rejected options
+   └── vault/                          # Tier 2: Cold Canonical Vault (unlimited, versioned)
+       ├── decisions/ADR-XXX-*.md      # Timestamped ADRs (ACTIVE | SUPERSEDED_BY)
+       ├── research/YYYY-MM-*.md       # Grounded primary-source research dossiers
+       └── chunks/NN-<slug>/           # Lean 2-3 artifact chunk trace (zero 8-file bloat)
+           ├── state.json              # Phase, compression, coalition <= 5 & gate verdict
+           ├── CONTRACT.md             # Combined Brief + Targeted Standard + Atomic Plan
+           ├── AUDIT.md                # Clean-room Tri-Modal Blind Audit & binary checklist
+           └── trace.jsonl             # OTel-aligned spans (actual deliverables live in repo)
 ```
 
-### End-to-End Operating Loop
+### End-to-End Operating Flow
 
 ```mermaid
 flowchart TD
-    CEO["CEO Request (Natural Language)"] --> HookStart["SessionStart Hook injects Founder Digest"]
-    HookStart --> CoS["Chief of Staff Triage (cyorg-run): Classify L0 to L3 + Check Autonomy Matrix"]
-    CoS -->|"L0 Direct"| FastExec["Fast Worker executes directly"]
-    CoS -->|"L1 to L3"| AutonomyGate{"Stage 1-2 Mode?"}
-    AutonomyGate -->|"CO_CREATE / APPROVE"| Spar["Co-Founder aligns Strategy and Criteria with CEO"]
-    AutonomyGate -->|"INFORM / AUTONOMOUS"| HRCheck
-    Spar --> HRCheck["Head of HR (cyorg-hr): Check Standard Cache TTL or run JIT Research -> Compile MASK"]
-    HRCheck --> OpsCheck["COO (cyorg-ops): Verify Skills / MCPs / CLIs"]
-    OpsCheck -->|"Missing critical capability"| Recommend["Present vetted tool options for CEO approval"]
-    OpsCheck -->|"Ready"| ExecMode{"Tier L1-L2 vs L3?"}
-    ExecMode -->|"L1 or L2"| SingleSpec["Clean-room Specialist executes against 02-standard-card.md"]
-    ExecMode -->|"L3 (After CEO Budget Approval)"| Compete["2-3 Isolated Specialists generate competing approaches"]
-    Compete --> Synthesize["Blind Rubric Comparison + Top-2 Synthesis"]
-    SingleSpec --> Checks["Run deterministic checks (tests / lint / browser) where applicable"]
-    Synthesize --> Checks
-    Checks --> AuditGate{"L2/L3 or Blind-Spot AUTONOMOUS?"}
-    AuditGate -->|"Yes"| BlindAudit["Blind Auditor (cyorg-audit) inspects Deliverable + Contract ONLY"]
-    AuditGate -->|"No (L1 Mastery)"| Report["Co-Founder Brief (06-ceo-brief.md)"]
-    BlindAudit -->|"FAIL"| FixLoop["Targeted fix cycle (max 2 attempts, then escalate)"]
-    FixLoop --> Checks
-    BlindAudit -->|"ESCALATE_DEADLOCK"| Escalate["Decision Brief to CEO with options + recommendation"]
-    BlindAudit -->|"PASS"| StopHook["Stop Hook verifies artifacts on disk"]
-    FastExec --> StopHook
-    StopHook --> Report
+    CEO["CEO Ask + FOUNDER.md (5 Signals -> 3 Gears)"] --> DRIFT["COO Anti-Drift Check (Sync REALITY_AND_STATE.md from Real State)"]
+    DRIFT --> DESK["Unified Executive Desk (Co-Founder + Chief of Staff)"]
+    DESK --> COMP{"Depth Compression Mode?"}
+    COMP -->|"Single Craft Ask"| FAST["Fast Path: 1 Craft Specialist (Silent Delta Check -> Deliver)"]
+    COMP -->|"Focused or Major Venture"| CHUNK["CoS Proposes Kill-Risk Chunk + Coalition (<= 5 Justified Roles)"]
+    CHUNK --> HITL1{"CEO Approves Framing, Goals & Coalition? (v1 HITL)"}
+    HITL1 -->|"Revise"| CHUNK
+    HITL1 -->|"Approved"| GOV["Head of HR (MASK + JIT Standard Card) + COO (Skills/MCP Check)"]
+    GOV -->|"Missing critical tool"| TOOL["COO Recommends Tool for Explicit CEO Approval"]
+    GOV -->|"Equipped"| EXEC["Decoupled Coalition (C-Level -> Parallel Clean-Context Specialists)"]
+    EXEC -->|"Deliverable + CONTRACT.md ONLY (No Builder Rationale)"| AUDIT["Clean-Room Blind Auditor (Type 1 / 2 / 3 Binary Contract Audit)"]
+    AUDIT -->|"FAIL (Loop 1 <= 2 Tries)"| EXEC
+    AUDIT -->|"Premise Break (Loop 2)"| ESC["Co-Founder Decision Brief to CEO"]
+    ESC --> CHUNK
+    AUDIT -->|"PASS"| PROOF["Stop Hook Verified -> Co-Founder Proof-of-Reality Pack"]
+    FAST --> PROOF
+    PROOF --> PROMOTE["Promotion Gate: Archive Chunk to Tier 2 Vault + 5-Line Delta to Tier 1 Hot Index"]
 ```
 
 ---
 
-## 2. Runtime, Portability & Context Budget Constraints
+## 2. 4-Layer Constitutional Control Stack & Context Budget Invariants
 
-1. **Zero-Dependency Node.js ESM Runtime:**
-   - Every hook script and validator uses pure Node.js ESM (`.mjs`, targeting **Node 20+**; verified local runtime: `v24.14.0`, no Python runtime required).
-   - Hooks must never rely on `bash`, `jq`, or Python so CYORG executes identically across Windows, macOS, and Linux.
-2. **Always-On Context Budget Invariant (`rules/AGENTS.md`):**
-   - Antigravity enforces a 24 KB per-file cap and a 20,000-token aggregate rules budget.
-   - CYORG reserves **< 1,500 tokens (~5 KB max)** for `rules/AGENTS.md` — containing only:
-     - Active Co-Founder executive posture & zero-sycophancy mandate.
-     - Mandatory routing rule: inspect request complexity first; activate `cyorg-init` if `~/.cyorg/config.json` is absent, or `cyorg-run` for structured execution.
-     - Hard security prohibitions (never auto-install tools/MCPs, never weaken/skip checks, never bypass `PreToolUse` gates).
-   - Detailed checklists, schemas, and rubrics live strictly inside `skills/` and `core/` so they consume zero tokens until activated.
-3. **Clean-Room Subagent Context Hygiene:**
-   - Subagents never inherit chat banter or persuasive builder reasoning.
-   - Builders receive: compiled MASK Role Charter + `01-brief.md` + `02-standard-card.md` + `03-plan.md` + scoped workspace files.
-   - Auditors (`cyorg-audit`) receive: `01-brief.md` + `02-standard-card.md` + `04-deliverable-manifest.md` + target artifacts + raw automated check outputs. Builder rationale is explicitly excluded.
+1. **Zero-Dependency Node.js ESM Runtime:** All library modules, hook adapters, validators, and CLI metric scripts target **Node 20+** ESM (`.mjs`, verified locally on `v24.14.0`, zero Python dependencies) for identical execution across Windows, macOS, and Linux.
+2. **Always-On Budget Invariant (`rules/AGENTS.md`):** Strictly **< 1,500 tokens (~5 KB max)**, functioning strictly as a router and security invariant block.
+3. **4-Layer Behavioral Control Stack:**
+   - **Layer 1 (`core/ORG_PRINCIPLES.md`, `~500` tok):** Stable cache-friendly prefix injected across all roles (zero sycophancy, fact/assumption ledger, primary-source grounding, no weakened checks, 2-strike premise escalation).
+   - **Layer 2 (`~/.cyorg/FOUNDER.md`, `~400` tok):** Binds active Gear (`Mentor` / `Peer` / `Autonomous Executive`), jargon filters, and budget posture.
+   - **Layer 3 (`skills/*/SKILL.md` + JIT Standard Cards):** Progressive disclosure strictly on-demand, embedding Contrastive Rubrics (*Amateur Slop vs. World-Class*).
+   - **Layer 4 (`core/contracts/*.md`):** Typed Output Contracts (`brief`, `research`, `strategy`, `plan`, `audit`, `executive-brief`) validated mechanically by `gates.mjs` before phase transitions unlock.
 
 ---
 
-## 3. Chief of Staff 4-Tier Triage Engine (`L0`–`L3`)
+## 3. Deep-Module Architecture (`core/lib/*.mjs`) & Thin Hook Adapters
 
-Before dispatching work or calling research tools, `cyorg-run` assigns a complexity tier (`L0`–`L3`) and displays a single-line triage header in chat:
-`[L2 Complex | Balanced | Domain: Software (Blind Spot) | Plan -> JIT Research -> Build -> Blind Audit]`
+Following `codebase-design` principles, all non-trivial logic lives inside **3 deep modules** with small external interfaces and injected filesystem/git adapters so 100% of business rules are unit-tested without spawning live LLMs.
 
-| Tier | Trigger & Blast Radius | Process Steps | Model Routing (`Lean` / `Balanced` / `Max Rigor`) | Verification & CEO Gate |
-|---|---|---|---|---|
-| **L0 — Direct** | Single localized edit, copy tweak, simple lookup; easily reversible. | 1 worker, zero blackboard ceremony. | `fast` / `fast` / `workhorse` | Self-check or visual/file diff; report directly. |
-| **L1 — Standard** | Single feature, landing section, targeted competitor brief; low-medium risk. | Light brief (`01-brief.md`) -> Cache check -> Execute -> Deterministic check. | `fast`+`workhorse` / `workhorse` / `workhorse` | Deterministic check (build/lint/link check) or single-pass review. |
-| **L2 — Complex** | Multi-file feature, GTM campaign plan, deep market research dossier; moderate risk. | Full blackboard -> Mandatory JIT Standard Card -> COO Capability Check -> Clean-room Specialist -> Deterministic checks -> **Mandatory Blind Audit**. | `workhorse` / `workhorse`+`frontier` on critical plan / `frontier` | Context-isolated `cyorg-audit` + `Stop` hook artifact lock. CEO interrupted only at `APPROVE` stages or deadlocks. |
-| **L3 — Bet-the-Company** | Venture business model fork, core data architecture, regulated domain (fintech/legal), irreversible public/paid ship. | Full blackboard -> Deep Primary-Source Standard Card -> **2–3 isolated parallel approaches** -> Blind pairwise rubric + Top-2 synthesis -> Cross-model `cyorg-audit`. | **Requires explicit CEO confirmation regardless of Budget Mode** (`workhorse`+`frontier` / `frontier`) | Explicit CEO pre-flight approval before parallel spawn; Decision Brief sign-off + human domain expert warning on low-reliability domains (e.g., Legal). |
+| Deep Module | Interface Surface (Exports) | Hidden Implementation & Invariants |
+|---|---|---|
+| **`core/lib/gates.mjs`** | `evaluatePreTool(event, config, traceStats)`<br>`evaluateStopGate(event, chunkState, fsAdapter)`<br>`validateContract(markdown, contractType)` | Enforces permission classes (`fileDelete`, `gitPush`, `toolOrMcpInstall`, `externalSpend`); blocks silent third-party MCP/CLI installs; runs `runaway-stopper` loop detection from `traceStats`; validates Typed Output Contracts; enforces `Stop` hook completion while strictly honoring `continuationActive === true` to prevent infinite agent loops. |
+| **`core/lib/memory.mjs`** | `buildSessionDigest(globalDir, ventureDir)`<br>`checkAntiDrift(ventureDir, gitAdapter)`<br>`planPromotion(chunkDir, hotDir, vaultDir)` | Builds `< 400`-token `SessionStart` digests; enforces `< 2,000`-token budget on Tier 1 Hot Index; detects out-of-band git/timestamp changes before planning (`checkAntiDrift`); computes non-destructive Tier 1 delta compactions and `ACTIVE`/`SUPERSEDED_BY` Tier 2 ADR promotions (`planPromotion`). |
+| **`core/lib/telemetry.mjs`** | `recordSpan(tracePath, span)`<br>`summarizeRun(tracePath)`<br>`checkProseBill(repoRoot)` | Appends OTel-aligned JSONL spans; aggregates per-organ `input`, `output`, `cache_creation`, and `cache_read` tokens; verifies `< 25%` planning-to-execution overhead ratio; checks automated byte/token ceilings across `AGENTS.md`, `ORG_PRINCIPLES.md`, `SKILL.md`, and Hot Index files. |
 
-**2-Strike Escalation Cap:** If an implementation fails automated checks or `cyorg-audit` twice on the same premise, execution pauses immediately and escalates to the CEO/Co-Founder with root cause analysis rather than looping blindly.
+### Antigravity Lifecycle Hook Adapters (`hooks.json` -> `hooks/*.mjs`)
 
----
+Each hook script is a **15–30 line Adapter** parsing Antigravity's camelCase protojson `stdin`, delegating to `core/lib/*.mjs`, and writing contract-compliant JSON to `stdout` (reusable verbatim for Claude Code adapters in v0.2):
 
-## 4. Core v0.1 Skill Contracts
-
-| Skill | Organizational Role | Trigger | Inputs | Outputs & Side Effects |
-|---|---|---|---|---|
-| **`cyorg-init`** | Onboarding Interviewer (Founder + HR + COO setup) | First run (`~/.cyorg/config.json` missing) or user invokes `/cyorg-init` | 6–8 structured interview questions (domains, mastery vs. blind spots, budget posture, permissions, comm style, venture values) | Writes `~/.cyorg/FOUNDER.md`, `COFOUNDER.md`, `config.json`, optional `ORG_PRINCIPLES.md`; triggers initial `cyorg-ops` scan; shows Autonomy Matrix summary for sign-off. |
-| **`cyorg-settings`** | Executive Control Panel | User asks to view/change models, verbosity, permissions, or stage HITL rules | Current `~/.cyorg/config.json` + requested delta | Displays clean summary table; validates invariants (e.g., Blind-Spot `AUTONOMOUS` keeps mandatory audit); updates `config.json` and `FOUNDER.md` if roles shift. |
-| **`cyorg-run`** | Chief of Staff + Co-Founder Interface | Non-trivial work requests or `/cyorg-run` | User prompt + `~/.cyorg/config.json` + `.cyorg/VENTURE.md` | Classifies `L0`–`L3`; resolves active Domain x 6-Stage Autonomy Matrix; scaffolds `.cyorg/initiatives/<slug>/`; orchestrates `cyorg-hr`, `cyorg-ops`, installed skills/subagents, and `cyorg-audit`; delivers `06-ceo-brief.md`. |
-| **`cyorg-hr`** | Head of HR (MASK Role Compiler & JIT Grounder) | Invoked by `cyorg-run` on L1–L3 tasks or `/cyorg-hr` | Target discipline/task + `FOUNDER.md` + `ORG_PRINCIPLES.md` + `~/.cyorg/standards-cache/` | Checks cache freshness (TTL); if stale/missing, runs time-boxed primary-source research to author `02-standard-card.md` (and updates cache); compiles clean-room **Operationalized MASK Charter** for the assigned specialist. |
-| **`cyorg-ops`** | COO (Capability Registry & Tool/MCP Gap Triage) | Setup (`cyorg-init`), new project init, or capability mismatch during `cyorg-run` | Installed skills (`~/.gemini/config/skills/`, workspace `.agents/skills/`), MCP servers (`mcp_config.json`), CLI tools (`git`, `gh`, `node`, etc.) | Writes/refreshes `~/.cyorg/CAPABILITIES.md`; maps tasks to deterministic code vs. installed tools vs. LLM; flags missing tools/MCPs with trust check & install command for **explicit CEO approval** (never auto-installs). |
-| **`cyorg-audit`** | Blind Auditor (System 3*) | Mandatory on all L2/L3 tasks and `AUTONOMOUS` Blind-Spot stages | `01-brief.md` + `02-standard-card.md` + `04-deliverable-manifest.md` + target artifact + raw check logs (NO builder chat/rationale) | Launches context-isolated verification pass; checks spec compliance, epistemic rigor, hidden shortcuts, and failure modes; writes `05-blind-audit.md` with strict verdict (`PASS` / `FAIL` / `ESCALATE_DEADLOCK`). |
-
----
-
-## 5. Deterministic Lifecycle Hooks (`hooks.json` & `hooks/*.mjs`)
-
-CYORG relies on Antigravity's camelCase JSON stdin/stdout hook protocol rather than hoping agents remember markdown instructions across long turns.
-
-| Hook Event | Script | Matcher | Behavior & Return Contract |
+| Hook Event | Adapter | Matcher | Action |
 |---|---|---|---|
-| **`SessionStart`** | `hooks/session-start.mjs` | N/A | Checks `~/.cyorg/config.json`. If missing, injects lightweight prompt directing the agent to offer `/cyorg-init`. If present, summarizes Founder profile, Budget Mode, and any active `.cyorg/initiatives/*/state.json` into a `<400 token` `injectSteps` `systemMessage`. |
-| **`PreToolUse`** | `hooks/pre-tool-gate.mjs` | `run_command\|write_file\|edit_file\|call_mcp_tool` | Inspects tool arguments against `~/.cyorg/config.json` permissions: forces confirmation (`"decision": "force_ask"`) on `git push`, destructive file deletions (`rm -rf`, `Remove-Item -Recurse`), package/MCP global installs (`npm install -g`, `npx`, `agy plugin install`), or flagged external spend commands; protects `~/.cyorg/ORG_PRINCIPLES.md` / `config.json` from silent unapproved self-edits. |
-| **`PostToolUse`** | `hooks/post-tool-trace.mjs` | `*` | If an active `.cyorg/initiatives/<slug>/state.json` exists, appends a compact telemetry record (`ts`, `tool`, `status`, `error`) to `trace.jsonl`. Never blocks; always returns `{}`. |
-| **`Stop`** | `hooks/stop-verify.mjs` | N/A | Checks `terminationReason` and **`continuationActive`**. If `continuationActive === true`, `terminationReason !== "NO_TOOL_CALL"`, or `!fullyIdle`, exits cleanly (`{}`) to avoid infinite continuation loops or blocking user cancellation. Otherwise, checks active `state.json` for `L2`/`L3` or `AUTONOMOUS` Blind-Spot runs: if `02-standard-card.md` is missing or `05-blind-audit.md` lacks `Verdict: PASS` (and status is not `WAITING_CEO_APPROVAL` or `ESCALATED`), blocks stopping with `{"decision": "continue", "reason": "CYORG Gate: Complete required 02-standard-card.md and passing 05-blind-audit.md before finishing."}`. |
+| `SessionStart` | `hooks/session-start.mjs` | N/A | Calls `buildSessionDigest`; injects `< 400`-tok Founder & Active Chunk Digest via `injectSteps` (or prompts `/cyorg-init`). |
+| `PreToolUse` | `hooks/pre-tool-gate.mjs` | `run_command\|write_file\|edit_file\|call_mcp_tool` | Calls `evaluatePreTool`; enforces `force_ask`/`ask`/`deny` on destructive deletes, pushes, tool installs, external spend, or runaway loops. |
+| `PostToolUse` | `hooks/post-tool-trace.mjs` | `*` | Calls `recordSpan`; writes compact OTel-aligned telemetry into active chunk `trace.jsonl`; returns `{}`. |
+| `Stop` | `hooks/stop-verify.mjs` | N/A | Calls `evaluateStopGate`; exits `{}` if `continuationActive`, `!fullyIdle`, or user-canceled; otherwise blocks completion (`decision: "continue"`) if required `CONTRACT.md` or passing `AUDIT.md` is missing. |
 
 ---
 
-## 6. Core Data Schemas & File Contracts
+## 4. The 5 Core `agentskills.io` Skills (v0.1 Scope)
 
-### 6.1 Global Config (`~/.cyorg/config.json`)
+Keeping v0.1 strictly capped at **5 cohesive skills** prevents tool sprawl (per v1 HITL Default, granular `/cyorg-settings` toggle menus are deferred to v2):
 
+1. **`cyorg-init`:** Runs the 5-Signal calibration interview (or 10-second **Bio-Drop Shortcut**), drafts `~/.cyorg/FOUNDER.md`, `COFOUNDER.md`, and `config.json`, triggers initial `cyorg-ops` scan, and confirms defaults with the CEO.
+2. **`cyorg-run`:** The Unified Executive Desk. Triggers COO `checkAntiDrift`, runs context-adaptive intake, classifies Depth Compression (`Major Venture`, `Focused Deliverable`, `Single Craft`), drives the 7-Phase Spine, sequences Kill-Risk-First chunks, enforces the `<= 5` justified coalition cap, invokes `cyorg-hr`/`cyorg-ops`/`cyorg-audit`, triggers Promotion Gate, and delivers plain-language **Proof-of-Reality Packs**.
+3. **`cyorg-hr`:** Head of HR lifecycle skill. Compiles Operationalized **MASK** charters infused with Layer 1 `ORG_PRINCIPLES.md`, active Gear instructions, Cognitive Forcing Functions, and targeted Delta Research to produce TTL-cached **Domain Standard Cards** with Contrastive Rubrics (*Amateur Slop vs. World-Class*).
+4. **`cyorg-ops`:** COO lifecycle skill. Scans local skills, MCPs, and CLIs into `~/.cyorg/CAPABILITIES.md`, composes atomic `skills.sh` packs (`marketingskills`, `/tdd`, `/modern-web-guidance`, browser QA) while **blocking rival meta-orchestrators**, and surfaces vetted tool recommendations strictly for **explicit CEO approval**.
+5. **`cyorg-audit`:** Context-isolated System 3* verifier. Receives *only* `CONTRACT.md`, Domain Standard Card, workspace deliverable, and raw Type 1 execution logs (never builder chat/rationale). Grades binary Pass/Fail contract rules under Tri-Modal verification, tracks Loop 1 retries (max 2), and emits `AUDIT.md`.
+
+---
+
+## 5. Canonical Data Contracts & Schemas
+
+### 5.1 Global Founder Config (`~/.cyorg/config.json`)
 ```json
 {
-  "schemaVersion": "0.1.0",
+  "schemaVersion": "1.0.0",
   "founder": {
     "name": "Justin",
-    "archetype": "digital-strategy-director-non-coder",
-    "communication": {
-      "verbosity": "executive-brief",
-      "jargonInBlindSpots": "minimize-plain-language"
-    }
+    "briefStyle": "concise-executive",
+    "pushbackBluntness": "direct",
+    "jargonInBlindSpots": "minimize-plain-language"
   },
   "budget": {
-    "mode": "balanced",
-    "modelRouting": {
-      "fast": "inherit-flash",
-      "workhorse": "inherit",
-      "frontier": "inherit-pro"
-    },
-    "requireApprovalForL3Tournament": true,
-    "requireApprovalForPaidApis": true
+    "posture": "balanced",
+    "modelRouting": { "fast": "inherit-flash", "workhorse": "inherit", "frontier": "inherit-pro" },
+    "requireApprovalForExternalSpend": true
+  },
+  "domains": {
+    "strategy": { "competence": "mastery", "defaultGear": "peer" },
+    "marketing": { "competence": "mastery", "defaultGear": "peer" },
+    "software": { "competence": "blind_spot", "defaultGear": "autonomous_exec" },
+    "legal": { "competence": "blind_spot", "defaultGear": "mentor_with_human_flag" }
   },
   "permissions": {
     "fileDelete": "ask",
     "gitPush": "force_ask",
     "toolOrMcpInstall": "force_ask",
     "externalSpend": "force_ask"
-  },
-  "domains": {
-    "software": {
-      "competence": "blind_spot",
-      "stages": {
-        "discovery": "CO_CREATE",
-        "strategy": "APPROVE",
-        "spec": "AUTONOMOUS",
-        "execution": "AUTONOMOUS",
-        "qa": "AUTONOMOUS",
-        "ship": "APPROVE"
-      }
-    },
-    "marketing": {
-      "competence": "mastery",
-      "stages": {
-        "discovery": "CO_CREATE",
-        "strategy": "CO_CREATE",
-        "spec": "APPROVE",
-        "execution": "INFORM",
-        "qa": "APPROVE",
-        "ship": "APPROVE"
-      }
-    },
-    "research": {
-      "competence": "mastery",
-      "stages": {
-        "discovery": "CO_CREATE",
-        "strategy": "APPROVE",
-        "spec": "AUTONOMOUS",
-        "execution": "AUTONOMOUS",
-        "qa": "APPROVE",
-        "ship": "APPROVE"
-      }
-    }
   }
 }
 ```
 
-### 6.2 Initiative State (`.cyorg/initiatives/<slug>/state.json`)
-
+### 5.2 Chunk State (`.cyorg/vault/chunks/NN-<slug>/state.json`)
 ```json
 {
-  "schemaVersion": "0.1.0",
-  "initiativeId": "wxdj-q1-launch-gtm",
-  "domain": "marketing",
-  "tier": "L2",
-  "currentStage": "execution",
+  "schemaVersion": "1.0.0",
+  "chunkId": "01-kill-risk-viability",
+  "compressionMode": "major",
+  "activePhase": 3,
   "status": "IN_PROGRESS",
-  "founderCompetence": "mastery",
-  "requiresStandardCard": true,
-  "requiresBlindAudit": true,
+  "blindSpotExecution": false,
+  "coalition": [
+    { "role": "Hardware Economist", "gear": "peer", "orthogonalScope": "BOM & payback model" },
+    { "role": "Permit Specialist", "gear": "peer", "orthogonalScope": "Grid & legal blockers" }
+  ],
+  "requiresAudit": true,
+  "auditVerdict": "PENDING",
   "attemptCount": 1,
-  "createdAt": "2026-12-01T04:00:00Z",
-  "updatedAt": "2026-12-01T04:12:00Z"
+  "consecutiveErrorCount": 0
+}
+```
+*Invariant:* `coalition.length <= 5`, and whenever `coalition.length > 1`, every entry requires a non-empty `orthogonalScope` justification.
+
+### 5.3 OTel-Aligned Telemetry Span (`trace.jsonl`)
+```json
+{
+  "ts": "2026-12-07T10:15:00Z",
+  "chunkId": "01-kill-risk-viability",
+  "organ": "specialist:permit",
+  "phase": 3,
+  "tool": "search_web",
+  "status": "ok",
+  "tokens": { "input": 1820, "output": 410, "cacheCreation": 0, "cacheRead": 1400 }
 }
 ```
 
-Valid `status` values: `IN_PROGRESS` | `WAITING_CEO_APPROVAL` | `AUDIT_FAILED` | `ESCALATED` | `COMPLETED`.
-Valid `currentStage` values: `discovery` | `strategy` | `spec` | `execution` | `qa` | `ship`.
-
-### 6.3 Operationalized MASK Role Charter (Compiled per Dispatch)
-
-```markdown
-# Role Charter: [Role Title — Framing Only]
-- **Initiative:** <slug> | **Tier:** <L1/L2/L3> | **Stage:** <stage>
-- **Founder Calibration:** <Mastery / Working / Blind Spot> — <output style rule>
-
-## M — Mindset (Epistemic & Decision Heuristics)
-- Ground decisions in primary sources, actual files, or observed tool outputs.
-- Separate verified facts from assumptions; abstain/flag when evidence conflicts.
-- Steelman alternatives and surface failure modes before executing.
-
-## A — Attitude (Quality Bar & Failure Intolerance)
-- Reject placeholders, fabricated citations, disabled tests, or weakened thresholds.
-- Never self-certify completion on Blind-Spot deliverables; log objective checks honestly.
-- Escalate after 2 failed attempts on the same premise rather than guessing.
-
-## S — Skills (Bound Workflows & Contracts)
-- Installed Skills / MCPs to invoke: [<skill-or-mcp-list>]
-- Required Verification Commands: [<test/lint/browser commands or rubric>]
-- Deliverable Output Path: `.cyorg/initiatives/<slug>/04-deliverable-manifest.md`
-
-## K — Knowledge (Grounded Context)
-- Read Only: `01-brief.md`, `02-standard-card.md`, `03-plan.md`, and listed workspace paths.
-```
-
-### 6.4 Domain Standard Card (`02-standard-card.md` & `~/.cyorg/standards-cache/`)
-
+### 5.4 Tier 2 ADR Frontmatter (`vault/decisions/ADR-XXX-*.md`)
 ```markdown
 ---
-domain: software-web-app
-task_type: auth-and-dashboard-ui
-verified_at: 2026-12-01
-ttl_days: 30
-sources:
-  - https://example-primary-doc-or-standard
+id: ADR-012
+status: ACTIVE
+supersedes: ADR-009
+superseded_by: null
+verified_at: 2026-12-07
 ---
-# Domain Standard Card: <Domain / Task Type>
-
-## 1. World-Class Methodology (How Top Practitioners Approach This)
-- Exact sequence of analytical/engineering steps before producing final artifacts.
-
-## 2. Non-Negotiable Quality Bar
-- Measurable acceptance thresholds (accessibility, security, financial math, citation depth, etc.).
-
-## 3. Common Failure Modes & Anti-Patterns
-- Specific traps AI agents or juniors fall into for this task type.
-
-## 4. Capability & Tooling Triage
-- Deterministic code/checks required vs. specialized MCP/3rd-party tools vs. human sign-off boundaries.
-
-## 5. Handoff Contract to Next Stage / Blind Auditor
-- Required files, evidence logs, and format expected by downstream verification.
-```
-
-### 6.5 Blind Audit Report (`05-blind-audit.md`)
-
-```markdown
-# Blind Audit Report: <initiative-slug>
-- **Auditor Isolation:** Clean context (no builder rationale or chat history provided)
-- **Contract Checked:** `01-brief.md`, `02-standard-card.md`, `04-deliverable-manifest.md`
-- **Automated Checks Observed:** <exact command & pass/fail summary, or "N/A — subjective deliverable">
-
-## Findings
-| Severity | Dimension | Evidence / Line / Reference | Required Fix |
-|---|---|---|---|
-| Critical / Major / Minor | Spec / Quality Bar / Security / Epistemic | Exact observed flaw | Actionable delta |
-
-## Verdict
-Verdict: PASS | FAIL | ESCALATE_DEADLOCK
-- **Plain-Language Rationale (1–3 sentences for Co-Founder/CEO):** ...
-```
-
-### 6.6 CEO Decision Brief (`06-ceo-brief.md`)
-
-```markdown
-# Executive Brief: <initiative-slug>
-- **Status:** <Ready for Sign-Off | Completed | Needs Decision>
-- **Triage & Cost Profile:** <L2 Complex | Balanced | Blind Audit: PASS>
-
-## 1. Bottom Line (Plain Language)
-- 2–4 sentences explaining what changed, what passed verification, and why it matters.
-
-## 2. Options & Trade-Offs (Included When Decision Needed)
-| Option | Upside | Risk / Cost | Reversible? |
-|---|---|---|---|
-| A (Recommended) | ... | ... | Yes / No |
-| B | ... | ... | Yes / No |
-
-## 3. Co-Founder Recommendation & Unresolved Risks
-- Clear single recommendation + honest callout of any low-reliability / external expert flags.
-
-## 4. Artifact Trail
-- Brief: `01-brief.md` | Standard: `02-standard-card.md` | Audit: `05-blind-audit.md`
 ```
 
 ---
 
-## 7. Multi-Harness Portability Map (v0.2 Readiness)
+## 6. 3-Level Clinical-Grade Eval & CI Architecture (`tests/` + `evals/`)
 
-Keeping CYORG's kernel files in `core/` guarantees v0.1 stays specific to Antigravity only in thin adapter manifests:
-
-| CYORG Layer | v0.1 Antigravity Plugin | v0.2 Claude Code Adapter | v0.2 KiloCode / OpenRouter |
-|---|---|---|---|
-| **Always-On Kernel** | `rules/AGENTS.md` | `CLAUDE.md` importing `core/ORG_PRINCIPLES.md` | Custom instructions / `.kilocoderules` |
-| **On-Demand Workflows** | `skills/cyorg-*/SKILL.md` | `.claude/skills/cyorg-*/SKILL.md` | Mode prompts referencing `core/templates/` |
-| **Lifecycle Enforcement** | `hooks.json` -> `hooks/*.mjs` | `.claude/settings.json` hooks -> `hooks/*.mjs` | CLI runner wrapper executing shared `core/` validators |
-| **State & Blackboard** | `~/.cyorg/` + `.cyorg/` | Identical (`~/.cyorg/` + `.cyorg/`) | Identical (`~/.cyorg/` + `.cyorg/`) |
+1. **`tests/` (`node --test` — Deterministic CI Gate):**
+   - `hooks.test.mjs`: Stdin/stdout contracts for all 4 hooks, `continuationActive` loop safety, `force_ask` install blocks, `runaway-stopper` trigger thresholds.
+   - `contracts.test.mjs`: Validates positive/negative parsing of all 6 Typed Output Contracts (`CONTRACT.md`, `AUDIT.md`, etc.).
+   - `memory-budget.test.mjs`: Verifies `< 2,000`-token Hot Index cap, Anti-Drift git mismatch detection, and Promotion Gate `SUPERSEDED_BY` updates.
+   - `prose-bill.test.mjs`: Automated byte/token ceilings on `rules/AGENTS.md` (`< 1,500` tok), `core/ORG_PRINCIPLES.md` (`<= 600` tok), and individual `SKILL.md` files.
+2. **`evals/` (Behavioral & Clinical Benchmark Harness):**
+   - `evals/triggers/`: Prompt sets (`direct`, `indirect`, `near-miss negatives`, unread `heldout.json`, and `--crowded` collision tests with `skills.sh` packs active).
+   - `evals/traps/`: Automated fixtures testing `pass^3` reliability on Over-Interrogation (`Single Craft`), Anti-Sycophancy, Blind-Spot Jargon Leakage, and Planted-Defect Catching.
+   - `evals/judge-calibration/`: 15–20 human-labeled traces verifying `cyorg-audit` binary **TPR** and **TNR** (with grader assertion self-critique).
+   - `evals/benchmark/`: Headless runner (`Arm A: Raw Prompt` vs. `Arm B: CYORG`) with automated **residual leak scan**, **verbosity-bias telemetry**, and **Intention-to-Treat (ITT)** scoring before Per-Protocol analysis.
