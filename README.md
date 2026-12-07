@@ -1,6 +1,6 @@
 # CYORG — Cybernetic Organization OS
 
-> **Status:** Strategy Phase Active — Core Doctrine Locked in [Strategy Doctrine](./docs/STRATEGY_DOCTRINE.md) (Pre-Implementation)
+> **Status:** Strategy Phase Complete — Core Doctrine, Control Stack & Eval Framework Locked in [Strategy Doctrine](./docs/STRATEGY_DOCTRINE.md)
 
 **CYORG** is a founder-calibrated, budget-aware executive operating layer for AI agents. Instead of throwing generic "act like a world-class expert" prompts or bloated 15x-token multi-agent swarms at every task, CYORG brings real organizational discipline — **Founder calibration, Chief of Staff triage, operationalized HR role compilation, COO capability governance, and context-isolated blind auditing** — directly into modern agent harnesses.
 
@@ -30,10 +30,11 @@ Existing agent skill packs and orchestrators leave four critical gaps:
 
 | Document | Purpose |
 |---|---|
-| **[Strategy Doctrine](./docs/STRATEGY_DOCTRINE.md)** | Canonical vision ("Structured Cognitive Capital"), 3 interaction gears, 7-Phase Spine, Cognitive Forcing Functions, Tri-Modal Verification, Decoupled Hierarchy, and Chief of Staff coalition rules. |
-| **[Interactive Pitch Deck & System Reference](./docs/cyorg-deck.html)** | Self-contained, offline 9-slide interactive startup pitch deck and system flow explorer (Problem-Solution, 3 Gears, 5-Band Org Map, 7-Phase Spine, Scenario Walkthroughs, Memory Demo, Landscape & Roadmap). |
+| **[Strategy Doctrine](./docs/STRATEGY_DOCTRINE.md)** | Canonical vision ("Structured Cognitive Capital"), 3 interaction gears, 7-Phase Spine, Two-Tier Memory, 4-Layer Control Stack, 3-Level Eval Stack, and Chief of Staff coalition rules. |
+| **[Interactive Pitch Deck & System Reference](./docs/cyorg-deck.html)** | Self-contained, offline 10-slide interactive startup pitch deck and system explorer (Problem-Solution, 3 Gears, 5-Band Org Map, 7-Phase Spine, Scenario Walkthroughs, Memory Demo, Control & Measurement, Landscape & Roadmap). |
 | **[Design Notes](./docs/DESIGN_NOTES.md)** | Founding thesis, empirical research constraints, kept/deferred scope, locked Q1–Q9 decisions, and operationalized MASK doctrine. |
 | **[Landscape Research](./docs/LANDSCAPE_RESEARCH.md)** | Primary-source 2026 competitive audit (13 open-source repos, commercial AI-employee tools, security CVEs) and actionable Keep/Borrow/Kill matrix. |
+| **[Eval & Monitoring Research](./docs/EVAL_AND_MONITORING_RESEARCH.md)** | Primary-source inspection of Anthropic, gstack, marketingskills, superpowers, Husain/Shankar, and OTel/Langfuse evaluation and telemetry standards. |
 | **[Architecture Specification](./docs/ARCHITECTURE.md)** | Full v0.1 system topology, three-layer state separation, `L0`–`L3` triage engine, 6 skill contracts, Node.js lifecycle hooks, and canonical JSON/Markdown schemas. |
 | **[Execution Roadmap](./docs/ROADMAP.md)** | Phased implementation plan from Phase 1 (v0.1 Antigravity plugin + tests) through Phase 2 live validation on **WXDJ** and **Xeam Core**. |
 | **[License](./LICENSE)** | Repository license. |

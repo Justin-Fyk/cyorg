@@ -166,7 +166,7 @@
           <span class="eyebrow badge" style="border-color: var(--c1); background: color-mix(in srgb, var(--c1) 14%, var(--card)); color: var(--fg);">
             CYORG · Cybernetic Organization OS
           </span>
-          <span id="slide-counter" class="mono tag">01 / 09</span>
+          <span id="slide-counter" class="mono tag">01 / 10</span>
           <span class="muted" style="font-size: 12px;">Startup Pitch Deck &amp; Central System Reference</span>
         </div>
 
@@ -527,10 +527,54 @@
       </div>
     </section>
 
-    <!-- SLIDE 08: COMPETITIVE LANDSCAPE & MOAT -->
-    <section data-slide="7" class="cy-slide card stack-lg hidden">
+    <!-- SLIDE 08: CONTROL & MEASUREMENT (CONSTITUTIONAL STACK & CLINICAL EVALS) -->
+    <section data-slide="7" class="cy-slide card stack-md hidden">
       <div class="row-between">
-        <span class="eyebrow" style="color: var(--c4);">08 · Competitive Landscape &amp; Unfair Advantage</span>
+        <span class="eyebrow" style="color: var(--c1);">08 · Behavioral Control &amp; Clinical Measurement</span>
+        <span class="muted" style="font-size: 12px;">Reproducible World-Class Responses + Provable ROI</span>
+      </div>
+
+      <div class="stack-sm" style="max-width: 820px;">
+        <h2>How CYORG Enforces World-Class Behavior &amp; Proves It Works</h2>
+        <p class="muted" style="font-size: 13px;">
+          Workflows only order steps. CYORG enforces <em>how</em> every agent reasons and responds via a 4-layer Constitutional Control Stack — and audits effectiveness using clinical-trial benchmarks instead of "vibe checks."
+        </p>
+      </div>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="panel stack-md">
+          <div>
+            <h3>1. The 4-Layer Constitutional Control Stack</h3>
+            <p class="muted" style="font-size: 12px;">Short, orthogonal layers — zero bloated 40-page manuals that decay in context.</p>
+          </div>
+          <div class="grid-2" style="gap: 8px;">
+            <button type="button" data-ctrl="l1" class="btn ctrl-btn" style="text-align: left;">L1 · Code of Conduct</button>
+            <button type="button" data-ctrl="l2" class="btn ctrl-btn" style="text-align: left;">L2 · Founder Calibration</button>
+            <button type="button" data-ctrl="l3" class="btn ctrl-btn" style="text-align: left;">L3 · Craft Rubrics &amp; JIT</button>
+            <button type="button" data-ctrl="l4" class="btn ctrl-btn" style="text-align: left;">L4 · Typed Output Contracts</button>
+          </div>
+          <div id="ctrl-detail" class="tag stack-sm" style="padding: 12px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; font-size: 12px;"></div>
+        </div>
+
+        <div class="panel stack-md">
+          <div>
+            <h3>2. 3-Level Clinical-Grade Measurement &amp; Evals</h3>
+            <p class="muted" style="font-size: 12px;">Built from primary-source 2026 engineering practices (Anthropic, gstack, superpowers, marketingskills, Husain/Shankar).</p>
+          </div>
+          <div class="row-wrap">
+            <button type="button" data-ev="ev1" class="btn eval-btn">Level 1 · Live Telemetry</button>
+            <button type="button" data-ev="ev2" class="btn eval-btn">Level 2 · Blind A/B Suite</button>
+            <button type="button" data-ev="ev3" class="btn eval-btn">Level 3 · Regression &amp; TPR/TNR</button>
+          </div>
+          <div id="eval-detail" class="tag stack-sm" style="padding: 12px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; font-size: 12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: COMPETITIVE LANDSCAPE & MOAT -->
+    <section data-slide="8" class="cy-slide card stack-lg hidden">
+      <div class="row-between">
+        <span class="eyebrow" style="color: var(--c4);">09 · Competitive Landscape &amp; Unfair Advantage</span>
         <span class="muted" style="font-size: 12px;">Primary-Source Audit Across 1.78M+ GitHub Stars &amp; SaaS</span>
       </div>
 
@@ -581,10 +625,10 @@
       </div>
     </section>
 
-    <!-- SLIDE 09: TWO-HORIZON ROADMAP -->
-    <section data-slide="8" class="cy-slide card stack-lg hidden">
+    <!-- SLIDE 10: TWO-HORIZON ROADMAP -->
+    <section data-slide="9" class="cy-slide card stack-lg hidden">
       <div class="row-between">
-        <span class="eyebrow" style="color: var(--c1);">09 · Strategic Roadmap</span>
+        <span class="eyebrow" style="color: var(--c1);">10 · Strategic Roadmap</span>
         <span class="badge">Prove the Brain Before Building the Body</span>
       </div>
 
@@ -620,7 +664,7 @@
       </div>
 
       <div class="panel row-between" style="font-size: 13px;">
-        <span><strong>Immediate Next Focus:</strong> Lock Two-Tier Memory &amp; Founder Minimum Signal before blueprint reconciliation.</span>
+        <span><strong>Status:</strong> Strategy Doctrine, Control Stack &amp; Eval Framework Locked — Ready for Blueprint Reconciliation.</span>
         <span class="mono muted" style="font-size: 12px;">Use &larr; / &rarr; keys to review slides</span>
       </div>
     </section>
@@ -645,8 +689,9 @@
         "05 7-Phase Spine",
         "06 Mechanics in Flow",
         "07 Scale & Memory",
-        "08 Landscape & Moat",
-        "09 Roadmap"
+        "08 Control & Evals",
+        "09 Landscape & Moat",
+        "10 Roadmap"
       ];
 
       const ARCHETYPES = {
@@ -1082,6 +1127,70 @@
         }
       };
 
+      const CONTROL_LAYERS = {
+        l1: {
+          badge: "ORG_PRINCIPLES.md · ~500 Tokens · Cache-Friendly Prefix",
+          title: "Layer 1 · The Constitution (Org Code of Conduct)",
+          controls: "Character & epistemic honesty: zero sycophancy, separate verified facts from guesses, cite primary sources, never silence failing tests, and trigger 2-strike premise escalation.",
+          loading: "Injected cleanly at the top of every role's context so ethics stay rock-solid while maximizing prompt-cache hits.",
+          eliminates: "Eliminates sycophantic validation, fabricated evidence, and 'looks good to me' shortcuts."
+        },
+        l2: {
+          badge: "FOUNDER.md · ~400 Tokens · Session & Chunk Start",
+          title: "Layer 2 · Executive Calibration",
+          controls: "Selects active Interaction Gear (Mentor / Peer / Autonomous Exec), enforces zero code jargon in Blind Spots, tunes bluntness, and locks budget posture.",
+          loading: "Loaded at initialization and per chunk; supports conversational per-chunk overrides without editing permanently.",
+          eliminates: "Eliminates jargon walls for non-coders and patronizing basics for domain masters."
+        },
+        l3: {
+          badge: "Atomic SKILL.md + JIT Domain Standard Card · On-Demand",
+          title: "Layer 3 · Craft Standards & Contrastive Rubrics",
+          controls: "Defines what top-1% world-class looks like vs. amateur/AI slop for this exact task, grounded in live 2026 tools & primary benchmarks.",
+          loading: "Strict progressive disclosure — loaded ONLY by the specialist executing that exact craft.",
+          eliminates: "Eliminates stale pre-trained habits and vague 'act like an expert' roleplay."
+        },
+        l4: {
+          badge: "core/contracts/*.md · Mechanically Gated at Exit",
+          title: "Layer 4 · Typed Output Contracts (Response Schemas)",
+          controls: "Requires explicit structured components per phase (e.g., Strategy MUST include Assumptions Ledger, >= 2 Options & 12-Month Pre-Mortem; Audit MUST output binary evidence + PASS/FAIL).",
+          loading: "Verified deterministically by exit hooks before downstream stages unlock.",
+          eliminates: "Eliminates fluffy handoffs, skipped Pre-Mortems, and incomplete deliverables."
+        }
+      };
+
+      const EVAL_LEVELS = {
+        ev1: {
+          badge: "Every Live Run · OTel-Aligned JSONL + Zero-Dep CLI",
+          title: "Level 1 · Automatic Live Telemetry & Token Attribution",
+          bullets: [
+            "Per-Organ Token & Cache Tracking (superpowers pattern): logs input, output, cache_creation & cache_read separately across CoS, HR, Specialist & Auditor.",
+            "Planning-to-Execution Overhead < 25%: prevents BMAD/GSD's 4:1 planning token bleed.",
+            "Trigger & Compression Accuracy >= 95%: fast-paths simple craft asks while scoping complex ventures properly.",
+            "Healthy Audit Band: tracks Attempt-1 Contract Compliance and real defects caught by System 3*."
+          ]
+        },
+        ev2: {
+          badge: "Golden Benchmark Suite (6–8 Cross-Domain Missions)",
+          title: "Level 2 · Clinical-Grade Blind A/B Benchmarks vs. Raw Baseline",
+          bullets: [
+            "Blinded Arm X vs. Arm Y (gstack ablation + Anthropic comparator): strips all CYORG headers, runs residual leak scan & tracks verbosity-bias ratio.",
+            "Intention-to-Treat (ITT) Before Per-Protocol: failed triggers or aborted loops count honestly in top-line scores.",
+            "Target Bars: >= 75% blind pairwise win rate on complex asks, >= 95% verified citation accuracy & passing automated/Playwright checks.",
+            "CEO Turn Efficiency: measures First-Time-Right rate and corrective back-and-forth turns saved."
+          ]
+        },
+        ev3: {
+          badge: "CI Gate on Every Skill, Contract, or Hook Change",
+          title: "Level 3 · Behavioral Regression Evals & Judge Calibration",
+          bullets: [
+            "pass^3 Consistency Bar (Anthropic): core routing, anti-drift & blind-audit traps must pass 3 consecutive runs, not lucky single passes.",
+            "Held-Out + Crowded-Room Triggers (marketingskills): tests direct, indirect & near-miss negatives alongside external packs with 1 unread held-out set.",
+            "Binary Blind Auditor TPR/TNR (Husain & Shankar): eliminates noisy 1–5 ratings; audits cyorg-audit recall & specificity on founder-labeled gold traces.",
+            "CI Prose-Bill Caps: hard automated byte/token ceilings on ORG_PRINCIPLES.md, kernel & Tier 1 Hot Index (< 2k tok)."
+          ]
+        }
+      };
+
       const state = {
         theme: "dark",
         slide: 0,
@@ -1093,13 +1202,16 @@
         scenario: "ikea",
         stepIdx: 0,
         loop: "loop1",
-        memMode: "steady"
+        memMode: "steady",
+        ctrlLayer: "l1",
+        evalLevel: "ev1"
       };
 
       function renderDeck() {
         const total = SLIDE_TITLES.length;
         const idxStr = (state.slide + 1 < 10 ? "0" : "") + (state.slide + 1);
-        document.getElementById("slide-counter").textContent = idxStr + " / 0" + total;
+        const totalStr = (total < 10 ? "0" : "") + total;
+        document.getElementById("slide-counter").textContent = idxStr + " / " + totalStr;
 
         const modeBtn = document.getElementById("mode-toggle");
         modeBtn.textContent = state.allMode ? "View: Single Slide" : "View: All Slides / Print";
@@ -1324,6 +1436,31 @@
           "</div>";
       }
 
+      function renderControlEval() {
+        document.querySelectorAll(".ctrl-btn").forEach(function (b) {
+          b.classList.toggle("btn-active", b.getAttribute("data-ctrl") === state.ctrlLayer);
+        });
+        const cl = CONTROL_LAYERS[state.ctrlLayer];
+        document.getElementById("ctrl-detail").innerHTML =
+          '<div class="mono" style="color: var(--c1); font-size: 12px;">' + esc(cl.badge) + "</div>" +
+          '<strong style="font-size: 14px;">' + esc(cl.title) + "</strong>" +
+          '<div><strong>Controls:</strong> <span class="muted">' + esc(cl.controls) + "</span></div>" +
+          '<div><strong>Loading &amp; Gate:</strong> <span class="muted">' + esc(cl.loading) + "</span></div>" +
+          '<div class="tag" style="padding: 8px; border-radius: 6px; border-color: var(--c2); background: color-mix(in srgb, var(--c2) 10%, var(--card));">' + esc(cl.eliminates) + "</div>";
+
+        document.querySelectorAll(".eval-btn").forEach(function (b) {
+          b.classList.toggle("btn-active", b.getAttribute("data-ev") === state.evalLevel);
+        });
+        const ev = EVAL_LEVELS[state.evalLevel];
+        const evList = ev.bullets.map(function (item) {
+          return '<div style="display: flex; gap: 6px;"><span style="color: var(--c2);">&#9656;</span><span class="muted">' + esc(item) + "</span></div>";
+        }).join("");
+        document.getElementById("eval-detail").innerHTML =
+          '<div class="mono" style="color: var(--c2); font-size: 12px;">' + esc(ev.badge) + "</div>" +
+          '<strong style="font-size: 14px;">' + esc(ev.title) + "</strong>" +
+          '<div class="stack-sm">' + evList + "</div>";
+      }
+
       /* ---------------- WIRE EVENTS ---------------- */
       document.getElementById("theme-toggle").addEventListener("click", function () {
         state.theme = state.theme === "dark" ? "light" : "dark";
@@ -1386,6 +1523,12 @@
       document.querySelectorAll(".mem-btn").forEach(function (btn) {
         btn.addEventListener("click", function () { state.memMode = btn.getAttribute("data-mem"); renderMemory(); });
       });
+      document.querySelectorAll(".ctrl-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.ctrlLayer = btn.getAttribute("data-ctrl"); renderControlEval(); });
+      });
+      document.querySelectorAll(".eval-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.evalLevel = btn.getAttribute("data-ev"); renderControlEval(); });
+      });
 
       renderDeck();
       renderArchetypes();
@@ -1393,6 +1536,7 @@
       renderSpine();
       renderScenarios();
       renderMemory();
+      renderControlEval();
     })();
   </script>
 </body>

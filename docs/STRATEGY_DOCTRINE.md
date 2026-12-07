@@ -1,9 +1,9 @@
 # CYORG — Canonical Strategy Doctrine
 
-> **Status:** Active Canonical Strategy (Pre-Implementation — Strategy Phase Open on Final 2 Conceptual Items)
-> **Updated:** December 2, 2026
+> **Status:** Locked Canonical Strategy (Strategy Phase Complete — Ready for Blueprint Reconciliation)
+> **Updated:** December 7, 2026
 > **Supersedes / Synthesizes:** Early Phase 0 [Design Notes](./DESIGN_NOTES.md) & post-audit strategic breakthroughs
-> **Related Docs:** [Landscape Research](./LANDSCAPE_RESEARCH.md) | [Architecture Draft](./ARCHITECTURE.md) | [Roadmap Draft](./ROADMAP.md) | [Repository README](../README.md)
+> **Related Docs:** [Landscape Research](./LANDSCAPE_RESEARCH.md) | [Eval & Monitoring Research](./EVAL_AND_MONITORING_RESEARCH.md) | [Architecture Draft](./ARCHITECTURE.md) | [Roadmap Draft](./ROADMAP.md) | [Repository README](../README.md)
 
 ---
 
@@ -135,10 +135,68 @@ Derived directly from the [Landscape Research](./LANDSCAPE_RESEARCH.md) audit:
 
 ---
 
-## 9. Resume Point — Open Strategy Agenda (Pre-Implementation)
+## 9. Two-Tier Living Institutional Memory
 
-Before reconciling [Architecture Draft](./ARCHITECTURE.md) and [Roadmap Draft](./ROADMAP.md) or writing any Phase 1 code, resolve these final two conceptual strategy pieces with concrete Co-Founder recommendations:
+Flat append-only summary files bloat over multi-month projects, while naive vector RAG retrieves obsolete chunks without knowing whether a decision was reversed. CYORG uses **Two-Tier Versioned Memory**:
 
-1. **Living Institutional Memory Across Chunks:** Define the exact ultra-lean Venture Truth structure (such as `brand-and-market.md`, `product-and-tech.md`, and `decisions.md`, verified against real state) so Chunk 1 -> Chunk 2 -> Chunk N carry forward proven facts and locked calls over days or weeks without rotting into stale `.planning/` clutter.
-2. **Founder Profile Minimum Essential Signal:** Define the smallest, sharpest set of founder signals needed upfront so the Chief of Staff and every summoned expert accurately pick Gear 1 (Mentor), Gear 2 (Peer), or Gear 3 (Autonomous Executive) without an exhausting onboarding form.
-3. **Blueprint Reconciliation (Only After Items 1–2 Lock):** Fold the locked Doctrine + Landscape Audit upgrades (`agentskills.io` multi-harness packaging, `skills.sh` discovery, `runaway-stopper`, behavioral `evals/`) cleanly into `ARCHITECTURE.md` and `ROADMAP.md`.
+| Tier | Contents | Loading & Authority Rule |
+|---|---|---|
+| **Tier 1: Hot Executive Index** (`< 2,000` tokens total) | `VISION_AND_MARKET.md` (compatible with `marketingskills` positioning format), `REALITY_AND_STATE.md` (what currently works + top kill-risks), `DECISIONS_INDEX.md` (active locked calls + rejected options). | Loaded at every chunk start. Superseded facts rotate out to Tier 2 so Hot Index never bloats. |
+| **Tier 2: Cold Canonical Vault** (Unlimited, foldered & timestamped) | `decisions/ADR-XXX-*.md`, `research/YYYY-MM-*.md`, `chunks/NN-*/`, `standards-cache/`. | Every record carries `ACTIVE` or `SUPERSEDED_BY: ADR-XXX` status + timestamps. Pulled **on demand** by pointer only. |
+
+**Two Memory Hygiene Gates:**
+1. **End-of-Chunk Promotion Gate:** Unverified drafts stay quarantined inside chunk scratch space. Only after passing Phase 7 Verification (or explicit CEO approval) does the Chief of Staff archive the full chunk to Tier 2 and compact a 5–10 line verified delta into Tier 1.
+2. **Pre-Chunk Anti-Drift Check (COO):** Before Chunk `N+1` plans anything, the COO checks real state (`git status` / recent commits in code repos; timestamps & reality delta check in non-code ventures). If reality moved ahead of documentation, **reality wins and updates `REALITY_AND_STATE.md` first**.
+
+---
+
+## 10. Founder Calibration: 5-Signal Minimum Essential Signal
+
+`FOUNDER.md` captures only the five signals that actually change agent behavior (`~3 minutes` or via a **Bio-Drop Shortcut** where pasting a LinkedIn/resume blurb generates a draft capability table for quick CEO confirmation):
+
+| Signal | What It Captures | Behavior Driven |
+|---|---|---|
+| **1. Mastery Domains** | Professional strengths where founder wants elite peer debate. | Activates **Gear 2 (`Peer / Challenger`)** + zero basics. |
+| **2. Blind Spots: Learn vs. Delegate** | Weak domains split into *teach/guide me* vs. *own end-to-end with plain proof*. | Splits **Gear 1 (`Mentor`)** vs. **Gear 3 (`Autonomous Executive` + Proof-of-Reality)**. |
+| **3. Briefing & Bluntness Style** | Concise executive brief vs. walkthrough + pushback directness. | Tunes Co-Founder & CoS communication density and anti-sycophancy sharpness. |
+| **4. Compute & Budget Posture** | `Lean`, `Balanced`, or `Max Rigor`. | Sets model-tier routing and L3 parallel exploration confirmation rules. |
+| **5. Personal Red Lines (Optional)** | Non-negotiable ethics, brand boundaries, or hard constraints. | Appends immutable System 5 founder invariants onto `ORG_PRINCIPLES.md`. |
+
+Founders can override any domain Gear on a single chunk conversationally, while permanent updates to `FOUNDER.md` always require explicit CEO confirmation.
+
+---
+
+## 11. The 4-Layer Constitutional Control Stack
+
+Workflow diagrams dictate *what step runs next*; the **4-Layer Constitutional Control Stack** enforces *how* every agent thinks, writes, and verifies inside each step without dumping a bloated 40-page manual into context:
+
+| Layer | Canonical Artifact | What It Controls | Loading & Enforcement Mechanism |
+|---|---|---|---|
+| **1. The Constitution** *(Org Code of Conduct)* | `ORG_PRINCIPLES.md` (`~500` tokens) | Epistemic honesty, zero sycophancy, fact-vs-assumption separation, primary-source grounding, never hiding failing checks, 2-strike escalation cap. | Injected as a compact, cache-friendly prefix across every agent. |
+| **2. Executive Calibration** | `FOUNDER.md` (`~400` tokens) | Active Interaction Gear (`Mentor` / `Peer` / `Autonomous`), jargon filtering in Blind Spots, bluntness, and budget ceilings. | Injected at session and chunk initialization. |
+| **3. Craft Standards & Playbooks** | Atomic `SKILL.md` packs + HR's JIT **Domain Standard Card** | What "top-1% world-class" requires for *this exact craft*: Contrastive Rubrics (*Amateur/Slop vs. World-Class*), current 2026 tools, and failure modes. | **Progressive disclosure strictly** — loaded only by the specialist executing that craft. |
+| **4. Typed Output Contracts** *(Response Schemas)* | `core/contracts/*.md` (per phase & handoff) | Forces every agent to answer every required component (e.g., Strategy *must* contain `Assumptions Ledger`, `>= 2 Competing Options`, `12-Month Pre-Mortem`, and `Kill-Risk Callout`; Audit *must* output binary defect evidence + `PASS/FAIL/ESCALATE`). | **Mechanically validated by exit-gate scripts/hooks** — incomplete responses fail the phase exit gate automatically. |
+
+---
+
+## 12. 3-Level Clinical-Grade Measurement & Eval Stack
+
+Grounded in our primary-source engineering benchmark ([Eval & Monitoring Research](./EVAL_AND_MONITORING_RESEARCH.md)), CYORG avoids "vibes-based" ratings and evaluates itself across three strict levels:
+
+1. **Level 1 — Automatic Live Run Telemetry (Every Chunk):** Emits OTel-aligned local JSONL spans (`trace.jsonl`) parsed by a zero-dependency Node CLI scorecard:
+   - Per-organ token + prompt-cache attribution (`input`, `output`, `cache_creation`, `cache_read`) to catch cache misses and runaway loops.
+   - **Planning-to-Execution Overhead Ratio:** `< 25%` target (eliminating `BMAD`/`GSD`'s 4:1 planning bleed).
+   - **Trigger Accuracy (`>= 95%`)**, Attempt-1 Contract Compliance, and **Blind-Audit Defect Catch Rate**.
+2. **Level 2 — Clinical-Grade Blind A/B Benchmarks (CYORG vs. Raw Frontier Baseline):** Run a 6–8 mission Golden Suite across identical base models (`Arm A: Raw Prompt` vs. `Arm B: CYORG`). Strip CYORG branding, run a **residual leak scan**, measure **verbosity-bias ratio**, report **Intention-to-Treat (ITT)** scores before Per-Protocol subsets, and grade via cross-model + human judges (`>= 75%` complex pairwise win rate, `>= 95%` primary-source citation accuracy, improved First-Time-Right turn efficiency).
+3. **Level 3 — Automated Behavioral Regression Evals & CI Guards:**
+   - **`pass^3` consistency bar** (must pass 3 consecutive runs without flaking, not just `pass@1`).
+   - **Held-out & Crowded-Room Triggering** (direct, indirect, near-miss negatives, unread held-out set, and collision tests alongside `skills.sh` packs).
+   - **Targeted Traps:** Over-Interrogation (`L0`/craft), Anti-Sycophancy, Blind-Spot Jargon leakage, Planted-Defect Blind Audit, and Runaway/Memory budget caps.
+   - **Binary Blind Auditor Calibration:** Evaluate `cyorg-audit` on founder-labeled traces using **TPR (Recall)** and **TNR (Specificity)** + automated **CI prose-bill / token-cap guards**.
+
+---
+
+## 13. Strategy Phase Status & Next Milestone
+
+- **Strategy Phase Status:** **Complete.** All foundational conceptual pillars — Vision & 3 Gears, Universal 7-Phase Spine, Cognitive Forcing Functions, Tri-Modal Verification, Decoupled Accountability Tree (`<= 5` justified roles), Two-Tier Memory, 5-Signal Calibration, 4-Layer Control Stack, and 3-Level Measurement Stack — are locked.
+- **Next Milestone (When Initiated by Founder):** Reconcile [Architecture Draft](./ARCHITECTURE.md) and [Roadmap Draft](./ROADMAP.md) against this locked `STRATEGY_DOCTRINE.md` plus our [Landscape Research](./LANDSCAPE_RESEARCH.md) and [Eval & Monitoring Research](./EVAL_AND_MONITORING_RESEARCH.md) upgrades (`agentskills.io` multi-harness packaging, `skills.sh` orchestration, `runaway-stopper`, OTel JSONL telemetry, and behavioral `evals/`) before beginning Phase 1 implementation.
