@@ -3,33 +3,58 @@
   "$id": "https://cyorg.local/schemas/chunk-state.schema.json",
   "title": "CYORG Active Chunk State",
   "type": "object",
-  "required": ["chunkId", "track", "phase", "status", "auditAttempts"],
+  "required": [
+    "schemaVersion",
+    "chunkId",
+    "compressionMode",
+    "activePhase",
+    "status",
+    "blindSpotExecution",
+    "coalition",
+    "requiresAudit",
+    "auditVerdict",
+    "attemptCount",
+    "consecutiveErrorCount"
+  ],
   "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
     "chunkId": { "type": "string", "minLength": 1 },
-    "track": { "type": "string", "enum": ["explore", "execute"] },
-    "phase": {
+    "compressionMode": {
       "type": "string",
-      "enum": ["routing", "exploring", "planning", "executing", "auditing", "promoting", "done", "escalated"]
+      "enum": ["single_craft", "focused", "major"]
     },
+    "activePhase": { "type": "integer", "minimum": 1, "maximum": 7 },
     "status": {
       "type": "string",
-      "enum": ["active", "awaiting_audit", "failed_audit", "passed", "promoted", "escalated"]
+      "enum": ["IN_PROGRESS", "AWAITING_AUDIT", "FAILED_AUDIT", "PASSED", "PROMOTED", "ESCALATED"]
     },
-    "auditAttempts": { "type": "integer", "minimum": 0, "maximum": 3 },
-    "lastSyncedCommit": { "type": "string" },
+    "blindSpotExecution": { "type": "boolean" },
     "coalition": {
       "type": "array",
       "maxItems": 5,
       "items": {
         "type": "object",
-        "required": ["role", "orthogonalScope"],
+        "required": ["role"],
         "properties": {
           "role": { "type": "string", "minLength": 1 },
+          "gear": {
+            "type": "string",
+            "enum": ["mentor", "mentor_with_human_flag", "peer", "autonomous_exec"]
+          },
           "orthogonalScope": { "type": "string", "minLength": 1 }
         },
-        "additionalProperties": false
+        "additionalProperties": true
       }
-    }
+    },
+    "requiresAudit": { "type": "boolean" },
+    "auditVerdict": {
+      "type": "string",
+      "enum": ["PENDING", "PASS", "FAIL", "ESCALATE"]
+    },
+    "attemptCount": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "consecutiveErrorCount": { "type": "integer", "minimum": 0, "default": 0 },
+    "lastSyncedCommit": { "type": "string" },
+    "track": { "type": "string", "enum": ["explore", "execute"] }
   },
   "additionalProperties": true
 }

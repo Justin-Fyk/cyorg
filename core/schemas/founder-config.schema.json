@@ -3,46 +3,95 @@
   "$id": "https://cyorg.local/schemas/founder-config.schema.json",
   "title": "CYORG Founder Configuration",
   "type": "object",
-  "required": ["version", "escalation", "budgets"],
+  "required": ["schemaVersion", "founder", "budget", "domains", "permissions"],
   "properties": {
-    "version": {
+    "schemaVersion": {
       "type": "string",
       "const": "1.0.0"
     },
     "founder": {
       "type": "object",
       "properties": {
-        "name": { "type": "string" },
-        "communicationStyle": {
+        "name": { "type": "string", "minLength": 1 },
+        "briefStyle": {
           "type": "string",
-          "enum": ["executive-brief", "detailed"],
-          "default": "executive-brief"
+          "enum": ["concise-executive", "walkthrough", "detailed"],
+          "default": "concise-executive"
+        },
+        "pushbackBluntness": {
+          "type": "string",
+          "enum": ["direct", "diplomatic", "relentless"],
+          "default": "direct"
+        },
+        "jargonInBlindSpots": {
+          "type": "string",
+          "enum": ["minimize-plain-language", "standard"],
+          "default": "minimize-plain-language"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": true
     },
-    "escalation": {
+    "budget": {
       "type": "object",
       "properties": {
-        "gitPush": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "allow" },
-        "gitForcePush": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
-        "fileDelete": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
-        "toolOrMcpInstall": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "ask" },
-        "externalSpend": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
-        "constitutionEdit": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" }
-      },
-      "additionalProperties": false
-    },
-    "budgets": {
-      "type": "object",
-      "properties": {
+        "posture": {
+          "type": "string",
+          "enum": ["lean", "balanced", "max_rigor"],
+          "default": "balanced"
+        },
+        "modelRouting": {
+          "type": "object",
+          "properties": {
+            "fast": { "type": "string" },
+            "workhorse": { "type": "string" },
+            "frontier": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "requireApprovalForExternalSpend": {
+          "type": "boolean",
+          "default": true
+        },
         "maxCoalitionSize": { "type": "integer", "minimum": 1, "maximum": 5, "default": 5 },
-        "maxStopRetries": { "type": "integer", "minimum": 1, "maximum": 3, "default": 3 },
+        "maxStopRetries": { "type": "integer", "minimum": 1, "maximum": 3, "default": 2 },
         "maxConsecutiveToolErrors": { "type": "integer", "minimum": 1, "default": 5 },
         "hotIndexTokenLimit": { "type": "integer", "minimum": 100, "default": 2000 }
       },
-      "additionalProperties": false
-    }
+      "additionalProperties": true
+    },
+    "domains": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["competence", "defaultGear"],
+        "properties": {
+          "competence": {
+            "type": "string",
+            "enum": ["mastery", "familiar", "blind_spot"]
+          },
+          "defaultGear": {
+            "type": "string",
+            "enum": ["mentor", "mentor_with_human_flag", "peer", "autonomous_exec"]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "fileDelete": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
+        "gitPush": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "allow" },
+        "gitForcePush": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
+        "toolOrMcpInstall": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
+        "externalSpend": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
+        "constitutionEdit": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" }
+      },
+      "additionalProperties": true
+    },
+    "version": { "type": "string" },
+    "escalation": { "type": "object", "additionalProperties": true },
+    "budgets": { "type": "object", "additionalProperties": true }
   },
-  "additionalProperties": false
+  "additionalProperties": true
 }

@@ -1,15 +1,18 @@
 # Contract: Brief (`brief.md`)
 
-**Producer:** Router | **Consumers:** Explore Track or Execute Track (`Planner`)
+**Producer:** Unified Executive Desk (`Co-Founder + Chief of Staff`) | **Consumers:** Explore Track or Execute Track (`Planner`)
 
 ## Objective
-<!-- Single clear statement of the Founder intent and business/technical outcome. -->
+<!-- Single clear statement of CEO intent and the underlying business, product, or technical outcome. -->
 
-## Track & Entry Mode
-<!-- Must state `EXPLORE` or `EXECUTE`, and why (uncertainty vs locked specification). -->
+## Compression Mode & Track
+<!-- State `single_craft`, `focused`, or `major`, active track (`explore` or `execute`), active domain Gear, and justification. -->
+
+## Premise Challenge & Unasked Leverage
+<!-- Explicit test of fragile assumptions (anti-flattery enforced) plus high-leverage opportunities the CEO did not explicitly request. -->
 
 ## Constraints & Non-Goals
-<!-- Budget caps, forbidden scope, deadlines, or constitutional boundaries. -->
+<!-- Budget posture, Founder permission limits, orthogonal scope bounds, deadlines, and explicit exclusions. -->
 
 ## Success Criteria
-<!-- Observable checks or deliverables that prove completion. -->
+<!-- Falsifiable, observable verification checks or deliverables required to prove completion. -->

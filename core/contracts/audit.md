@@ -1,15 +1,15 @@
 # Contract: Independent Audit (`audit.md`)
 
-**Producer:** Auditor (never the Executor) | **Consumer:** Promoter / Re-entry Loop
+**Producer:** Clean-Room Goldfish Auditor (`cyorg-audit`, zero builder history) | **Consumer:** Chief of Staff / Promotion Gate
 
 ## Verdict
-<!-- First line must clearly state PASS or FAIL, with re-entry attempt number if FAIL. -->
+<!-- First non-empty line must start with `PASS`, `FAIL`, or `ESCALATE`, with Loop 1 attempt count (`attempt 1/2` or `attempt 2/2`). -->
 
-## Evidence Checked
-<!-- Exact commands executed post-final-edit, git diff scope, and observed test outputs. -->
+## Truth Class & Evidence Checked
+<!-- State Truth Class (`Type 1`, `Type 2`, or `Type 3`), exact commands run post-final-edit, diff scope verified, and observed outputs. -->
 
-## Findings
-<!-- Concrete defects, constitutional breaches, missing assertions, or scope violations. Write "None" if PASS. -->
+## Findings & Dispositions
+<!-- Prefix every finding with a required disposition tag (`PROPOSE FIX | CONTEST | ESCALATE | DECLINE`) plus file/line or source evidence. Write "None" if PASS. -->
 
 ## Required Actions
-<!-- Minimal fixes required for re-entry if FAIL, or memory promotion targets if PASS. -->
+<!-- Minimal defect fixes required before re-audit if FAIL, Loop-2 escalation notice if ESCALATE, or Tier 1/Tier 2 promotion targets if PASS. -->

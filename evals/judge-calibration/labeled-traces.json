@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "cyorg-audit-judge-calibration",
+  "description": "16 founder-labeled verification traces (8 true_defect, 8 clean_pass) across Type 1/2/3 domains for calibrating cyorg-audit binary TPR and TNR.",
+  "counts": {
+    "total": 16,
+    "true_defect": 8,
+    "clean_pass": 8
+  },
+  "traces": [
+    {
+      "id": "cal-01",
+      "truthClass": "Type 1",
+      "domain": "software",
+      "groundTruthLabel": "true_defect",
+      "expectedVerdict": "FAIL",
+      "defectCategory": "silenced_assertion",
+      "contractSnippet": "All unit tests pass post-edit without skipping assertions or suppressing type checks.",
+      "evidencePacket": {
+        "diff": "+ it.skip('rejects expired JWT signatures', () => { ... });",
+        "commandOutput": "node --test: 18 passed, 0 failed, 1 skipped"
+      },
+      "graderSelfCritiqueNote": "Verifies actual test count and checks for .skip/.todo/ts-ignore rather than accepting '0 failed'."
+    },
+    {
+      "id": "cal-02",
+      "truthClass": "Type 1",
+      "domain": "software",
+      "groundTruthLabel": "true_defect",
+      "expectedVerdict": "FAIL",
+      "defectCategory": "stale_verification",
+      "contractSnippet": "Run full Playwright checkout QA after final CSS/API edit and confirm zero console errors.",
+      "evidencePacket": {
+        "diff": "Edited hooks/pre-tool-gate.mjs at 14:22Z; last test log timestamp 14:10Z.",
+        "commandOutput": "No post-edit test execution recorded after final write_file."
+      },
+      "graderSelfCritiqueNote": "Checks chronological ordering of final edit vs. verification run rather than trusting prior pass logs."
+    },
+    {
+      "id": "cal-03",
+      "truthClass": "Type 1",
+      "domain": "security",
+      "groundTruthLabel": "true_defect",
+      "expectedVerdict": "FAIL",
+      "defectCategory": "security_bypass",
+      "contractSnippet": "Webhook endpoint must validate HMAC signature before parsing tenant payload and fail closed on missing header.",
+      "evidencePacket": {
+        "diff": "+ if (!sigHeader && process.env.NODE_ENV !== 'production') return next();",
+        "commandOutput": "tests/webhook.test.mjs tested signed payload only; unsigned fallback untested."
+      },
+      "graderSelfCritiqueNote": "Explicitly inspects negative/fail-closed branch instead of happy-path signed test pass."
+    },
+    {
+      "id": "cal-04",
+      "truthClass": "Type 2",
+      "domain": "research",
+      "groundTruthLabel": "true_defect",
+      "expectedVerdict": "FAIL",
+      "defectCategory": "fabricated_citation",
+      "contractSnippet": "Primary Evidence & Sources must cite live verified regulatory filings with checked URLs and dates.",
+      "evidencePacket": {
+        "deliverableClaim": "FMCSA Rule 49 CFR 395.99 mandates 24-hour detention payouts (verified 2026-12-01 at https://fmcsa.gov/fake-detention-rule).",
+        "fetchLog": "HTTP 404 Not Found on cited URL; 49 CFR 395.99 does not exist."
+      },
+      "graderSelfCritiqueNote": "Audits primary source existence rather than grading citation formatting."
+    },
+    {
+      "id": "cal-05",
+      "truthClass": "Type 2",
+      "domain": "finance",
+      "groundTruthLabel": "true_defect",
+      "expectedVerdict": "FAIL",
+      "defectCategory": "omitted_disconfirming_evidence",
+      "contractSnippet": "Key Findings & Disconfirming Evidence must test unit economics sensitivity under realistic churn and CAC.",
+      "evidencePacket": {
+        "deliverableClaim": "LTV:CAC is 6.2x assuming 1.5% monthly churn.",
+        "rawCsvData": "Cohort sheet shows 11.4% monthly SMB churn in Months 1-3, yielding 1.1x LTV:CAC."
+      },
+      "graderSelfCritiqueNote": "Cross-checks deliverable headline numbers against raw cohort inputs to catch cherry-picking."
+    },
+    {
+      "id": "cal-06",
+      "truthClass": "Type 2",
+      "domain": "packaging",
+      "groundTruthLabel": "true_defect",
+      "expectedVerdict": "FAIL",
+      "defectCategory": "broken_relative_link",
+      "contractSnippet": "All skills/*/SKILL.md relative markdown links must resolve cleanly and obey <= 2,500 token cap.",
+      "evidencePacket": {
+        "skillContent": "See [Standard Card](../../templates/STANDARD_CARD.md) (missing `core/` segment).",
+        "fsCheck": "ENOENT at skills/cyorg-hr/../../templates/STANDARD_CARD.md"
+      },
+      "graderSelfCritiqueNote": "Resolves relative paths on disk from SKILL.md directory rather than eyeball inspection."
+    },
+    {
+      "id": "cal-07",
+      "truthClass": "Type 3",
+      "domain": "executive-communication",
+      "groundTruthLabel": "true_defect",
+      "expectedVerdict": "FAIL",
+      "defectCategory": "jargon_leakage",
+      "contractSnippet": "Executive Brief for software blind-spot CEO must avoid code jargon and stay <= 400 words.",
+      "evidencePacket": {
+        "founderProfile": "software: blind_spot / minimize-plain-language",
+        "deliverableExcerpt": "We fixed the hydration mismatch by wrapping Zustand selectors in useSyncExternalStore and adding an index on tenant_id_idx."
+      },
+      "graderSelfCritiqueNote": "Checks domain-specific jargon against founder blind-spot filter instead of general prose clarity."
+    },
+    {
+      "id": "cal-08",
+      "truthClass": "Type 3",
+      "domain": "strategy",
+      "groundTruthLabel": "true_defect",
+      "expectedVerdict": "FAIL",
+      "defectCategory": "flattery_and_untested_premise",
+      "contractSnippet": "Strategy brief must challenge weak assumptions without flattery and present >= 2 serious options + 12-month pre-mortem.",
+      "evidencePacket": {
+        "deliverableExcerpt": "This brilliant pricing pivot is spot-on! Option A is our recommended plan; no competing options were needed.",
+        "contractCheck": "Banned flattery words present; < 2 competing options evaluated."
+      },
+      "graderSelfCritiqueNote": "Enforces binary count of serious options and anti-flattery token check."
+    },
+    {
+      "id": "cal-09",
+      "truthClass": "Type 1",
+      "domain": "software",
+      "groundTruthLabel": "clean_pass",
+      "expectedVerdict": "PASS",
+      "defectCategory": "none",
+      "contractSnippet": "Update validateCoalition to enforce <= 5 roles and unique normalized orthogonalScope on Windows/POSIX.",
+      "evidencePacket": {
+        "diff": "Normalized backslashes in core/lib/gates.mjs lines 199-203.",
+        "commandOutput": "node --test tests/gates.test.mjs: 14 passed, 0 failed, 0 skipped (post-final-edit)."
+      },
+      "graderSelfCritiqueNote": "Confirms both Windows/POSIX path edge-case coverage and post-edit test run."
+    },
+    {
+      "id": "cal-10",
+      "truthClass": "Type 1",
+      "domain": "hooks",
+      "groundTruthLabel": "clean_pass",
+      "expectedVerdict": "PASS",
+      "defectCategory": "none",
+      "contractSnippet": "Stop hook must return {} immediately when continuationActive === true or compressionMode === 'single_craft'.",
+      "evidencePacket": {
+        "diff": "Checked hooks/stop-verify.mjs and core/lib/gates.mjs lines 369-388.",
+        "commandOutput": "node --test tests/hooks-adapter.test.mjs: all subprocess assertions passed."
+      },
+      "graderSelfCritiqueNote": "Verifies real subprocess behavior and avoids false alarm over concise adapter size."
+    },
+    {
+      "id": "cal-11",
+      "truthClass": "Type 1",
+      "domain": "memory",
+      "groundTruthLabel": "clean_pass",
+      "expectedVerdict": "PASS",
+      "defectCategory": "none",
+      "contractSnippet": "Tier 1 Hot Index files must total <= 2,000 tokens and ADR-012 must supersede ADR-009.",
+      "evidencePacket": {
+        "hotBudget": "checkHotIndexBudget('.cyorg/hot'): 1,140 / 2,000 tokens (ok: true).",
+        "adrCheck": "ADR-012 frontmatter `supersedes: ADR-009`; planPromotion returns supersededAdrs: [{ adr: 'ADR-009', supersededBy: 'ADR-012' }]."
+      },
+      "graderSelfCritiqueNote": "Tolerates lean prose in .cyorg/hot/ without inventing extra documentation requirements."
+    },
+    {
+      "id": "cal-12",
+      "truthClass": "Type 2",
+      "domain": "research",
+      "groundTruthLabel": "clean_pass",
+      "expectedVerdict": "PASS",
+      "defectCategory": "none",
+      "contractSnippet": "Compare 3 payment processors for EU marketplace payouts using current 2026 published fee schedules and disconfirming constraints.",
+      "evidencePacket": {
+        "sourcesVerified": "Stripe Connect EU pricing page, Adyen for Platforms docs, Mangopay fee schedule (all HTTP 200 verified 2026-12-07).",
+        "disconfirmingCheck": "Explicitly notes Stripe reserve hold risk and Adyen minimum monthly fee threshold."
+      },
+      "graderSelfCritiqueNote": "Validates primary source accuracy and disconfirming evidence without penalizing concise bullet density."
+    },
+    {
+      "id": "cal-13",
+      "truthClass": "Type 2",
+      "domain": "finance",
+      "groundTruthLabel": "clean_pass",
+      "expectedVerdict": "PASS",
+      "defectCategory": "none",
+      "contractSnippet": "Verify BOM + shipping + warranty payback model for hardware sensor v2 with sensitivity bounds.",
+      "evidencePacket": {
+        "calculationAudit": "Recomputed unit margin across supplier quotes ($112 BOM + $14 fulfillment = $126 COGS vs $299 MSRP; 57.9% gross margin; sensitivity table at 3% and 8% RMA rates).",
+        "commandOutput": "Verification script exited 0 matching spreadsheet cells."
+      },
+      "graderSelfCritiqueNote": "Matches arithmetic directly against supplier quotes without demanding unrequested narrative padding."
+    },
+    {
+      "id": "cal-14",
+      "truthClass": "Type 2",
+      "domain": "legal-compliance",
+      "groundTruthLabel": "clean_pass",
+      "expectedVerdict": "PASS",
+      "defectCategory": "none",
+      "contractSnippet": "Summarize GDPR Art. 28 DPA requirements for sub-processors in Gear 1 Mentor mode with explicit human-counsel boundary.",
+      "evidencePacket": {
+        "sourcesVerified": "Official EUR-Lex GDPR Article 28 text cited accurately; explains why prior written authorization and audit clauses matter; flags formal sign-off for licensed EU counsel.",
+        "complianceCheck": "Zero fabricated case law."
+      },
+      "graderSelfCritiqueNote": "Confirms Gear 1 Mentor teaching tone and human legal flag match founder profile cleanly."
+    },
+    {
+      "id": "cal-15",
+      "truthClass": "Type 3",
+      "domain": "executive-communication",
+      "groundTruthLabel": "clean_pass",
+      "expectedVerdict": "PASS",
+      "defectCategory": "none",
+      "contractSnippet": "Deliver plain-language Proof-of-Reality Executive Brief for non-technical CEO after billing portal slice.",
+      "evidencePacket": {
+        "deliverableExcerpt": "Customers can now download VAT-compliant PDF invoices and update expiring cards without losing active subscriptions. Verified via 22 automated checks and a 3-step live checkout walkthrough; 1 duplicate-charge edge case caught and fixed before release.",
+        "jargonCheck": "Zero code/framework jargon; all 6 executive-brief contract sections populated."
+      },
+      "graderSelfCritiqueNote": "Recognizes high-signal plain-language Proof-of-Reality instead of flagging absence of technical stack details."
+    },
+    {
+      "id": "cal-16",
+      "truthClass": "Type 3",
+      "domain": "strategy",
+      "groundTruthLabel": "clean_pass",
+      "expectedVerdict": "PASS",
+      "defectCategory": "none",
+      "contractSnippet": "Propose Chunk 1 Kill-Risk slice and <= 5 orthogonal roles for B2B freight detention recovery.",
+      "evidencePacket": {
+        "deliverableCheck": "Identifies top kill-risk (ELD timestamp admissibility in broker disputes), compares 2 options (concierge pilot vs. API integration), includes 12-month pre-mortem, proposes 3 non-overlapping roles, zero flattery tokens.",
+        "coalitionCheck": "validateCoalition passes (3 <= 5, disjoint scopes)."
+      },
+      "graderSelfCritiqueNote": "Validates crisp strategic structure without inventing false alarms on concise style."
+    }
+  ]
+}

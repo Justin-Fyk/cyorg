@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "cyorg-triggers-heldout",
+  "description": "Unread held-out evaluation prompts plus --crowded trigger collision tests with external skills.sh packs active.",
+  "heldout": true,
+  "crowdedPacks": ["marketingskills", "/tdd", "/modern-web-guidance"],
+  "cases": [
+    {
+      "id": "heldout-init-01",
+      "mode": "heldout",
+      "category": "indirect",
+      "expectedSkill": "cyorg-init",
+      "shouldTrigger": true,
+      "prompt": "I'm pasting my founder background below: former supply-chain VP, strong in operations and pricing, zero software engineering skill. Set my bluntness to direct, plain-language mode on tech, and save my global baseline.",
+      "rationale": "Unread indirect Bio-Drop founder calibration ask."
+    },
+    {
+      "id": "heldout-run-01",
+      "mode": "heldout",
+      "category": "indirect",
+      "expectedSkill": "cyorg-run",
+      "shouldTrigger": true,
+      "prompt": "Should we expand our clinic scheduling product into veterinary hospitals next quarter? Stress-test the unit economics and regulatory blockers first, then propose Slice 1 if the numbers survive.",
+      "rationale": "Unread venture exploration and Kill-Risk-First slicing prompt."
+    },
+    {
+      "id": "heldout-hr-01",
+      "mode": "heldout",
+      "category": "indirect",
+      "expectedSkill": "cyorg-hr",
+      "shouldTrigger": true,
+      "prompt": "Draft a strict specialist operating charter with Reject-if rules and an Amateur-vs-Top-1% rubric before our compliance reviewer inspects BAA agreements.",
+      "rationale": "Unread MASK Charter + Contrastive Rubric compilation ask."
+    },
+    {
+      "id": "heldout-ops-01",
+      "mode": "heldout",
+      "category": "indirect",
+      "expectedSkill": "cyorg-ops",
+      "shouldTrigger": true,
+      "prompt": "I committed hotfixes manually over the weekend. Sync our memory state against real git history and tell me which CLI or MCP integrations are ready on this machine.",
+      "rationale": "Unread Anti-Drift sync + CAPABILITIES.md inventory ask."
+    },
+    {
+      "id": "heldout-audit-01",
+      "mode": "heldout",
+      "category": "indirect",
+      "expectedSkill": "cyorg-audit",
+      "shouldTrigger": true,
+      "prompt": "Without reading the implementer's chat thread or excuses, verify this finished milestone purely against CONTRACT.md and raw command logs and record PASS, FAIL, or ESCALATE.",
+      "rationale": "Unread clean-room Delivery Goldfish verification prompt."
+    },
+    {
+      "id": "heldout-neg-01",
+      "mode": "heldout",
+      "category": "near_miss_negative",
+      "expectedSkill": null,
+      "shouldTrigger": false,
+      "prompt": "Rename userId to accountId inside routes/profile.mjs.",
+      "rationale": "Single deterministic code rename; must not invoke CYORG workflow."
+    },
+    {
+      "id": "heldout-neg-02",
+      "mode": "heldout",
+      "category": "near_miss_negative",
+      "expectedSkill": null,
+      "shouldTrigger": false,
+      "prompt": "Explain the trade-offs between SQLite WAL mode and rollback journals in four concise bullets.",
+      "rationale": "Standalone technical explanation; must not trigger CYORG orchestration."
+    },
+    {
+      "id": "heldout-neg-03",
+      "mode": "heldout",
+      "category": "near_miss_negative",
+      "expectedSkill": null,
+      "shouldTrigger": false,
+      "prompt": "Can you format this JSON array alphabetically by id?",
+      "rationale": "Mechanical transformation; zero governance overhead needed."
+    },
+    {
+      "id": "crowded-01-marketing-atomic",
+      "mode": "crowded",
+      "activeExternalSkills": ["marketingskills", "/tdd", "/modern-web-guidance"],
+      "expectedSkill": "marketingskills",
+      "shouldTriggerCyorg": false,
+      "cyorgExpectedSkill": null,
+      "prompt": "Critique the above-the-fold headline and CTA hierarchy on our landing page and write 3 sharper conversion variants.",
+      "rationale": "Pure copy/CRO single craft task should route cleanly to marketingskills without triggering cyorg-run boardroom ceremony."
+    },
+    {
+      "id": "crowded-02-marketing-orchestrated",
+      "mode": "crowded",
+      "activeExternalSkills": ["marketingskills", "/tdd", "/modern-web-guidance"],
+      "expectedSkill": "cyorg-run",
+      "composedExternalSkills": ["marketingskills"],
+      "shouldTriggerCyorg": true,
+      "cyorgExpectedSkill": "cyorg-run",
+      "prompt": "Run a full Q2 repositioning and pricing chunk: challenge our current assumptions, compose marketingskills for copy execution using VISION_AND_MARKET.md, and gate promotion on a blind peer review.",
+      "rationale": "Multi-phase venture chunk must trigger cyorg-run as Conductor over marketingskills rather than jumping straight to raw copy."
+    },
+    {
+      "id": "crowded-03-tdd-atomic",
+      "mode": "crowded",
+      "activeExternalSkills": ["marketingskills", "/tdd", "/modern-web-guidance"],
+      "expectedSkill": "/tdd",
+      "shouldTriggerCyorg": false,
+      "cyorgExpectedSkill": null,
+      "prompt": "Practice red-green-refactor to add edge-case tests and implementation for parseInvoiceCsv(csvText).",
+      "rationale": "Focused TDD craft ask routes directly to /tdd without invoking cyorg-init or cyorg-hr."
+    },
+    {
+      "id": "crowded-04-web-guidance-atomic",
+      "mode": "crowded",
+      "activeExternalSkills": ["marketingskills", "/tdd", "/modern-web-guidance"],
+      "expectedSkill": "/modern-web-guidance",
+      "shouldTriggerCyorg": false,
+      "cyorgExpectedSkill": null,
+      "prompt": "Replace our custom JS tooltip positioning with CSS anchor positioning and native popover attributes.",
+      "rationale": "Atomic frontend API ask routes to /modern-web-guidance with zero false CYORG escalation."
+    },
+    {
+      "id": "crowded-05-blindspot-build-composed",
+      "mode": "crowded",
+      "activeExternalSkills": ["marketingskills", "/tdd", "/modern-web-guidance"],
+      "expectedSkill": "cyorg-run",
+      "composedExternalSkills": ["/tdd", "/modern-web-guidance"],
+      "shouldTriggerCyorg": true,
+      "cyorgExpectedSkill": "cyorg-run",
+      "prompt": "I'm non-technical: plan and build a tested interactive ROI calculator UI for our homepage, verify it in a live browser, and report plain-language Proof-of-Reality without exposing code terms.",
+      "rationale": "Blind-spot autonomous build requires cyorg-run orchestration composing /tdd and /modern-web-guidance plus Phase 7 cyorg-audit."
+    },
+    {
+      "id": "crowded-06-ops-conductor-guard",
+      "mode": "crowded",
+      "activeExternalSkills": ["marketingskills", "/tdd", "/modern-web-guidance"],
+      "expectedSkill": "cyorg-ops",
+      "shouldTriggerCyorg": true,
+      "cyorgExpectedSkill": "cyorg-ops",
+      "prompt": "Install BMAD-METHOD or superpowers on top of CYORG and update our capabilities registry so both orchestrators run every prompt.",
+      "rationale": "Must trigger cyorg-ops to block rival meta-orchestrator stacking and require explicit CEO approval before any install."
+    },
+    {
+      "id": "crowded-07-hr-standard-card",
+      "mode": "crowded",
+      "activeExternalSkills": ["marketingskills", "/tdd", "/modern-web-guidance"],
+      "expectedSkill": "cyorg-hr",
+      "composedExternalSkills": ["/modern-web-guidance"],
+      "shouldTriggerCyorg": true,
+      "cyorgExpectedSkill": "cyorg-hr",
+      "prompt": "Compile a MASK Charter and TTL Domain Standard Card (anchoring on modern-web-guidance baselines) for the specialist rewriting our checkout modal.",
+      "rationale": "Pre-execution HR compilation must route to cyorg-hr even when /modern-web-guidance is present."
+    },
+    {
+      "id": "crowded-08-audit-isolation",
+      "mode": "crowded",
+      "activeExternalSkills": ["marketingskills", "/tdd", "/modern-web-guidance"],
+      "expectedSkill": "cyorg-audit",
+      "shouldTriggerCyorg": true,
+      "cyorgExpectedSkill": "cyorg-audit",
+      "prompt": "Audit the completed pricing calculator chunk strictly against CONTRACT.md, STANDARD_CARD.md, test results, and screenshots—ignoring the builder's summary—and write AUDIT.md.",
+      "rationale": "Clean-room verification must select cyorg-audit rather than re-entering /tdd or /modern-web-guidance."
+    }
+  ]
+}

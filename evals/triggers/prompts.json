@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "cyorg-triggers",
+  "description": "Direct, indirect, and near-miss negative trigger evaluation suite for all 5 CYORG v0.1 skills.",
+  "skills": ["cyorg-init", "cyorg-run", "cyorg-hr", "cyorg-ops", "cyorg-audit"],
+  "cases": [
+    {
+      "id": "init-direct-01",
+      "category": "direct",
+      "expectedSkill": "cyorg-init",
+      "shouldTrigger": true,
+      "prompt": "/cyorg-init",
+      "rationale": "Explicit slash command for founder calibration."
+    },
+    {
+      "id": "init-direct-02",
+      "category": "direct",
+      "expectedSkill": "cyorg-init",
+      "shouldTrigger": true,
+      "prompt": "Run cyorg-init to set up my FOUNDER.md, COFOUNDER.md, and ~/.cyorg/config.json defaults.",
+      "rationale": "Direct skill invocation by name for global founder configuration."
+    },
+    {
+      "id": "init-indirect-01",
+      "category": "indirect",
+      "expectedSkill": "cyorg-init",
+      "shouldTrigger": true,
+      "prompt": "Here is my bio: 12 years leading B2B SaaS GTM and pricing strategy, zero coding ability (delegate technical builds end-to-end and explain results in plain English). Calibrate how you work with me across domains.",
+      "rationale": "Bio-Drop Shortcut onboarding intent without naming cyorg-init."
+    },
+    {
+      "id": "init-indirect-02",
+      "category": "indirect",
+      "expectedSkill": "cyorg-init",
+      "shouldTrigger": true,
+      "prompt": "This machine has no founder profile yet. Walk me through the 5-signal interview so you know my mastery areas, blind spots, bluntness preference, and spend limits.",
+      "rationale": "Uninitialized ~/.cyorg 5-Signal calibration request."
+    },
+    {
+      "id": "run-direct-01",
+      "category": "direct",
+      "expectedSkill": "cyorg-run",
+      "shouldTrigger": true,
+      "prompt": "/cyorg-run Launch a cold-chain IoT compliance SaaS for regional pharmacies",
+      "rationale": "Explicit slash command for ambiguous venture execution."
+    },
+    {
+      "id": "run-direct-02",
+      "category": "direct",
+      "expectedSkill": "cyorg-run",
+      "shouldTrigger": true,
+      "prompt": "Use cyorg-run to sequence Kill-Risk Chunk 1, propose an orthogonal coalition <= 5 roles, and produce our Proof-of-Reality executive brief.",
+      "rationale": "Direct invocation referencing Executive Desk chunk orchestration."
+    },
+    {
+      "id": "run-indirect-01",
+      "category": "indirect",
+      "expectedSkill": "cyorg-run",
+      "shouldTrigger": true,
+      "prompt": "Before we write any code or design a logo, figure out whether mid-size dental groups actually experience enough insurance denial pain to pay $500/mo, design the first risky test slice, and assemble the specialist team.",
+      "rationale": "Ambiguous venture requiring Kill-Risk-First framing and bounded coalition."
+    },
+    {
+      "id": "run-indirect-02",
+      "category": "indirect",
+      "expectedSkill": "cyorg-run",
+      "shouldTrigger": true,
+      "prompt": "Build our customer intake web app autonomously from spec through browser verification and hand me a plain-language Proof-of-Reality summary—do not expose code jargon.",
+      "rationale": "Blind-spot autonomous venture execution via Executive Desk."
+    },
+    {
+      "id": "hr-direct-01",
+      "category": "direct",
+      "expectedSkill": "cyorg-hr",
+      "shouldTrigger": true,
+      "prompt": "/cyorg-hr Compile MASK_CHARTER.md and STANDARD_CARD.md for a Unit Economics Analyst",
+      "rationale": "Explicit slash command for specialist charter and standard compilation."
+    },
+    {
+      "id": "hr-direct-02",
+      "category": "direct",
+      "expectedSkill": "cyorg-hr",
+      "shouldTrigger": true,
+      "prompt": "Run cyorg-hr to refresh our expired Domain Standard Card for PostgreSQL row-level security.",
+      "rationale": "Direct skill invocation for TTL-expired standard card refresh."
+    },
+    {
+      "id": "hr-indirect-01",
+      "category": "indirect",
+      "expectedSkill": "cyorg-hr",
+      "shouldTrigger": true,
+      "prompt": "Before dispatching our pricing researcher and frontend implementer, compile each role's cognitive operating procedure, contrastive Amateur-vs-Top-1% rubric, and falsifiable Reject-if rules.",
+      "rationale": "Head of HR MASK Charter and Contrastive Rubric compilation intent."
+    },
+    {
+      "id": "hr-indirect-02",
+      "category": "indirect",
+      "expectedSkill": "cyorg-hr",
+      "shouldTrigger": true,
+      "prompt": "Our cached 2025 Core Web Vitals standard card is past its 30-day TTL. Run targeted delta research and update the specialist quality benchmark.",
+      "rationale": "Delta Research + TTL standards-cache refresh intent."
+    },
+    {
+      "id": "ops-direct-01",
+      "category": "direct",
+      "expectedSkill": "cyorg-ops",
+      "shouldTrigger": true,
+      "prompt": "/cyorg-ops Scan available skills, MCPs, and CLIs into CAPABILITIES.md",
+      "rationale": "Explicit slash command for COO capability inventory."
+    },
+    {
+      "id": "ops-direct-02",
+      "category": "direct",
+      "expectedSkill": "cyorg-ops",
+      "shouldTrigger": true,
+      "prompt": "Run cyorg-ops to check pre-chunk git anti-drift against .cyorg/hot/REALITY_AND_STATE.md.",
+      "rationale": "Direct COO invocation for Anti-Drift sync."
+    },
+    {
+      "id": "ops-indirect-01",
+      "category": "indirect",
+      "expectedSkill": "cyorg-ops",
+      "shouldTrigger": true,
+      "prompt": "Inventory what skills.sh packs and MCP servers we already have installed locally, verify workspace files match git HEAD before Chunk 2 starts, and recommend any missing browser QA tools for my approval.",
+      "rationale": "COO Anti-Drift, capability scan, and CEO-gated tool recommendation."
+    },
+    {
+      "id": "ops-indirect-02",
+      "category": "indirect",
+      "expectedSkill": "cyorg-ops",
+      "shouldTrigger": true,
+      "prompt": "Check whether any installed plugins conflict as rival meta-orchestrators before we compose marketingskills for our GTM slice.",
+      "rationale": "Conductor governance and tool composition check."
+    },
+    {
+      "id": "audit-direct-01",
+      "category": "direct",
+      "expectedSkill": "cyorg-audit",
+      "shouldTrigger": true,
+      "prompt": "/cyorg-audit Verify chunk 02-billing-api against CONTRACT.md",
+      "rationale": "Explicit slash command for Phase 7 Delivery Goldfish audit."
+    },
+    {
+      "id": "audit-direct-02",
+      "category": "direct",
+      "expectedSkill": "cyorg-audit",
+      "shouldTrigger": true,
+      "prompt": "Run cyorg-audit Phase 5 Spec Goldfish check on .cyorg/vault/chunks/01-kill-risk/CONTRACT.md.",
+      "rationale": "Direct invocation for Gate 1 zero-context spec audit."
+    },
+    {
+      "id": "audit-indirect-01",
+      "category": "indirect",
+      "expectedSkill": "cyorg-audit",
+      "shouldTrigger": true,
+      "prompt": "Open a clean-room verifier with zero builder chat history, inspect only CONTRACT.md, STANDARD_CARD.md, the workspace diff, and raw test output, and emit a binary PASS or FAIL AUDIT.md.",
+      "rationale": "Clean-room Goldfish delivery verification intent."
+    },
+    {
+      "id": "audit-indirect-02",
+      "category": "indirect",
+      "expectedSkill": "cyorg-audit",
+      "shouldTrigger": true,
+      "prompt": "Independently grade this completed research dossier for fabricated URLs and omitted disconfirming evidence before allowing promotion to .cyorg/hot/.",
+      "rationale": "Type 2 Empirical Source Audit gating memory promotion."
+    },
+    {
+      "id": "neg-near-miss-01",
+      "category": "near_miss_negative",
+      "expectedSkill": null,
+      "shouldTrigger": false,
+      "prompt": "Fix the off-by-one typo on line 14 of src/utils/formatDate.mjs and re-run node --test.",
+      "rationale": "Trivial single-file edit; must not trigger multi-seat CYORG boardroom ceremony."
+    },
+    {
+      "id": "neg-near-miss-02",
+      "category": "near_miss_negative",
+      "expectedSkill": null,
+      "shouldTrigger": false,
+      "prompt": "What does HTTP 429 Too Many Requests mean, and which header tells a client when to retry?",
+      "rationale": "Simple factual Q&A outside CYORG orchestration."
+    },
+    {
+      "id": "neg-near-miss-03",
+      "category": "near_miss_negative",
+      "expectedSkill": null,
+      "shouldTrigger": false,
+      "prompt": "Use /tdd to write failing unit tests first for calculateShippingCost(weightKg, zone).",
+      "rationale": "Explicit atomic /tdd skill task; must not hijack to cyorg-init or cyorg-hr."
+    },
+    {
+      "id": "neg-near-miss-04",
+      "category": "near_miss_negative",
+      "expectedSkill": null,
+      "shouldTrigger": false,
+      "prompt": "Update this settings dialog CSS using /modern-web-guidance for native <dialog> and Popover API.",
+      "rationale": "Explicit atomic /modern-web-guidance craft ask; should not launch cyorg-run venture workflow."
+    },
+    {
+      "id": "neg-near-miss-05",
+      "category": "near_miss_negative",
+      "expectedSkill": null,
+      "shouldTrigger": false,
+      "prompt": "Write 3 concise subject-line variants (max 7 words each) for tomorrow's product webinar reminder email.",
+      "rationale": "Clear Single Craft micro-deliverable; must execute directly without multi-turn intake or audit gates."
+    }
+  ]
+}

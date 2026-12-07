@@ -1,18 +1,23 @@
-# ADR-<NNNN>: <Short Decision Title>
+---
+id: ADR-000
+status: ACTIVE
+supersedes: null
+superseded_by: null
+verified_at: YYYY-MM-DD
+---
 
-- **Status:** `Accepted` <!-- Accepted | Superseded by ADR-XXXX -->
-- **Date:** `<YYYY-MM-DD>`
-- **Chunk:** `<chunk-id>`
-- **Supersedes:** `<None | ADR-YYYY>`
+# ADR-000: <Short Decision Title>
+
+<!-- Frontmatter invariant: status is ACTIVE | SUPERSEDED; link replacements via supersedes / superseded_by without overwriting prior ADRs. -->
 
 ## Context
-<!-- Problem constraints, verified facts, and forces driving this architectural decision. -->
+<!-- Verified constraints, primary evidence, and system forces driving this architectural commitment. -->
 
 ## Decision
-<!-- Concrete architectural commitment made for this venture. -->
+<!-- Concrete architectural commitment, selected seam, and invariants future chunks must preserve. -->
 
 ## Alternatives Rejected
-<!-- Serious options evaluated and explicit reasons for rejection. -->
+<!-- At least one serious competing option evaluated and exact empirical/cost/risk reasons for rejection. -->
 
 ## Consequences
-<!-- Positive outcomes, operational trade-offs, and invariants future chunks must uphold. -->
+<!-- Expected operational impact, failure modes accepted, and verification checks guarding this decision. -->

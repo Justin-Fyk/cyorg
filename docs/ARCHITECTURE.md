@@ -3,7 +3,7 @@
 > **Status:** Locked v1.0 Engineering Blueprint (Reconciled with Strategy Doctrine, Landscape Audit & Eval Research — Ready for Phase 1 Build)
 > **Updated:** December 7, 2026
 > **Runtime:** Zero-Dependency Node.js ESM (`.mjs`, Node 20+) over Multi-Harness `agentskills.io` Packaging
-> **Related Docs:** [Strategy Doctrine](./STRATEGY_DOCTRINE.md) | [Domain Glossary](./GLOSSARY.md) | [Landscape Research](./LANDSCAPE_RESEARCH.md) | [Eval & Monitoring Research](./EVAL_AND_MONITORING_RESEARCH.md) | [Execution Roadmap](./ROADMAP.md) | [Repository README](../README.md)
+> **Related Docs:** [Strategy Doctrine](./STRATEGY_DOCTRINE.md) | [Skill Engineering Standard](./SKILL_ENGINEERING_STANDARD.md) | [Domain Glossary](./GLOSSARY.md) | [Landscape Research](./LANDSCAPE_RESEARCH.md) | [Eval & Monitoring Research](./EVAL_AND_MONITORING_RESEARCH.md) | [Execution Roadmap](./ROADMAP.md) | [Repository README](../README.md)
 
 ---
 
@@ -62,10 +62,10 @@ CYORG ships **one shared cognitive kernel** wrapped in thin multi-harness manife
 3) Venture Two-Tier Memory Layer (<project-root>/.cyorg/)
    ├── hot/                            # Tier 1: Hot Executive Index (< 2,000 tokens total)
    │   ├── VISION_AND_MARKET.md        # Drop-in compatible with marketingskills context
-   │   ├── REALITY_AND_STATE.md        # Current working state, constraints & top kill-risks
+   │   ├── REALITY_AND_STATE.md        # Working state, constraints, top kill-risks & `## Vertical Horizon & Next Queue`
    │   └── DECISIONS_INDEX.md          # Active decisions + explicitly rejected options
    └── vault/                          # Tier 2: Cold Canonical Vault (unlimited, versioned)
-       ├── decisions/ADR-XXX-*.md      # Timestamped ADRs (ACTIVE | SUPERSEDED_BY)
+       ├── decisions/ADR-XXX-*.md      # Timestamped ADRs (ACTIVE | SUPERSEDED, with superseded_by pointer)
        ├── research/YYYY-MM-*.md       # Grounded primary-source research dossiers
        └── chunks/NN-<slug>/           # Lean 2-3 artifact chunk trace (zero 8-file bloat)
            ├── state.json              # Phase, compression, coalition <= 5 & gate verdict
@@ -82,13 +82,14 @@ flowchart TD
     DRIFT --> DESK["Unified Executive Desk (Co-Founder + Chief of Staff)"]
     DESK --> COMP{"Depth Compression Mode?"}
     COMP -->|"Single Craft Ask"| FAST["Fast Path: 1 Craft Specialist (Silent Delta Check -> Deliver)"]
-    COMP -->|"Focused or Major Venture"| CHUNK["CoS Proposes Kill-Risk Chunk + Coalition (<= 5 Justified Roles)"]
-    CHUNK --> HITL1{"CEO Approves Framing, Goals & Coalition? (v1 HITL)"}
+    COMP -->|"Focused or Major Venture"| CHUNK["CoS Proposes Kill-Risk Chunk + Vertical Horizon & Coalition (<= 5 Roles)"]
+    CHUNK --> HITL1{"CEO Approves Framing, Goals & Coalition?"}
     HITL1 -->|"Revise"| CHUNK
     HITL1 -->|"Approved"| GOV["Head of HR (MASK + JIT Standard Card) + COO (Skills/MCP Check)"]
     GOV -->|"Missing critical tool"| TOOL["COO Recommends Tool for Explicit CEO Approval"]
-    GOV -->|"Equipped"| EXEC["Decoupled Coalition (C-Level -> Parallel Clean-Context Specialists)"]
-    EXEC -->|"Deliverable + CONTRACT.md ONLY (No Builder Rationale)"| AUDIT["Clean-Room Blind Auditor (Type 1 / 2 / 3 Binary Contract Audit)"]
+    GOV -->|"Equipped"| SPEC["Gate 1: Phase 5 Spec Goldfish (Zero-History CONTRACT.md Check)"]
+    SPEC --> EXEC["C-Level -> Isolated Executors (Log Beyond-Scope Opportunities Upward; Never Talk to CEO)"]
+    EXEC -->|"Deliverable + CONTRACT.md ONLY (No Builder Rationale)"| AUDIT["Gate 2: Phase 7 Delivery Goldfish (cyorg-audit Binary Contract Audit)"]
     AUDIT -->|"FAIL (Loop 1 <= 2 Tries)"| EXEC
     AUDIT -->|"Premise Break (Loop 2)"| ESC["Co-Founder Decision Brief to CEO"]
     ESC --> CHUNK
@@ -117,7 +118,7 @@ Following `codebase-design` principles, all non-trivial logic lives inside **3 d
 
 | Deep Module | Interface Surface (Exports) | Hidden Implementation & Invariants |
 |---|---|---|
-| **`core/lib/gates.mjs`** | `evaluatePreTool(event, config, traceStats)`<br>`evaluateStopGate(event, chunkState, fsAdapter)`<br>`validateContract(markdown, contractType)` | Enforces permission classes (`fileDelete`, `gitPush`, `toolOrMcpInstall`, `externalSpend`); blocks silent third-party MCP/CLI installs; runs `runaway-stopper` loop detection from `traceStats`; validates Typed Output Contracts; enforces `Stop` hook completion while strictly honoring `continuationActive === true` to prevent infinite agent loops. |
+| **`core/lib/gates.mjs`** | `evaluatePreTool(event, config, traceStats)`<br>`evaluateStopGate(event, chunkState, chunkDir, fsAdapter, config)`<br>`validateContract(markdown, contractType)`<br>`validateCoalition(coalition, config)` | Enforces permission classes (`fileDelete`, `gitPush`, `gitForcePush`, `toolOrMcpInstall`, `externalSpend`, `constitutionEdit`); blocks silent third-party MCP/CLI installs; runs `runaway-stopper` loop detection from `traceStats`; validates Typed Output Contracts; enforces `Stop` hook completion while strictly honoring `continuationActive === true` to prevent infinite agent loops. |
 | **`core/lib/memory.mjs`** | `buildSessionDigest(globalDir, ventureDir)`<br>`checkAntiDrift(ventureDir, gitAdapter)`<br>`planPromotion(chunkDir, hotDir, vaultDir)` | Builds `< 400`-token `SessionStart` digests; enforces `< 2,000`-token budget on Tier 1 Hot Index; detects out-of-band git/timestamp changes before planning (`checkAntiDrift`); computes non-destructive Tier 1 delta compactions and `ACTIVE`/`SUPERSEDED_BY` Tier 2 ADR promotions (`planPromotion`). |
 | **`core/lib/telemetry.mjs`** | `recordSpan(tracePath, span)`<br>`summarizeRun(tracePath)`<br>`checkProseBill(repoRoot)` | Appends OTel-aligned JSONL spans; aggregates per-organ `input`, `output`, `cache_creation`, and `cache_read` tokens; verifies `< 25%` planning-to-execution overhead ratio; checks automated byte/token ceilings across `AGENTS.md`, `ORG_PRINCIPLES.md`, `SKILL.md`, and Hot Index files. |
 
@@ -139,10 +140,10 @@ Each hook script is a **15–30 line Adapter** parsing Antigravity's camelCase p
 Keeping v0.1 strictly capped at **5 cohesive skills** prevents tool sprawl (per v1 HITL Default, granular `/cyorg-settings` toggle menus are deferred to v2):
 
 1. **`cyorg-init`:** Runs the 5-Signal calibration interview (or 10-second **Bio-Drop Shortcut**), drafts `~/.cyorg/FOUNDER.md`, `COFOUNDER.md`, and `config.json`, triggers initial `cyorg-ops` scan, and confirms defaults with the CEO.
-2. **`cyorg-run`:** The Unified Executive Desk. Triggers COO `checkAntiDrift`, runs context-adaptive intake, classifies Depth Compression (`Major Venture`, `Focused Deliverable`, `Single Craft`), drives the 7-Phase Spine, sequences Kill-Risk-First chunks, enforces the `<= 5` justified coalition cap, invokes `cyorg-hr`/`cyorg-ops`/`cyorg-audit`, triggers Promotion Gate, and delivers plain-language **Proof-of-Reality Packs**.
-3. **`cyorg-hr`:** Head of HR lifecycle skill. Compiles Operationalized **MASK** charters infused with Layer 1 `ORG_PRINCIPLES.md`, active Gear instructions, Cognitive Forcing Functions, and targeted Delta Research to produce TTL-cached **Domain Standard Cards** with Contrastive Rubrics (*Amateur Slop vs. World-Class*).
+2. **`cyorg-run`:** The Unified Executive Desk (Co-Founder + Chief of Staff). Triggers COO `checkAntiDrift`, maintains Vertical Horizon (`REALITY_AND_STATE.md` `## Vertical Horizon & Next Queue`), classifies Depth Compression (`single_craft` / `focused` / `major`), enforces the `<= 5` justified coalition cap with C-Level/CoS/Co-Founder-only CEO reporting (isolated Executors never address the CEO directly and route `Beyond-Scope Opportunities` upward), runs **2-Gate Elephant-Goldfish isolation** (Phase 5 Spec Goldfish + Phase 7 `cyorg-audit` without 5 repetitive user modal pauses), triggers Promotion Gate, and delivers plain-language **Proof-of-Reality Packs**.
+3. **`cyorg-hr`:** Head of HR lifecycle skill. Compiles Cognitive Operating Procedures (`MASK_CHARTER.md` infused with Layer 1 `ORG_PRINCIPLES.md`, active Gear instructions, Cognitive Forcing Functions, and upward `Beyond-Scope Opportunities` channel) and targeted Delta Research into TTL-cached **Domain Standard Cards** with Contrastive Rubrics (*Amateur / AI-Slop vs. Top-1% Practitioner*).
 4. **`cyorg-ops`:** COO lifecycle skill. Scans local skills, MCPs, and CLIs into `~/.cyorg/CAPABILITIES.md`, composes atomic `skills.sh` packs (`marketingskills`, `/tdd`, `/modern-web-guidance`, browser QA) while **blocking rival meta-orchestrators**, and surfaces vetted tool recommendations strictly for **explicit CEO approval**.
-5. **`cyorg-audit`:** Context-isolated System 3* verifier. Receives *only* `CONTRACT.md`, Domain Standard Card, workspace deliverable, and raw Type 1 execution logs (never builder chat/rationale). Grades binary Pass/Fail contract rules under Tri-Modal verification, tracks Loop 1 retries (max 2), and emits `AUDIT.md`.
+5. **`cyorg-audit`:** Strict zero-history Elephant-Goldfish verifier (Gate 1 Phase 5 Spec Goldfish on `CONTRACT.md`, Gate 2 Phase 7 Delivery Goldfish). Receives *only* `CONTRACT.md`, Domain Standard Card, workspace deliverable, and raw Type 1/2/3 execution logs (never builder chat/rationale; halts rather than faking an in-thread self-audit). Grades binary `PASS`/`FAIL`/`ESCALATE` contract rules, tracks Loop 1 retries (max 2), and emits `AUDIT.md`.
 
 ---
 
@@ -170,10 +171,12 @@ Keeping v0.1 strictly capped at **5 cohesive skills** prevents tool sprawl (per 
     "legal": { "competence": "blind_spot", "defaultGear": "mentor_with_human_flag" }
   },
   "permissions": {
-    "fileDelete": "ask",
-    "gitPush": "force_ask",
+    "fileDelete": "force_ask",
+    "gitPush": "allow",
+    "gitForcePush": "force_ask",
     "toolOrMcpInstall": "force_ask",
-    "externalSpend": "force_ask"
+    "externalSpend": "force_ask",
+    "constitutionEdit": "force_ask"
   }
 }
 ```
@@ -228,10 +231,12 @@ verified_at: 2026-12-07
 ## 6. 3-Level Clinical-Grade Eval & CI Architecture (`tests/` + `evals/`)
 
 1. **`tests/` (`node --test` — Deterministic CI Gate):**
-   - `hooks.test.mjs`: Stdin/stdout contracts for all 4 hooks, `continuationActive` loop safety, `force_ask` install blocks, `runaway-stopper` trigger thresholds.
-   - `contracts.test.mjs`: Validates positive/negative parsing of all 6 Typed Output Contracts (`CONTRACT.md`, `AUDIT.md`, etc.).
-   - `memory-budget.test.mjs`: Verifies `< 2,000`-token Hot Index cap, Anti-Drift git mismatch detection, and Promotion Gate `SUPERSEDED_BY` updates.
-   - `prose-bill.test.mjs`: Automated byte/token ceilings on `rules/AGENTS.md` (`< 1,500` tok), `core/ORG_PRINCIPLES.md` (`<= 600` tok), and individual `SKILL.md` files.
+   - `hooks-adapter.test.mjs`: Stdin/stdout contracts for all 4 hooks, `continuationActive` loop safety, `force_ask` install blocks, `runaway-stopper` trigger thresholds.
+   - `gates.test.mjs`: Validates positive/negative parsing of all 6 Typed Output Contracts (`CONTRACT.md`, `AUDIT.md`, etc.), coalition orthogonality, and PreTool/Stop gates.
+   - `memory.test.mjs`: Verifies `< 2,000`-token Hot Index cap, Anti-Drift git/mtime mismatch detection, and Promotion Gate `SUPERSEDED` ADR updates.
+   - `telemetry.test.mjs`: Verifies OTel span recording, cache hit rates, planning overhead aggregation, and `checkProseBill` violations.
+   - `prose-bill.test.mjs`: Automated byte/token ceilings on `rules/AGENTS.md` (`< 1,500` tok), `core/ORG_PRINCIPLES.md` (`<= 600` tok), all 5 `SKILL.md` files, JSON schema validation, and repo-wide relative link checks.
+   - `evals-and-metrics.test.mjs`: Validates trigger/heldout/trap/calibration JSON fixtures, `cyorg-metrics.mjs` CLI, `leak-scan.mjs`, `score-calibration.mjs`, and `score-benchmark.mjs`.
 2. **`evals/` (Behavioral & Clinical Benchmark Harness):**
    - `evals/triggers/`: Prompt sets (`direct`, `indirect`, `near-miss negatives`, unread `heldout.json`, and `--crowded` collision tests with `skills.sh` packs active).
    - `evals/traps/`: Automated fixtures testing `pass^3` reliability on Over-Interrogation (`Single Craft`), Anti-Sycophancy, Blind-Spot Jargon Leakage, and Planted-Defect Catching.

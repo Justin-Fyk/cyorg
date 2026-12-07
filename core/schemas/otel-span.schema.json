@@ -3,27 +3,29 @@
   "$id": "https://cyorg.local/schemas/otel-span.schema.json",
   "title": "CYORG Execution Telemetry Span",
   "type": "object",
-  "required": ["timestamp", "conversationId", "stepIdx", "organ", "toolName", "status"],
+  "required": ["ts", "chunkId", "organ", "phase", "tool", "status", "tokens"],
   "properties": {
-    "timestamp": { "type": "string", "format": "date-time" },
-    "conversationId": { "type": "string" },
-    "stepIdx": { "type": "integer", "minimum": 0 },
-    "organ": {
-      "type": "string",
-      "enum": ["router", "explore", "planner", "executor", "auditor", "promoter", "system"]
-    },
-    "toolName": { "type": "string", "minLength": 1 },
+    "ts": { "type": "string", "format": "date-time" },
+    "chunkId": { "type": ["string", "null"] },
+    "organ": { "type": "string", "minLength": 1 },
+    "phase": { "type": ["integer", "null"], "minimum": 1, "maximum": 7 },
+    "tool": { "type": "string", "minLength": 1 },
     "status": { "type": "string", "enum": ["ok", "error"] },
     "error": { "type": ["string", "null"] },
+    "conversationId": { "type": "string" },
+    "stepIdx": { "type": "integer", "minimum": 0 },
     "durationMs": { "type": "number", "minimum": 0 },
     "tokens": {
       "type": "object",
+      "required": ["input", "output", "cacheCreation", "cacheRead"],
       "properties": {
         "input": { "type": "integer", "minimum": 0 },
         "output": { "type": "integer", "minimum": 0 },
+        "cacheCreation": { "type": "integer", "minimum": 0 },
+        "cacheRead": { "type": "integer", "minimum": 0 },
         "total": { "type": "integer", "minimum": 0 }
       },
-      "additionalProperties": false
+      "additionalProperties": true
     }
   },
   "additionalProperties": true
