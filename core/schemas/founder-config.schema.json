@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyorg.local/schemas/founder-config.schema.json",
+  "title": "CYORG Founder Configuration",
+  "type": "object",
+  "required": ["version", "escalation", "budgets"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "founder": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "communicationStyle": {
+          "type": "string",
+          "enum": ["executive-brief", "detailed"],
+          "default": "executive-brief"
+        }
+      },
+      "additionalProperties": false
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "gitPush": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "allow" },
+        "gitForcePush": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
+        "fileDelete": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
+        "toolOrMcpInstall": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "ask" },
+        "externalSpend": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" },
+        "constitutionEdit": { "type": "string", "enum": ["allow", "ask", "force_ask", "deny"], "default": "force_ask" }
+      },
+      "additionalProperties": false
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "maxCoalitionSize": { "type": "integer", "minimum": 1, "maximum": 5, "default": 5 },
+        "maxStopRetries": { "type": "integer", "minimum": 1, "maximum": 3, "default": 3 },
+        "maxConsecutiveToolErrors": { "type": "integer", "minimum": 1, "default": 5 },
+        "hotIndexTokenLimit": { "type": "integer", "minimum": 100, "default": 2000 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

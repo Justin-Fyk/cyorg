@@ -1,0 +1,15 @@
+{
+  "name": "cyorg",
+  "version": "0.1.0",
+  "description": "Virtual AI Company Operating System with constitutional governance, bounded coalitions, and dual-tier verification.",
+  "author": {
+    "name": "Justin-Fyk",
+    "url": "https://github.com/Justin-Fyk"
+  },
+  "homepage": "https://github.com/Justin-Fyk/cyorg",
+  "repository": "https://github.com/Justin-Fyk/cyorg.git",
+  "license": "MIT",
+  "skills": "./skills/",
+  "rules": "./rules/AGENTS.md",
+  "hooks": "./hooks.json"
+}

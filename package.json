@@ -1,0 +1,26 @@
+{
+  "name": "cyorg",
+  "version": "0.1.0",
+  "description": "CYORG — Virtual AI Company Operating System built on agentskills.io, Deep-Core/Thin-Adapter architecture, and constitutional governance.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "agentskills",
+    "ai-agents",
+    "agentic-os",
+    "governance",
+    "cyorg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Justin-Fyk/cyorg.git"
+  },
+  "homepage": "https://github.com/Justin-Fyk/cyorg",
+  "author": "Justin-Fyk",
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyorg.local/schemas/chunk-state.schema.json",
+  "title": "CYORG Active Chunk State",
+  "type": "object",
+  "required": ["chunkId", "track", "phase", "status", "auditAttempts"],
+  "properties": {
+    "chunkId": { "type": "string", "minLength": 1 },
+    "track": { "type": "string", "enum": ["explore", "execute"] },
+    "phase": {
+      "type": "string",
+      "enum": ["routing", "exploring", "planning", "executing", "auditing", "promoting", "done", "escalated"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "awaiting_audit", "failed_audit", "passed", "promoted", "escalated"]
+    },
+    "auditAttempts": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "lastSyncedCommit": { "type": "string" },
+    "coalition": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["role", "orthogonalScope"],
+        "properties": {
+          "role": { "type": "string", "minLength": 1 },
+          "orthogonalScope": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": true
+}
